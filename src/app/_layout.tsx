@@ -61,6 +61,7 @@ function Routes() {
         <Stack.Protected guard={!!profile}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="language" />
+          <Stack.Screen name="nutrition" />
         </Stack.Protected>
         <Stack.Screen name="setup" />
       </Stack>

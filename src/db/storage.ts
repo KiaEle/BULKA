@@ -1,5 +1,6 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 import type { Profile } from "../profile/model";
+import type { Plan } from "../nutrition";
 type Db = Pick<SQLiteDatabase, "execSync" | "getFirstSync" | "runSync">;
 type Language = "ru" | "en";
 const migrations = [
@@ -22,6 +23,17 @@ CREATE TABLE reminder(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, time TEXT NOT 
 CREATE TABLE motivation_settings(id INTEGER PRIMARY KEY CHECK(id=1), mode TEXT NOT NULL DEFAULT 'silent' CHECK(mode IN ('silent','calm','coach','rage')), rough INTEGER NOT NULL DEFAULT 0 CHECK(rough IN (0,1)));
 `,
   `ALTER TABLE user_profile ADD COLUMN current_kg REAL CHECK(current_kg>0);`,
+  `ALTER TABLE nutrition_targets ADD COLUMN equation TEXT CHECK(equation IN ('male','female'));
+   ALTER TABLE nutrition_targets ADD COLUMN manual INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE nutrition_targets ADD COLUMN protein_pct INTEGER NOT NULL DEFAULT 20;
+   ALTER TABLE nutrition_targets ADD COLUMN fat_pct INTEGER NOT NULL DEFAULT 30;
+   ALTER TABLE nutrition_targets ADD COLUMN stale INTEGER NOT NULL DEFAULT 1;
+   CREATE TRIGGER profile_changed AFTER UPDATE ON user_profile
+   WHEN NEW.age IS NOT OLD.age OR NEW.height_cm IS NOT OLD.height_cm OR
+   NEW.current_kg IS NOT OLD.current_kg OR NEW.activity IS NOT OLD.activity
+   BEGIN UPDATE nutrition_targets SET stale=1; END;
+   CREATE TRIGGER goal_changed AFTER UPDATE ON user_goals WHEN NEW.goal IS NOT OLD.goal
+   BEGIN UPDATE nutrition_targets SET stale=1; END;`,
 ];
 export function migrate(db: Db) {
   db.execSync("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;");
@@ -44,6 +56,30 @@ export function migrate(db: Db) {
 }
 export function storage(db: Db) {
   return {
+    nutrition() {
+      const row = db.getFirstSync<
+        Omit<Plan, "manual"> & { manual: number; stale: number }
+      >(`
+      SELECT kcal,protein,fat,carbs,equation,manual,protein_pct proteinPct,fat_pct fatPct,stale
+      FROM nutrition_targets WHERE id=1`);
+      return row ? { ...row, manual: !!row.manual, stale: !!row.stale } : null;
+    },
+    saveNutrition(p: Plan) {
+      db.runSync(
+        `INSERT INTO nutrition_targets(id,kcal,protein,fat,carbs,equation,manual,protein_pct,fat_pct,stale)
+      VALUES(1,?,?,?,?,?,?,?,?,0) ON CONFLICT(id) DO UPDATE SET kcal=excluded.kcal,protein=excluded.protein,
+      fat=excluded.fat,carbs=excluded.carbs,equation=excluded.equation,manual=excluded.manual,
+      protein_pct=excluded.protein_pct,fat_pct=excluded.fat_pct,stale=0`,
+        p.kcal,
+        p.protein,
+        p.fat,
+        p.carbs,
+        p.equation,
+        Number(p.manual),
+        p.proteinPct,
+        p.fatPct,
+      );
+    },
     profile(): Profile | null {
       const row = db.getFirstSync<Omit<Profile, "rough"> & { rough: number }>(`
       SELECT COALESCE(p.nickname,'') nickname,p.age,p.height_cm height,p.current_kg weight,

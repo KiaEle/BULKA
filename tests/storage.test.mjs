@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { migrate, storage } from "../src/db/storage.ts";
 import { draft, validate } from "../src/profile/model.ts";
+import { calculate } from "../src/nutrition.ts";
 function adapter(db) {
   return {
     execSync: (sql) => db.exec(sql),
@@ -33,12 +34,22 @@ test("Reopen SQLite, preserve settings and isolate the demo", () => {
       rough: true,
     });
     repo.saveProfile(profile);
+    const { plan } = calculate(profile, null, 2400);
+    repo.saveNutrition(plan);
     repo.saveDemo("today", ["toast", "shake"]);
     db.close();
     db = new DatabaseSync(path);
     migrate(adapter(db));
     const restored = storage(adapter(db));
     assert.deepEqual(restored.profile(), profile);
+    assert.deepEqual(restored.nutrition(), { ...plan, stale: false });
+    restored.saveProfile({ ...profile, nickname: "B" });
+    assert.equal(restored.nutrition().stale, false);
+    restored.saveProfile({ ...profile, weight: 68 });
+    assert.equal(restored.nutrition().stale, true);
+    restored.saveNutrition(plan);
+    restored.saveProfile({ ...profile, weight: 68, goal: "regular" });
+    assert.equal(restored.nutrition().stale, true);
     assert.equal(restored.language(), "en");
     assert.deepEqual(restored.demo("today"), ["toast", "shake"]);
     assert.equal(restored.demo("tomorrow"), undefined);
@@ -65,7 +76,13 @@ test("Upgrade stage 04, edit a profile and roll back all four tables on failure"
     repo.saveLanguage("ru");
     repo.saveDemo("today", ["toast"]);
     db.exec(
-      "ALTER TABLE user_profile DROP COLUMN current_kg; PRAGMA user_version=1;",
+      `DROP TRIGGER profile_changed; DROP TRIGGER goal_changed;
+       ALTER TABLE nutrition_targets DROP COLUMN equation;
+       ALTER TABLE nutrition_targets DROP COLUMN manual;
+       ALTER TABLE nutrition_targets DROP COLUMN protein_pct;
+       ALTER TABLE nutrition_targets DROP COLUMN fat_pct;
+       ALTER TABLE nutrition_targets DROP COLUMN stale;
+       ALTER TABLE user_profile DROP COLUMN current_kg; PRAGMA user_version=1;`,
     );
     migrate(io);
     assert.equal(repo.profile(), null);
