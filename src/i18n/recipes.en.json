@@ -1,0 +1,41 @@
+{
+  "toast": {
+    "ingredients": "2 slices wheat bread, 50 g cheddar, ½ tomato, 10 g butter.",
+    "allergens": "Wheat, milk",
+    "steps": [
+      "Thinly slice the tomato, pat dry and grate the cheese.",
+      "Butter one side of each slice. Place one butter-side down in a pan. Layer half the cheese, the tomato and the remaining cheese.",
+      "Top with the second slice, butter-side up. Cook over medium heat for 2–3 minutes until golden.",
+      "Flip, reduce heat and cover for 2 minutes. Cut diagonally once the cheese melts."
+    ]
+  },
+  "pasta": {
+    "ingredients": "100 g dry wheat pasta, 30 g pine nut pesto, 80 g cherry tomatoes, 15 g parmesan, 1 L water, ½ tsp salt.",
+    "allergens": "Wheat, milk, pine nuts. Check the pesto label.",
+    "steps": [
+      "Boil the water, add salt and pasta. Stir and cook until al dente following the package instructions.",
+      "Halve the tomatoes and grate the parmesan.",
+      "Reserve 50 ml cooking water and drain. Stir 1 tbsp of the water into the pesto in a warm bowl.",
+      "Toss in the pasta and tomatoes off the heat. Loosen with another spoonful of water if needed. Finish with parmesan."
+    ]
+  },
+  "shake": {
+    "ingredients": "1 ripe banana, 200 ml cold milk, 60 g vanilla ice cream, a pinch of cinnamon.",
+    "allergens": "Milk. Ice cream may contain egg.",
+    "steps": [
+      "Peel and slice the banana. Reserve two slices for garnish.",
+      "Blend 150 ml milk with the banana and ice cream for 30 seconds with the lid on.",
+      "Add the remaining milk and blend for 10 seconds until smooth. Serve in a tall glass with banana and cinnamon."
+    ]
+  },
+  "burger": {
+    "ingredients": "1 wheat sesame bun, 2 fully cooked beef patties (80 g each), 2 cheddar slices, 1 pickle, ¼ onion, 1 tbsp each of mayonnaise and ketchup.",
+    "allergens": "Wheat, sesame, milk, egg. Check patty and sauce labels.",
+    "steps": [
+      "Thinly slice the pickle and onion. Mix the mayonnaise and ketchup.",
+      "Split the bun and toast cut-side down in a dry pan for 1–2 minutes. Transfer to a plate.",
+      "Heat the fully cooked patties according to package instructions. Top each hot patty with cheese and cover until melted.",
+      "Spread sauce on both halves. Stack onion, patties and pickles on the base. Close and serve immediately."
+    ]
+  }
+}

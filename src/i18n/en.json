@@ -27,15 +27,17 @@
   "shake": "Banana shake",
   "burger": "Double cheeseburger",
   "hint": "Tap a meal to log or undo it. All values are illustrative.",
-  "ideas": "Tap a dish for a cooking idea.",
+  "ideas": "Tap a dish for the full recipe.",
   "minutes": "{{n}} min",
-  "toastTip": "Toast the bread, add cheddar and tomato slices. Cover and heat until the cheese melts.",
-  "pastaTip": "Toss hot pasta with pesto and a splash of pasta water. Add parmesan and cherry tomatoes.",
-  "shakeTip": "Blend a banana with milk, vanilla ice cream and a pinch of cinnamon.",
-  "burgerTip": "Toast the bun. Stack two cooked patties with cheddar, pickles and your favorite sauce.",
   "close": "Collapse",
   "target": "Goal",
   "week": "This week",
   "scale": "Scale starts at 65 kg. Tap a bar to see that day’s weight.",
-  "note": "The profile, goals and meals are examples. Changes last until restart."
+  "note": "Profile and goals are examples. Language and demo meal selections are saved on this device.",
+  "ingredients": "Ingredients for 1 serving",
+  "method": "Directions",
+  "allergens": "Allergens",
+  "dbError": "Could not open the database.",
+  "retry": "Retry",
+  "saveError": "Changes were not saved. Please try again."
 }

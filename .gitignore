@@ -10,3 +10,7 @@ dist/
 credentials.json
 coverage/
 *.tsbuildinfo
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
