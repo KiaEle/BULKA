@@ -1,42 +1,235 @@
-import { View } from "react-native";
+import { useState, useCallback } from "react";
+import { useFocusEffect } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
+import { Alert, View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { s } from "./dashboard";
+import { diary } from "./db/diary";
+import { Page, Tile, s } from "./dashboard";
 import { Label, Button } from "./ui";
+import { Chip, Field, useDiaryLabels } from "./diaryUI";
+import {
+  recipeIdeas,
+  recipeFacts,
+  matches,
+  components,
+  filters,
+  type Dish,
+} from "./catalog";
+import nutrients from "./nutrients.json";
 import ru from "./i18n/recipes.ru.json";
 import en from "./i18n/recipes.en.json";
-export const recipeIdeas = [
-  { key: "toast", icon: "🥪", minutes: 10 },
-  { key: "pasta", icon: "🍝", minutes: 25 },
-  { key: "shake", icon: "🥤", minutes: 5 },
-  { key: "burger", icon: "🍔", minutes: 20 },
-] as const;
+import foodRu from "./i18n/foods.ru.json";
+import foodEn from "./i18n/foods.en.json";
+export type Selection = { dish: Dish; count: number };
+type PickDish = (value: Selection) => void;
+function useFavorites() {
+  const db = useSQLiteContext();
+  const { t } = useTranslation();
+  const [ids, set] = useState(() => diary(db).favorites());
+  useFocusEffect(
+    useCallback(() => {
+      set(diary(db).favorites());
+    }, [db]),
+  );
+  return {
+    ids,
+    toggle(dish: Dish) {
+      try {
+        const repo = diary(db);
+        repo.favoriteDish(dish, !ids.includes(dish.id));
+        set(repo.favorites());
+      } catch {
+        Alert.alert(t("saveError"));
+      }
+    },
+  };
+}
+function useCatalog() {
+  const { i18n } = useTranslation();
+  return {
+    names: i18n.language === "ru" ? foodRu : foodEn,
+    text: i18n.language === "ru" ? ru : en,
+  };
+}
+export function Portions({
+  count,
+  change,
+}: {
+  count: number;
+  change: (n: number) => void;
+}) {
+  const { t, fmt } = useDiaryLabels();
+  return (
+    <View style={s.row}>
+      <Chip
+        title="−"
+        label={t("lessPortion")}
+        onPress={() => change(Math.max(0.5, count - 0.5))}
+      />
+      <Label variant="label">
+        {t("servings")} · {fmt(count)}
+      </Label>
+      <Chip
+        title="＋"
+        label={t("morePortion")}
+        onPress={() => change(Math.min(10, count + 0.5))}
+      />
+    </View>
+  );
+}
 export function RecipeDetails({
-  id,
+  dish,
+  pick,
   close,
 }: {
-  id: keyof typeof ru;
+  dish: Dish;
+  pick: PickDish;
   close: () => void;
 }) {
-  const { t, i18n } = useTranslation();
-  const recipe = (i18n.language === "ru" ? ru : en)[id];
+  const { t, fmt, calories, macros } = useDiaryLabels();
+  const { names, text } = useCatalog();
+  const { ids, toggle } = useFavorites();
+  const [count, change] = useState(1);
+  const recipe = text[dish.key];
+  const { totals } = recipeFacts(dish, nutrients, count);
   return (
     <View style={s.card}>
-      <Label variant="label" style={s.lime}>
-        {t("ingredients")}
-      </Label>
-      <Label>{recipe.ingredients}</Label>
-      <Label variant="label" style={s.lime}>
-        {t("method")}
-      </Label>
-      {recipe.steps.map((step, n) => (
-        <Label key={n}>
-          {n + 1}. {step}
+      <Label>{recipe.description}</Label>
+      <View style={[s.row, s.wrap]}>
+        <Label variant="caption">
+          {t("minutes", { n: dish.minutes })} ·{" "}
+          {t(dish.minutes > 15 ? "mediumDish" : "easyDish")}
         </Label>
+        <Chip
+          title={t(ids.includes(dish.id) ? "removeFav" : "addFav")}
+          selected={ids.includes(dish.id)}
+          onPress={() => {
+            toggle(dish);
+          }}
+        />
+      </View>
+      <Portions count={count} change={change} />
+      <View style={s.hero}>
+        <Label variant="heading" style={s.ink}>
+          ≈ {calories(totals)}
+        </Label>
+        <Label style={s.ink}>{macros(totals)}</Label>
+      </View>
+      <Button title={t("logDish")} onPress={() => pick({ dish, count })} />
+      <Label variant="label" style={s.lime}>
+        {t("componentList")}
+      </Label>
+      {components(dish, count).map(({ key, grams }) => (
+        <View style={s.row} key={key}>
+          <Label style={s.flex}>{names[key]}</Label>
+          <Label variant="label">
+            {fmt(grams)} {t("g")}
+          </Label>
+        </View>
       ))}
       <Label variant="caption">
         {t("allergens")} · {recipe.allergens}
       </Label>
-      <Button title={t("close")} onPress={close} />
+      <Label variant="caption">
+        {t("utensils")} · {recipe.tools}
+      </Label>
+      <Label variant="label" style={s.lime}>
+        {t("method")}
+      </Label>
+      {recipe.steps.map((item, n) => (
+        <Label key={n}>
+          {n + 1}. {item}
+        </Label>
+      ))}
+      <Label variant="label" style={s.lime}>
+        {t("tipTitle")}
+      </Label>
+      <Label>{recipe.tip}</Label>
+      <Label variant="caption">{t("swapNote")}</Label>
+      <Label variant="caption">{t("nutritionSource")}</Label>
+      <Button title={t("close")} selected={false} onPress={close} />
     </View>
+  );
+}
+export function Catalog({
+  pick,
+  cancel,
+}: {
+  pick: PickDish;
+  cancel?: () => void;
+}) {
+  const { names } = useCatalog();
+  const { t, calories } = useDiaryLabels();
+  const db = useSQLiteContext();
+  const [, refresh] = useState(0);
+  useFocusEffect(useCallback(() => refresh((n) => n + 1), []));
+  const ids = diary(db).favorites();
+  const [query, search] = useState("");
+  const [filter, set] = useState<(typeof filters)[number]>("allFoods");
+  const [onlyFav, favs] = useState(false);
+  const [opened, open] = useState<Dish | null>(null);
+  if (opened)
+    return (
+      <Page key={opened.key} title={t(opened.key)} demo={false}>
+        <Chip title={t("back")} onPress={() => open(null)} />
+        <RecipeDetails dish={opened} pick={pick} close={() => open(null)} />
+      </Page>
+    );
+  const list = recipeIdeas.filter(
+    (d) =>
+      (!onlyFav || ids.includes(d.id)) &&
+      matches(d, filter, nutrients) &&
+      [t(d.key), ...components(d).map((c) => names[c.key])].some((v) =>
+        v.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
+  );
+  return (
+    <Page key="list" title={t("recipes")} demo={false}>
+      {cancel && <Chip title={t("back")} onPress={cancel} />}
+      <Field title={t("recipeSearch")} value={query} change={search} />
+      <View style={[s.row, s.wrap]}>
+        {filters.map((k) => (
+          <Chip
+            key={k}
+            title={t(k)}
+            selected={filter === k}
+            onPress={() => set(k)}
+          />
+        ))}
+        <Chip
+          title={"♥ " + t("favs")}
+          selected={onlyFav}
+          onPress={() => favs(!onlyFav)}
+        />
+      </View>
+      {!list.length && (
+        <>
+          <Label>{t("noRecipes")}</Label>
+          <Button
+            title={t("resetFilters")}
+            onPress={() => {
+              search("");
+              set("allFoods");
+              favs(false);
+            }}
+          />
+        </>
+      )}
+      {list.map((d) => (
+        <Tile
+          key={d.id}
+          icon={d.icon}
+          title={(ids.includes(d.id) ? "♥ " : "") + t(d.key)}
+          detail={
+            t("minutes", { n: d.minutes }) +
+            " · ≈ " +
+            calories(recipeFacts(d, nutrients).totals) +
+            " " +
+            t("perServing")
+          }
+          action={() => open(d)}
+        />
+      ))}
+    </Page>
   );
 }

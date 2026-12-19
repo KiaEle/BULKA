@@ -3,9 +3,13 @@ import { useSQLiteContext } from "expo-sqlite";
 import { Alert, View } from "react-native";
 import { Page, s } from "./dashboard";
 import { Label, Button } from "./ui";
+import { Catalog, Portions, type Selection } from "./RecipeDetails";
+import { snapshot } from "./catalog";
+import nutrients from "./nutrients.json";
 import { Chip, Field, useDiaryLabels } from "./diaryUI";
 import {
   decimal,
+  servingMass,
   dayKey,
   shift,
   diary,
@@ -19,11 +23,13 @@ import {
 
 export function EntryEditor({
   entry,
+  selection,
   meal,
   day: initialDay,
   close,
 }: {
   entry?: Entry;
+  selection?: Selection;
   meal: string;
   day: string;
   close: (savedDay?: string) => void;
@@ -32,6 +38,18 @@ export function EntryEditor({
   const repo = diary(useSQLiteContext());
   const [day, setDay] = useState(initialDay);
   const [products, setProducts] = useState(() => repo.products());
+  const [browse, setBrowse] = useState(false);
+  const [dish, setDish] = useState<Product | null>(() =>
+    selection
+      ? snapshot(selection.dish, nutrients, t(selection.dish.key))
+      : entry && servingMass(entry)
+        ? entry
+        : null,
+  );
+  const [count, setCount] = useState(
+    selection?.count ??
+      (entry && servingMass(entry) ? entry.grams / servingMass(entry) : 1),
+  );
   const [kind, setKind] = useState(
     meal.startsWith("custom:") ? "customMeal" : meal,
   );
@@ -54,16 +72,18 @@ export function EntryEditor({
   });
   const done = useRef(false);
   const selected = products.find((p) => p.id === chosen);
-  const product: Product | undefined = creating
-    ? {
-        name: draft.name,
-        kcal: decimal(draft.kcal),
-        protein: decimal(draft.protein),
-        fat: decimal(draft.fat),
-        carbs: decimal(draft.carbs),
-      }
-    : selected;
-  const g = decimal(grams);
+  const product: Product | undefined =
+    dish ??
+    (creating
+      ? {
+          name: draft.name,
+          kcal: decimal(draft.kcal),
+          protein: decimal(draft.protein),
+          fat: decimal(draft.fat),
+          carbs: decimal(draft.carbs),
+        }
+      : selected);
+  const g = dish ? count * servingMass(dish) : decimal(grams);
   const preview =
     product && validProduct(product) && validPortion(g)
       ? portion(product, g)
@@ -96,7 +116,7 @@ export function EntryEditor({
       repo.save(
         day,
         kind === "customMeal" ? "custom:" + custom.trim() : kind,
-        selected?.id ?? product,
+        dish ?? selected?.id ?? product,
         g,
         entry?.entryId,
       ),
@@ -121,6 +141,18 @@ export function EntryEditor({
       Alert.alert(t("saveError"));
     }
   }
+  if (browse)
+    return (
+      <Catalog
+        cancel={() => setBrowse(false)}
+        pick={({ dish: choice, count: n }) => {
+          setDish(snapshot(choice, nutrients, t(choice.key)));
+          setCount(n);
+          choose(null);
+          setBrowse(false);
+        }}
+      />
+    );
   return (
     <Page demo={false} title={t(entry ? "editEntry" : "addEntry")}>
       <View style={[s.row, s.wrap]}>
@@ -153,7 +185,25 @@ export function EntryEditor({
       {kind === "customMeal" && (
         <Field title={t("mealTitle")} value={custom} change={setCustom} />
       )}
-      {selected ? (
+      <Chip
+        title={t(dish ? "newDish" : "openDish")}
+        onPress={() => setBrowse(true)}
+      />
+      {dish ? (
+        <View style={s.card}>
+          <Label variant="label">{dish.name}</Label>
+          <Portions count={count} change={setCount} />
+          <Chip
+            title={t("changeFood")}
+            onPress={() => {
+              setDish(null);
+              choose(null);
+              setGrams("100");
+              create(!products.length);
+            }}
+          />
+        </View>
+      ) : selected ? (
         <View style={s.card}>
           <Label variant="label">{selected.name}</Label>
           <Label variant="caption">
@@ -243,16 +293,21 @@ export function EntryEditor({
       )}
       {product && (
         <>
-          <Field
-            numeric
-            title={t("portionG")}
-            value={grams}
-            change={setGrams}
-          />
+          {!dish && (
+            <Field
+              numeric
+              title={t("portionG")}
+              value={grams}
+              change={setGrams}
+            />
+          )}
           {preview && (
             <View style={s.hero}>
               <Label variant="label" style={s.ink}>
-                {fmt(g)} {t("g")} · {calories(preview)}
+                {dish
+                  ? t("servings") + " · " + fmt(count)
+                  : fmt(g) + " " + t("g")}{" "}
+                · {calories(preview)}
               </Label>
               <Label style={s.ink}>{macros(preview)}</Label>
             </View>

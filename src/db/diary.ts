@@ -10,7 +10,10 @@ export type Macros = {
   fat: number;
   carbs: number;
 };
-export type Product = Macros & { name: string };
+export type Product = Macros & { name: string; source?: string };
+export function servingMass(p: Product) {
+  return p.source?.startsWith("recipe:") ? Number(p.source.split(":")[2]) : 0;
+}
 export type Food = Product & { id: number; favorite: number };
 export type Entry = Food & { entryId: number; meal: string; grams: number };
 export function dayKey(date: Date) {
@@ -114,6 +117,34 @@ export function diary(db: Db) {
       );
   }
   return {
+    favorites() {
+      return db
+        .getAllSync<{ recipe_id: number }>(
+          "SELECT recipe_id FROM favorite_recipe",
+        )
+        .map((row) => row.recipe_id);
+    },
+    favoriteDish(
+      dish: { id: number; key: string; minutes: number },
+      enabled: boolean,
+    ) {
+      transaction(() => {
+        if (enabled) {
+          db.runSync(
+            "INSERT OR IGNORE INTO recipe(id,title,steps,servings,minutes) VALUES(?,?,?,1,?)",
+            dish.id,
+            dish.key,
+            "catalog:" + dish.key,
+            dish.minutes,
+          );
+          db.runSync(
+            "INSERT OR IGNORE INTO favorite_recipe(recipe_id) VALUES(?)",
+            dish.id,
+          );
+        } else
+          db.runSync("DELETE FROM favorite_recipe WHERE recipe_id=?", dish.id);
+      });
+    },
     entries(day: string) {
       return db.getAllSync<Entry>(
         `SELECT f.*,e.id entryId,e.grams,m.name meal FROM meal m JOIN meal_entry e ON e.meal_id=m.id JOIN food_item f ON f.id=e.food_id WHERE m.day=? ORDER BY m.id,e.id`,
@@ -127,7 +158,7 @@ export function diary(db: Db) {
     },
     products() {
       return db.getAllSync<Food & { recent: number | null }>(
-        `SELECT f.*,MAX(e.id) recent FROM food_item f LEFT JOIN meal_entry e ON e.food_id=f.id GROUP BY f.id ORDER BY recent DESC, f.id DESC`,
+        `SELECT f.*,MAX(e.id) recent FROM food_item f LEFT JOIN meal_entry e ON e.food_id=f.id WHERE f.source NOT LIKE 'recipe:%' GROUP BY f.id ORDER BY recent DESC, f.id DESC`,
       );
     },
     favorite(id: number, enabled: boolean) {
@@ -156,14 +187,29 @@ export function diary(db: Db) {
         if (typeof product === "number") foodId = product;
         else {
           if (!validProduct(product)) throw Error("Invalid product");
-          foodId = db.runSync(
-            "INSERT INTO food_item(name,kcal,protein,fat,carbs,source) VALUES(?,?,?,?,?,'manual')",
-            product.name.trim(),
-            product.kcal,
-            product.protein,
-            product.fat,
-            product.carbs,
-          ).lastInsertRowId;
+          const source = product.source ?? "manual";
+          const existing = servingMass(product)
+            ? db.getFirstSync<{ id: number }>(
+                "SELECT id FROM food_item WHERE source=? AND name=? AND kcal=? AND protein=? AND fat=? AND carbs=?",
+                source,
+                product.name,
+                product.kcal,
+                product.protein,
+                product.fat,
+                product.carbs,
+              )
+            : null;
+          foodId =
+            existing?.id ??
+            db.runSync(
+              "INSERT INTO food_item(name,kcal,protein,fat,carbs,source) VALUES(?,?,?,?,?,?)",
+              product.name.trim(),
+              product.kcal,
+              product.protein,
+              product.fat,
+              product.carbs,
+              source,
+            ).lastInsertRowId;
         }
         const mealId =
           db.getFirstSync<{ id: number }>(

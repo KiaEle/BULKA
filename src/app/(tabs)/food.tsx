@@ -7,6 +7,7 @@ import { Label, Button } from "../../ui";
 import { Chip, useDiaryLabels } from "../../diaryUI";
 import {
   dailySummary,
+  servingMass,
   diary,
   portion,
   shift,
@@ -135,9 +136,11 @@ export default function Food() {
                 icon="·"
                 title={entry.name}
                 detail={
-                  fmt(entry.grams) +
-                  " " +
-                  t("g") +
+                  (servingMass(entry)
+                    ? t("servings") +
+                      " · " +
+                      fmt(entry.grams / servingMass(entry))
+                    : fmt(entry.grams) + " " + t("g")) +
                   " · " +
                   calories(portion(entry, entry.grams))
                 }

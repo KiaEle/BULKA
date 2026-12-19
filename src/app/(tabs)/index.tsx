@@ -12,7 +12,8 @@ import { Chip, useDiaryLabels } from "../../diaryUI";
 import { barWidth, dailySummary, diary } from "../../db/diary";
 import { storage } from "../../db/storage";
 import { useToday } from "../../useToday";
-import { RecipeDetails, recipeIdeas } from "../../RecipeDetails";
+import { RecipeDetails, type Selection } from "../../RecipeDetails";
+import { recipeIdeas } from "../../catalog";
 import { EntryEditor } from "../../EntryEditor";
 
 export default function Home() {
@@ -22,9 +23,11 @@ export default function Home() {
   const router = useRouter();
   const db = useSQLiteContext();
   const day = useToday();
-  const [editor, setEditor] = useState<{ day: string; meal: string } | null>(
-    null,
-  );
+  const [editor, setEditor] = useState<{
+    day: string;
+    meal: string;
+    selection?: Selection;
+  } | null>(null);
   const [expanded, expand] = useState(false);
   if (!profile) return null;
   if (editor) return <EntryEditor {...editor} close={() => setEditor(null)} />;
@@ -215,7 +218,14 @@ export default function Home() {
         detail={t("minutes", { n: idea.minutes })}
         action={() => expand(!expanded)}
       />
-      {expanded && <RecipeDetails id={idea.key} close={() => expand(false)} />}
+      {expanded && (
+        <RecipeDetails
+          key={idea.key}
+          dish={idea}
+          pick={(selection) => setEditor({ meal, day, selection })}
+          close={() => expand(false)}
+        />
+      )}
     </Page>
   );
 }

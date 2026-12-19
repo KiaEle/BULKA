@@ -5,8 +5,11 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { migrate } from "../src/db/storage.ts";
+import { recipeIdeas, snapshot } from "../src/catalog.ts";
+import data from "../src/nutrients.json" with { type: "json" };
 import {
   diary,
+  servingMass,
   dailySummary,
   barWidth,
   decimal,
@@ -18,6 +21,29 @@ import {
 } from "../src/db/diary.ts";
 const food = { name: "Test 'A'", kcal: 200, protein: 10, fat: 8, carbs: 22 };
 const day = "2026-12-19";
+test("Dish favorites persist and serving edits do not change other entries", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "bulka-recipe-"));
+  const file = join(dir, "test.db");
+  const { db, repo } = open(t, file);
+  const dish = recipeIdeas[0],
+    product = snapshot(dish, data, "Toast"),
+    mass = servingMass(product);
+  repo.favoriteDish(dish, true);
+  repo.favoriteDish(dish, true);
+  repo.save(day, "snack", product, mass);
+  repo.save(day, "breakfast", product, mass);
+  db.close();
+  const reopened = open(t, file).repo;
+  t.after(() => rmSync(dir, { recursive: true }));
+  assert.deepEqual(reopened.favorites(), [dish.id]);
+  const [entry] = reopened.entries(day);
+  reopened.save(day, "dinner", entry, servingMass(entry) / 2, entry.entryId);
+  assert.ok(Math.abs(sum(reopened.entries(day)).kcal - 665.4) < 1e-8);
+  assert.equal(reopened.products().length, 0);
+  reopened.favoriteDish(dish, false);
+  assert.deepEqual(reopened.favorites(), []);
+  assert.equal(reopened.entries(day).length, 2);
+});
 const target = { kcal: 2000, protein: 100, fat: 70, carbs: 240, stale: false };
 test("Home has zero totals and hides absent or stale targets", () => {
   for (const plan of [

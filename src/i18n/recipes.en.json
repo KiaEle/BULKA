@@ -1,41 +1,137 @@
 {
   "toast": {
-    "ingredients": "2 slices wheat bread, 50 g cheddar, ½ tomato, 10 g butter.",
+    "tools": "Covered pan, spatula, grater",
+    "tip": "Try Gouda instead of cheddar. Blot the tomato so the bread stays crisp.",
     "allergens": "Wheat, milk",
     "steps": [
       "Thinly slice the tomato, pat dry and grate the cheese.",
       "Butter one side of each slice. Place one butter-side down in a pan. Layer half the cheese, the tomato and the remaining cheese.",
       "Top with the second slice, butter-side up. Cook over medium heat for 2–3 minutes until golden.",
       "Flip, reduce heat and cover for 2 minutes. Cut diagonally once the cheese melts."
-    ]
+    ],
+    "description": "Crunchy bread with a melted cheddar centre."
   },
   "pasta": {
-    "ingredients": "100 g dry wheat pasta, 30 g pine nut pesto, 80 g cherry tomatoes, 15 g parmesan, 1 L water, ½ tsp salt.",
+    "tools": "Pot, colander, bowl, grater",
+    "tip": "Swap spaghetti for fusilli. Keep pesto off the heat to preserve its basil aroma.",
     "allergens": "Wheat, milk, pine nuts. Check the pesto label.",
     "steps": [
       "Boil the water, add salt and pasta. Stir and cook until al dente following the package instructions.",
       "Halve the tomatoes and grate the parmesan.",
       "Reserve 50 ml cooking water and drain. Stir 1 tbsp of the water into the pesto in a warm bowl.",
       "Toss in the pasta and tomatoes off the heat. Loosen with another spoonful of water if needed. Finish with parmesan."
-    ]
+    ],
+    "description": "Basil pasta with tomatoes and parmesan."
   },
   "shake": {
-    "ingredients": "1 ripe banana, 200 ml cold milk, 60 g vanilla ice cream, a pinch of cinnamon.",
+    "tools": "Blender, tall glass",
+    "tip": "Swap ice cream for thick yogurt. Chill the glass before serving.",
     "allergens": "Milk. Ice cream may contain egg.",
     "steps": [
       "Peel and slice the banana. Reserve two slices for garnish.",
-      "Blend 150 ml milk with the banana and ice cream for 30 seconds with the lid on.",
+      "Blend three quarters of the milk with banana and ice cream for 30 seconds with the lid on.",
       "Add the remaining milk and blend for 10 seconds until smooth. Serve in a tall glass with banana and cinnamon."
-    ]
+    ],
+    "description": "A thick dessert shake with cinnamon."
   },
   "burger": {
-    "ingredients": "1 wheat sesame bun, 2 fully cooked beef patties (80 g each), 2 cheddar slices, 1 pickle, ¼ onion, 1 tbsp each of mayonnaise and ketchup.",
-    "allergens": "Wheat, sesame, milk, egg. Check patty and sauce labels.",
+    "tools": "Covered pan, bowl, knife",
+    "tip": "Use red onion instead of white. Rinse the rings in cold water for a milder flavour.",
+    "allergens": "Wheat, milk, egg. Check bun for sesame and check sauces and patties.",
     "steps": [
       "Thinly slice the pickle and onion. Mix the mayonnaise and ketchup.",
       "Split the bun and toast cut-side down in a dry pan for 1–2 minutes. Transfer to a plate.",
       "Heat the fully cooked patties according to package instructions. Top each hot patty with cheese and cover until melted.",
       "Spread sauce on both halves. Stack onion, patties and pickles on the base. Close and serve immediately."
+    ],
+    "description": "Two cheddar-topped patties with a homemade sauce."
+  },
+  "porridge": {
+    "tools": "Pot, spoon, fork",
+    "tip": "Swap banana for pear. Swirl the nut butter in at the table for a stronger flavour.",
+    "description": "Creamy oats with a nutty centre.",
+    "allergens": "Oats, milk, peanuts.",
+    "steps": [
+      "Warm milk in a small pan until bubbles form. Stir in the oats.",
+      "Simmer and stir for the time on the packet. Thin with a splash of water if needed.",
+      "Mash half the banana and stir it in. Top with the rest in slices and swirl in the peanut butter."
+    ]
+  },
+  "berryCup": {
+    "tools": "Glass, knife, spoon",
+    "tip": "Swap strawberries for raspberries. Toast the nuts in a dry pan for extra flavour.",
+    "description": "A chilled dessert with crunchy layers.",
+    "allergens": "Milk, walnuts.",
+    "steps": [
+      "Wash and dry the berries. Hull and quarter them.",
+      "Chop the walnuts. Stir half the honey into the yogurt until smooth.",
+      "Layer yogurt, berries and walnuts in a glass. Repeat and drizzle on the remaining honey just before serving."
+    ]
+  },
+  "chickenBowl": {
+    "tools": "Bowl, knife, board",
+    "tip": "Try buckwheat instead of rice. Slice the avocado just before serving.",
+    "description": "Warm rice with roast chicken and fresh avocado.",
+    "allergens": "Check the chicken seasoning label.",
+    "steps": [
+      "Weigh the warm cooked rice and roasted chicken. Pull the breast into bite-size pieces.",
+      "Dice the tomato and slice the avocado thinly. Mix the tomato juices with the oil.",
+      "Spoon rice into a bowl. Arrange chicken and vegetables in sections and drizzle with dressing."
+    ]
+  },
+  "quesadilla": {
+    "tools": "Pan, spatula, grater",
+    "tip": "Try cooked turkey instead of chicken. Leave a border around the filling.",
+    "description": "Golden tortilla with a juicy centre.",
+    "allergens": "Wheat, milk.",
+    "steps": [
+      "Chop the cooked chicken and onion. Dice the tomato, drain excess juice and grate the cheese.",
+      "Layer half the cheese, filling and remaining cheese on one side of the tortilla. Fold it over.",
+      "Toast in a dry pan over medium heat for 2–3 minutes per side until melted. Cut into wedges."
+    ]
+  },
+  "tunaPotato": {
+    "tools": "Strainer, bowl, fork",
+    "tip": "Try sour cream instead of yogurt. Fluff the potato while still warm.",
+    "description": "Fluffy baked potato with a cool filling.",
+    "allergens": "Fish, milk.",
+    "steps": [
+      "Take a warm baked potato. Split lengthwise and fluff the centre with a fork.",
+      "Drain and weigh the tuna. Finely chop the pickle and onion.",
+      "Mix tuna with yogurt, onion and pickle. Spoon into the potato and serve immediately."
+    ]
+  },
+  "eggToast": {
+    "tools": "Pan, knife, fork",
+    "tip": "Swap white bread for rye. Cool the toast on a rack for a minute.",
+    "description": "Creamy avocado on crunchy toast.",
+    "allergens": "Wheat, egg.",
+    "steps": [
+      "Toast the bread in a dry pan for 1–2 minutes per side.",
+      "Roughly mash the avocado. Slice the hard-boiled eggs and tomato.",
+      "Spread avocado on the bread and layer on tomato and egg. Serve while crisp."
+    ]
+  },
+  "chocoShake": {
+    "tools": "Blender, grater, glass",
+    "tip": "Milk chocolate works too. Chill it before grating.",
+    "description": "A banana base with dark chocolate.",
+    "allergens": "Milk, peanuts. Check chocolate for soy.",
+    "steps": [
+      "Grate the chocolate and reserve a pinch. Slice the peeled banana.",
+      "Pour milk into the blender. Add banana, peanut butter and most of the chocolate. Secure the lid.",
+      "Blend for 30–40 seconds until frothy. Pour into a tall glass and top with shavings."
+    ]
+  },
+  "tunaMelt": {
+    "tools": "Strainer, covered pan, grater",
+    "tip": "Try Greek yogurt in place of mayonnaise. Drain the tuna well to keep the toast crisp.",
+    "description": "Savoury tuna under melted cheese.",
+    "allergens": "Wheat, fish, milk, egg.",
+    "steps": [
+      "Drain and weigh the tuna. Mince the onion and mix with tuna and mayo.",
+      "Divide the filling over the bread and top with grated cheddar.",
+      "Transfer to a dry pan. Cover and heat on low for 3–5 minutes until the cheese melts."
     ]
   }
 }

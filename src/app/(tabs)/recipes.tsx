@@ -1,26 +1,25 @@
-import { Page, Tile } from "../../dashboard";
-import { useTranslation } from "react-i18next";
-import { Label } from "../../ui";
-import { View } from "react-native";
 import { useState } from "react";
-import { recipeIdeas, RecipeDetails } from "../../RecipeDetails";
+import { Alert } from "react-native";
+import { useTranslation } from "react-i18next";
+import { Catalog, type Selection } from "../../RecipeDetails";
+import { EntryEditor } from "../../EntryEditor";
+import { dayKey } from "../../db/diary";
 export default function Recipes() {
   const { t } = useTranslation();
-  const [open, set] = useState<number | null>(null);
+  const [selection, set] = useState<(Selection & { day: string }) | null>(null);
+  if (selection)
+    return (
+      <EntryEditor
+        day={selection.day}
+        meal={selection.dish.tags[0]}
+        selection={selection}
+        close={(day) => {
+          set(null);
+          if (day) Alert.alert(t("dishSaved"));
+        }}
+      />
+    );
   return (
-    <Page title={t("recipes")}>
-      <Label variant="caption">{t("ideas")}</Label>
-      {recipeIdeas.map((m, i) => (
-        <View key={m.key}>
-          <Tile
-            icon={m.icon}
-            title={t(m.key)}
-            detail={t("minutes", { n: m.minutes })}
-            action={() => set(open === i ? null : i)}
-          />
-          {open === i && <RecipeDetails id={m.key} close={() => set(null)} />}
-        </View>
-      ))}
-    </Page>
+    <Catalog pick={(value) => set({ ...value, day: dayKey(new Date()) })} />
   );
 }

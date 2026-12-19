@@ -1,0 +1,164 @@
+import type nutrients from "./nutrients.json";
+import type { Macros, Product } from "./db/diary";
+export type Ingredient = keyof typeof nutrients;
+export const recipeIdeas = [
+  {
+    id: -1,
+    key: "toast",
+    icon: "🥪",
+    minutes: 10,
+    tags: ["breakfast", "snack", "budget"],
+    ingredients: { bread: 60, cheese: 50, tomato: 60, butter: 10 },
+  },
+  {
+    id: -2,
+    key: "pasta",
+    icon: "🍝",
+    minutes: 25,
+    tags: ["lunch", "dinner"],
+    ingredients: { pastaDry: 100, pesto: 30, tomato: 80, parmesan: 15 },
+  },
+  {
+    id: -3,
+    key: "shake",
+    icon: "🥤",
+    minutes: 5,
+    tags: ["snack", "shakes", "dessert"],
+    ingredients: { banana: 120, milk: 200, ice: 60, cinnamon: 1 },
+  },
+  {
+    id: -4,
+    key: "burger",
+    icon: "🍔",
+    minutes: 20,
+    tags: ["lunch", "dinner", "fastFood"],
+    ingredients: {
+      bun: 80,
+      beef: 160,
+      cheese: 40,
+      pickle: 30,
+      onion: 25,
+      mayo: 15,
+      ketchup: 15,
+    },
+  },
+  {
+    id: -5,
+    key: "porridge",
+    icon: "🥣",
+    minutes: 12,
+    tags: ["breakfast", "budget"],
+    ingredients: { oats: 60, milk: 240, banana: 100, peanut: 20 },
+  },
+  {
+    id: -6,
+    key: "berryCup",
+    icon: "🍓",
+    minutes: 8,
+    tags: ["breakfast", "snack", "dessert"],
+    ingredients: { yogurt: 200, berry: 120, walnut: 25, honey: 15 },
+  },
+  {
+    id: -7,
+    key: "chickenBowl",
+    icon: "🍚",
+    minutes: 12,
+    tags: ["lunch", "dinner", "budget"],
+    ingredients: { rice: 200, chicken: 140, tomato: 100, avocado: 70, oil: 10 },
+  },
+  {
+    id: -8,
+    key: "quesadilla",
+    icon: "🌮",
+    minutes: 15,
+    tags: ["lunch", "dinner", "snack", "fastFood"],
+    ingredients: { wrap: 70, chicken: 90, cheese: 40, tomato: 60, onion: 15 },
+  },
+  {
+    id: -9,
+    key: "tunaPotato",
+    icon: "🥔",
+    minutes: 12,
+    tags: ["lunch", "dinner", "budget"],
+    ingredients: { potato: 250, tuna: 110, yogurt: 60, pickle: 40, onion: 15 },
+  },
+  {
+    id: -10,
+    key: "eggToast",
+    icon: "🥑",
+    minutes: 10,
+    tags: ["breakfast", "snack"],
+    ingredients: { bread: 70, avocado: 90, egg: 100, tomato: 50 },
+  },
+  {
+    id: -11,
+    key: "chocoShake",
+    icon: "🍫",
+    minutes: 7,
+    tags: ["snack", "shakes", "dessert"],
+    ingredients: { milk: 250, banana: 100, peanut: 30, choc: 20 },
+  },
+  {
+    id: -12,
+    key: "tunaMelt",
+    icon: "🥖",
+    minutes: 12,
+    tags: ["lunch", "snack", "budget", "fastFood"],
+    ingredients: { bread: 80, tuna: 90, cheese: 35, mayo: 15, onion: 10 },
+  },
+] as const;
+export type Dish = (typeof recipeIdeas)[number];
+export function components(dish: Dish, count = 1) {
+  return (Object.entries(dish.ingredients) as [Ingredient, number][]).map(
+    ([key, g]) => ({ key, grams: g * count }),
+  );
+}
+export function recipeFacts(dish: Dish, data: typeof nutrients, count = 1) {
+  const totals: Macros = { kcal: 0, protein: 0, fat: 0, carbs: 0 };
+  let mass = 0;
+  for (const { key, grams } of components(dish, count)) {
+    mass += grams;
+    for (const k of Object.keys(totals) as (keyof Macros)[])
+      totals[k] += (data[key][k] * grams) / 100;
+  }
+  return { totals, mass };
+}
+export function snapshot(
+  dish: Dish,
+  data: typeof nutrients,
+  name: string,
+): Product {
+  const { totals, mass } = recipeFacts(dish, data);
+  return {
+    name,
+    source: `recipe:${dish.key}:${mass}`,
+    kcal: (totals.kcal * 100) / mass,
+    protein: (totals.protein * 100) / mass,
+    fat: (totals.fat * 100) / mass,
+    carbs: (totals.carbs * 100) / mass,
+  };
+}
+export const filters = [
+  "allFoods",
+  "breakfast",
+  "lunch",
+  "dinner",
+  "snack",
+  "shakes",
+  "fastRecipe",
+  "budget",
+  "highProtein",
+  "dessert",
+  "fastFood",
+] as const;
+export function matches(
+  dish: Dish,
+  filter: (typeof filters)[number],
+  data: typeof nutrients,
+) {
+  if (filter === "allFoods") return true;
+  if (filter === "fastRecipe") return dish.minutes <= 15;
+  if (filter === "highProtein")
+    return recipeFacts(dish, data).totals.protein >= 25;
+  return dish.tags.some((tag) => tag === filter);
+}
