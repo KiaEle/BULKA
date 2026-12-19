@@ -1,12 +1,12 @@
-import { useCallback, useState } from "react";
-import { useFocusEffect } from "expo-router";
+import { useState } from "react";
+import { useToday } from "../../useToday";
 import { useSQLiteContext } from "expo-sqlite";
-import { AppState, View } from "react-native";
+import { View } from "react-native";
 import { Page, Tile, s } from "../../dashboard";
 import { Label, Button } from "../../ui";
 import { Chip, useDiaryLabels } from "../../diaryUI";
 import {
-  dayKey,
+  dailySummary,
   diary,
   portion,
   shift,
@@ -27,22 +27,7 @@ export default function Food() {
     meal: string;
     day: string;
   } | null>(null);
-  const [, refresh] = useState(0);
-  useFocusEffect(
-    useCallback(() => {
-      const update = () => refresh((n) => n + 1);
-      update();
-      const sub = AppState.addEventListener("change", (state) => {
-        if (state === "active") update();
-      });
-      const timer = setInterval(update, 60000);
-      return () => {
-        sub.remove();
-        clearInterval(timer);
-      };
-    }, []),
-  );
-  const today = dayKey(new Date());
+  const today = useToday();
   const day = selected ?? today;
   function go(key: string) {
     select(key === today ? null : key);
@@ -76,8 +61,10 @@ export default function Food() {
       </Page>
     );
   const entries = repo.entries(day);
-  const total = sum(entries);
-  const target = storage(db).nutrition();
+  const { total, balance } = dailySummary(
+    entries,
+    day === today ? storage(db).nutrition() : null,
+  );
   const groups = Array.from(new Set([...kinds, ...entries.map((e) => e.meal)]));
   return (
     <Page key={day} demo={false} title={t("food")}>
@@ -111,10 +98,10 @@ export default function Food() {
         <Label variant="label" style={s.ink}>
           {macros(total)}
         </Label>
-        {target && !target.stale && day === today && (
+        {balance !== null && (
           <Label style={s.ink}>
-            {t(total.kcal > target.kcal ? "aboveGoal" : "remainingGoal")} ·{" "}
-            {fmt(Math.abs(target.kcal - total.kcal))} {t("kcal")}
+            {t(balance < 0 ? "aboveGoal" : "remainingGoal")} ·{" "}
+            {fmt(Math.abs(balance))} {t("kcal")}
           </Label>
         )}
       </View>

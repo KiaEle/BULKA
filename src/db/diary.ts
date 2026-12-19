@@ -59,6 +59,36 @@ export function sum(entries: (Macros & { grams: number })[]) {
   }
   return total;
 }
+export function dailySummary(
+  entries: Entry[],
+  saved: (Macros & { stale: boolean }) | null,
+) {
+  const total = sum(entries);
+  const displayedKcal = Math.round(total.kcal * 100) / 100;
+  const target = saved && !saved.stale && saved.kcal > 0 ? saved : null;
+  const meals = new Map<string, Entry[]>();
+  for (const entry of entries) {
+    const group = meals.get(entry.meal);
+    if (group) group.push(entry);
+    else meals.set(entry.meal, [entry]);
+  }
+  return {
+    total,
+    target,
+    balance: target
+      ? Math.round((target.kcal - displayedKcal) * 100) / 100
+      : null,
+    percent: target ? Math.floor((displayedKcal * 100) / target.kcal) : null,
+    groups: Array.from(meals, ([name, items]) => ({
+      name,
+      items,
+      total: sum(items),
+    })),
+  };
+}
+export function barWidth(value: number, goal: number): `${number}%` {
+  return `${goal > 0 ? Math.max(0, Math.min(100, (value / goal) * 100)) : 0}%`;
+}
 export function diary(db: Db) {
   function transaction(fn: () => void) {
     db.execSync("BEGIN IMMEDIATE");

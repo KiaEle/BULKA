@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { migrate } from "../src/db/storage.ts";
 import {
   diary,
+  dailySummary,
+  barWidth,
   decimal,
   shift,
   portion,
@@ -16,6 +18,52 @@ import {
 } from "../src/db/diary.ts";
 const food = { name: "Test 'A'", kcal: 200, protein: 10, fat: 8, carbs: 22 };
 const day = "2026-12-19";
+const target = { kcal: 2000, protein: 100, fat: 70, carbs: 240, stale: false };
+test("Home has zero totals and hides absent or stale targets", () => {
+  for (const plan of [
+    null,
+    { ...target, stale: true },
+    { ...target, kcal: 0 },
+  ]) {
+    const empty = dailySummary([], plan);
+    assert.equal(empty.total.kcal, 0);
+    assert.equal(empty.balance, null);
+    assert.equal(empty.target, null);
+    assert.equal(empty.percent, null);
+  }
+  assert.equal(dailySummary([], target).balance, 2000);
+  assert.equal(barWidth(500, 0), "0%");
+});
+test("Home follows today's diary after edits, moves, and deletion", (t) => {
+  const { repo } = open(t);
+  const read = () => dailySummary(repo.entries(day), target);
+  repo.save(day, "breakfast", food, 125);
+  const [a] = repo.entries(day);
+  repo.save(day, "breakfast", a.id, 75);
+  repo.save(day, "custom:Second lunch", a.id, 100);
+  repo.save(shift(day, -1), "snack", a.id, 200);
+  assert.deepEqual(read().total, {
+    kcal: 600,
+    protein: 30,
+    fat: 24,
+    carbs: 66,
+  });
+  assert.equal(read().groups.length, 2);
+  assert.equal(read().groups[0].total.kcal, 400);
+  assert.equal(read().percent, 30);
+  assert.equal(read().balance, 1400);
+  repo.save(day, "breakfast", a.id, 825, a.entryId);
+  assert.equal(read().balance, 0);
+  assert.equal(read().percent, 100);
+  repo.save(day, "breakfast", a.id, 925, a.entryId);
+  assert.equal(read().percent, 110);
+  assert.equal(read().balance, -200);
+  assert.equal(barWidth(read().total.kcal, target.kcal), "100%");
+  repo.save(shift(day, -1), "breakfast", a.id, 925, a.entryId);
+  assert.equal(read().total.kcal, 350);
+  repo.remove(repo.entries(day)[0].entryId);
+  assert.equal(read().total.kcal, 200);
+});
 function open(t, path = ":memory:") {
   const db = new DatabaseSync(path);
   t.after(() => {

@@ -1,107 +1,221 @@
-import { Page, Tile, s } from "../../dashboard";
-import { useTranslation } from "react-i18next";
-import { Label, Button } from "../../ui";
+import { useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
-import { goal, meals, useDemo, weights } from "../../demo";
+import { useTranslation } from "react-i18next";
+import { useSQLiteContext } from "expo-sqlite";
+import { Page, Tile, s } from "../../dashboard";
+import { Label, Button } from "../../ui";
 import { colors } from "../../theme";
 import { useProfile } from "../../profile/context";
+import { factors } from "../../profile/model";
+import { Chip, useDiaryLabels } from "../../diaryUI";
+import { barWidth, dailySummary, diary } from "../../db/diary";
+import { storage } from "../../db/storage";
+import { useToday } from "../../useToday";
+import { RecipeDetails, recipeIdeas } from "../../RecipeDetails";
+import { EntryEditor } from "../../EntryEditor";
+
 export default function Home() {
   const { t, i18n } = useTranslation();
+  const { fmt, mealName, calories } = useDiaryLabels();
+  const { profile } = useProfile();
   const router = useRouter();
-  const nickname = useProfile().profile?.nickname;
-  const { totals, next } = useDemo();
-  const date = new Date().toLocaleDateString(i18n.language, {
+  const db = useSQLiteContext();
+  const day = useToday();
+  const [editor, setEditor] = useState<{ day: string; meal: string } | null>(
+    null,
+  );
+  const [expanded, expand] = useState(false);
+  if (!profile) return null;
+  if (editor) return <EntryEditor {...editor} close={() => setEditor(null)} />;
+  const entries = diary(db).entries(day);
+  const saved = storage(db).nutrition();
+  const { total, target, balance, percent, groups } = dailySummary(
+    entries,
+    saved,
+  );
+  const now = new Date();
+  const hour = now.getHours();
+  const meal =
+    hour < 11
+      ? "breakfast"
+      : hour < 15
+        ? "lunch"
+        : hour < 18
+          ? "snack"
+          : "dinner";
+  const date = now.toLocaleDateString(i18n.language, {
     weekday: "long",
     day: "numeric",
     month: "long",
   });
-  const pct = Math.round((totals.kcal / goal) * 100);
+  const idea = recipeIdeas[now.getDate() % recipeIdeas.length];
+  const weight = (n: number) =>
+    fmt(n / factors(profile.units).weight) +
+    " " +
+    t(profile.units === "metric" ? "kg" : "lb");
+  const { nickname, weight: current, target: desired, mode } = profile;
   return (
-    <Page title={nickname ? t("hi", { nickname }) : t("greeting")}>
+    <Page demo={false} title={nickname ? t("hi", { nickname }) : t("greeting")}>
       <Label variant="caption">{date}</Label>
       <View style={s.hero}>
         <View style={[s.row, s.wrap]}>
           <Label variant="label" style={s.ink}>
             {t("today")}
           </Label>
-          <Label variant="label" style={s.ink}>
-            {pct}%
-          </Label>
+          {percent !== null && (
+            <Label variant="label" style={s.ink}>
+              {percent}%
+            </Label>
+          )}
         </View>
         <Label variant="stat">
-          {totals.kcal}{" "}
+          {fmt(total.kcal)}{" "}
           <Label style={s.ink}>
-            / {goal} {t("kcal")}
+            {target ? "/ " + fmt(target.kcal) + " " : ""}
+            {t("kcal")}
           </Label>
         </Label>
-        <View style={[s.track, { backgroundColor: colors.limeTrack }]}>
-          <View
-            style={[s.fill, { width: `${pct}%`, backgroundColor: colors.ink }]}
-          />
-        </View>
-        <Label variant="label" style={s.ink}>
-          {t("left")} {goal - totals.kcal} {t("kcal")}
-        </Label>
-      </View>
-      <View style={[s.card, s.row]}>
-        {(
-          [
-            ["p", 130, colors.primary],
-            ["f", 100, colors.pink],
-            ["c", 345, colors.blue],
-          ] as const
-        ).map(([k, max, color]) => (
-          <View key={k} style={s.flex}>
-            <Label variant="caption">{t(k)}</Label>
-            <Label variant="label">
-              {totals[k]} {t("g")}
-            </Label>
-            <View style={s.track}>
+        {target && balance !== null ? (
+          <>
+            <View style={[s.track, { backgroundColor: colors.limeTrack }]}>
               <View
                 style={[
                   s.fill,
                   {
-                    width: `${(totals[k] / max) * 100}%`,
-                    backgroundColor: color,
+                    width: barWidth(total.kcal, target.kcal),
+                    backgroundColor: colors.ink,
                   },
                 ]}
               />
             </View>
-            <Label variant="caption">
-              / {max} {t("g")}
+            <Label variant="label" style={s.ink}>
+              {balance === 0
+                ? t("goalMet")
+                : t(balance < 0 ? "aboveGoal" : "remainingGoal") +
+                  " · " +
+                  fmt(Math.abs(balance)) +
+                  " " +
+                  t("kcal")}
             </Label>
+          </>
+        ) : (
+          <Label style={s.ink}>
+            {t(saved?.stale ? "reviewPlan" : "noPlan")}
+          </Label>
+        )}
+      </View>
+      <View style={[s.card, s.row]}>
+        {(
+          [
+            ["protein", "p", colors.primary],
+            ["fat", "f", colors.pink],
+            ["carbs", "c", colors.blue],
+          ] as const
+        ).map(([key, title, color]) => (
+          <View key={key} style={s.flex}>
+            <Label variant="caption">{t(title)}</Label>
+            <Label variant="label">
+              {fmt(total[key])} {t("g")}
+            </Label>
+            {target && (
+              <>
+                <View style={s.track}>
+                  <View
+                    style={[
+                      s.fill,
+                      {
+                        width: barWidth(total[key], target[key]),
+                        backgroundColor: color,
+                      },
+                    ]}
+                  />
+                </View>
+                <Label variant="caption">
+                  / {fmt(target[key])} {t("g")}
+                </Label>
+              </>
+            )}
           </View>
         ))}
       </View>
-      <Button title={t("diary")} onPress={() => router.navigate("/food")} />
-      {next ? (
-        <>
-          <Label variant="label">{t("next")}</Label>
-          <Tile
-            icon={next.icon}
-            title={t(next.key)}
-            detail={next.time}
-            action={() => router.navigate("/food")}
-          />
-        </>
-      ) : (
-        <Label>{t("done")}</Label>
-      )}
+      <Button title={t("addEntry")} onPress={() => setEditor({ meal, day })} />
+      <View style={[s.row, s.wrap]}>
+        <Chip title={t("diary")} onPress={() => router.navigate("/food")} />
+        <Chip
+          title={t("nutrition")}
+          onPress={() => router.push("/nutrition")}
+        />
+      </View>
+      <View style={s.card}>
+        <View style={[s.row, s.wrap]}>
+          <Label variant="label">{t("loggedMeals")}</Label>
+          <Label variant="badge">
+            {groups.length}
+            {profile.meals ? " / " + profile.meals : ""}
+          </Label>
+        </View>
+        {!groups.length && <Label variant="caption">{t("emptyDay")}</Label>}
+        {groups.map((group) => (
+          <View key={group.name} style={s.row}>
+            <View style={s.flex}>
+              <Label>{mealName(group.name)}</Label>
+              <Label variant="caption" numberOfLines={2}>
+                {group.items.map((item) => item.name).join(", ")}
+              </Label>
+            </View>
+            <Label variant="caption">{calories(group.total)}</Label>
+            <Chip
+              title="＋"
+              label={t("addEntry") + " · " + mealName(group.name)}
+              onPress={() => setEditor({ meal: group.name, day })}
+            />
+          </View>
+        ))}
+      </View>
       <Tile
         icon="⚖️"
-        title={weights[6].toLocaleString(i18n.language) + " / 72 " + t("kg")}
-        detail={t("progress")}
-        action={() => router.navigate("/progress")}
+        title={
+          current === null
+            ? t("addWeight")
+            : t("weight") + " · " + weight(current)
+        }
+        detail={
+          desired === null
+            ? t("edit")
+            : t("desired") +
+              " · " +
+              weight(desired) +
+              (current === null
+                ? ""
+                : "\n" +
+                  t("gapWeight") +
+                  " · " +
+                  weight(Math.abs(desired - current)))
+        }
+        action={() => router.push("/setup")}
       />
-      <Label>{t("intro")}</Label>
-      <Label variant="label">{t("pick")}</Label>
+      {mode !== "silent" && (
+        <Label>
+          {t(
+            mode === "calm"
+              ? "friendly"
+              : mode === "coach"
+                ? "direct"
+                : profile.rough
+                  ? "roughSample"
+                  : "bold",
+          )}
+        </Label>
+      )}
+      <Label variant="label">{t("dailyIdea")}</Label>
       <Tile
-        icon={meals[3].icon}
-        title={t("burger")}
-        detail={t("recipes")}
-        action={() => router.navigate("/recipes")}
+        icon={idea.icon}
+        title={t(idea.key)}
+        detail={t("minutes", { n: idea.minutes })}
+        action={() => expand(!expanded)}
       />
+      {expanded && <RecipeDetails id={idea.key} close={() => expand(false)} />}
     </Page>
   );
 }
