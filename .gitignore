@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+.env*
+*.log
+*.p8
+*.p12
+*.mobileprovision
+*.key
+credentials.json
+coverage/
+*.tsbuildinfo

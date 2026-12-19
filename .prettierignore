@@ -1,0 +1,5 @@
+package-lock.json
+.expo
+dist
+coverage
+docs/BRIEF.md

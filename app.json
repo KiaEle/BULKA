@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "BULKA",
+    "slug": "bulka",
+    "version": "0.1.0",
+    "platforms": ["ios"],
+    "userInterfaceStyle": "dark"
+  }
+}
