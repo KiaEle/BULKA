@@ -2,6 +2,8 @@
   "expo": {
     "name": "BULKA",
     "slug": "bulka",
+    "scheme": "bulka",
+    "plugins": ["expo-router", "expo-localization"],
     "version": "0.1.0",
     "platforms": ["ios"],
     "userInterfaceStyle": "dark"
