@@ -1,0 +1,101 @@
+import { View, TextInput, Pressable } from "react-native";
+import { useTranslation } from "react-i18next";
+import { Label } from "./ui";
+import { s } from "./dashboard";
+import { colors, space, size, typography } from "./theme";
+import { kinds, type Macros } from "./db/diary";
+export function useDiaryLabels() {
+  const { t, i18n } = useTranslation();
+  const fmt = (n: number) =>
+    n.toLocaleString(i18n.language, { maximumFractionDigits: 2 });
+  const calories = (m: Macros) => fmt(m.kcal) + " " + t("kcal");
+  const macros = (m: Macros) =>
+    [
+      t("p") + " " + fmt(m.protein),
+      t("f") + " " + fmt(m.fat),
+      t("c") + " " + fmt(m.carbs),
+    ]
+      .map((label) => label + " " + t("g"))
+      .join(" · ");
+  const mealName = (key: string) =>
+    key.startsWith("custom:")
+      ? key.slice(7)
+      : t(kinds.find((k) => k === key) ?? "snack");
+  const date = (key: string) =>
+    new Date(key + "T12:00:00").toLocaleDateString(i18n.language, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  return { t, fmt, calories, macros, mealName, date };
+}
+export function Chip({
+  title,
+  onPress,
+  selected = false,
+  label,
+}: {
+  title: string;
+  onPress: () => void;
+  selected?: boolean;
+  label?: string;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label ?? title}
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={({ pressed }) => [
+        {
+          paddingHorizontal: space.md,
+          paddingVertical: space.sm,
+          minHeight: 44,
+          justifyContent: "center",
+          borderRadius: size.radius,
+          backgroundColor: selected ? colors.primary : colors.track,
+        },
+        pressed && s.fade,
+      ]}
+    >
+      <Label variant="caption" style={selected ? s.ink : undefined}>
+        {title}
+      </Label>
+    </Pressable>
+  );
+}
+export function Field({
+  title,
+  value,
+  change,
+  numeric = false,
+}: {
+  title: string;
+  value: string;
+  change: (v: string) => void;
+  numeric?: boolean;
+}) {
+  return (
+    <View style={{ gap: space.sm }}>
+      <Label variant="caption">{title}</Label>
+      <TextInput
+        accessibilityLabel={title}
+        value={value}
+        onChangeText={change}
+        maxLength={numeric ? 12 : 100}
+        keyboardType={numeric ? "decimal-pad" : "default"}
+        keyboardAppearance="dark"
+        selectionColor={colors.primary}
+        style={[
+          typography.body,
+          {
+            minHeight: size.touch,
+            paddingHorizontal: space.md,
+            borderRadius: size.radius,
+            backgroundColor: colors.track,
+          },
+        ]}
+      />
+    </View>
+  );
+}

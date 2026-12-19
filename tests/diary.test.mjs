@@ -1,0 +1,121 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { migrate } from "../src/db/storage.ts";
+import {
+  diary,
+  decimal,
+  shift,
+  portion,
+  sum,
+  validProduct,
+  validPortion,
+} from "../src/db/diary.ts";
+const food = { name: "Test 'A'", kcal: 200, protein: 10, fat: 8, carbs: 22 };
+const day = "2026-12-19";
+function open(t, path = ":memory:") {
+  const db = new DatabaseSync(path);
+  t.after(() => {
+    if (db.isOpen) db.close();
+  });
+  const adapter = {
+    execSync: (s) => db.exec(s),
+    getFirstSync: (s, ...p) => db.prepare(s).get(...p),
+    getAllSync: (s, ...p) => db.prepare(s).all(...p),
+    runSync: (s, ...p) => {
+      const r = db.prepare(s).run(...p);
+      return { ...r, lastInsertRowId: r.lastInsertRowid };
+    },
+  };
+  migrate(adapter);
+  return { db, repo: diary(adapter) };
+}
+test("Moving a serving and reopening a file preserves food and favorites", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "bulka-diary-"));
+  const file = join(dir, "test.db");
+  const { db, repo } = open(t, file);
+  repo.save(day, "snack", food, 100);
+  const [a] = repo.entries(day);
+  repo.favorite(a.id, true);
+  const yesterday = shift(day, -1);
+  repo.save(yesterday, "lunch", a.id, 12.5, a.entryId);
+  db.close();
+  const reopened = open(t, file);
+  t.after(() => rmSync(dir, { recursive: true }));
+  assert.deepEqual(reopened.repo.entries(day), []);
+  const [entry] = reopened.repo.entries(yesterday);
+  assert.equal(entry.favorite, 1);
+  assert.equal(entry.meal, "lunch");
+  assert.equal(entry.grams, 12.5);
+  assert.equal(entry.name, food.name);
+});
+test("Portions, comma input, and sums before rounding", () => {
+  assert.equal(decimal(" 12,5 "), 12.5);
+  assert.deepEqual(portion(food, 125), {
+    kcal: 250,
+    protein: 12.5,
+    fat: 10,
+    carbs: 27.5,
+  });
+  assert.equal(
+    sum(Array(10).fill({ ...food, grams: 0.1 })).protein.toFixed(2),
+    "0.10",
+  );
+  for (const v of ["", "-2", "1.2.3", "1e4", "0", "10001"])
+    assert.equal(validPortion(decimal(v)), false);
+  for (const patch of [
+    { name: " " },
+    { fat: NaN },
+    { protein: -1 },
+    { carbs: 99 },
+    { kcal: Infinity },
+  ])
+    assert.equal(validProduct({ ...food, ...patch }), false);
+});
+test("Local calendar crosses months, leap days and years", () => {
+  assert.equal(shift("2024-03-01", -1), "2024-02-29");
+  assert.equal(shift("2025-12-31", 1), "2026-01-01");
+});
+test("Library, favorites, grouping, editing, calendar and deletion", (t) => {
+  const { db, repo } = open(t);
+  repo.save(day, "breakfast", food, 125);
+  const [a] = repo.entries(day);
+  repo.favorite(a.id, true);
+  repo.save(day, "breakfast", a.id, 75);
+  repo.save(shift(day, -1), "custom:Второй ужин", a.id, 50);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM meal").get().n, 2);
+  assert.equal(repo.products().length, 1);
+  assert.equal(repo.products()[0].favorite, 1);
+  assert.deepEqual(
+    repo.days().map((r) => r.day),
+    [day, shift(day, -1)],
+  );
+  assert.equal(sum(repo.entries(day)).kcal, 400);
+  repo.save(day, "lunch", a.id, 100, a.entryId);
+  assert.equal(sum(repo.entries(day)).kcal, 350);
+  assert.equal(sum(repo.entries(shift(day, -1))).kcal, 100);
+  repo.remove(a.entryId);
+  assert.equal(sum(repo.entries(day)).kcal, 150);
+  repo.remove(repo.entries(day)[0].entryId);
+  assert.equal(repo.days().length, 1);
+  assert.equal(repo.products()[0].favorite, 1);
+  repo.favorite(a.id, false);
+  assert.equal(repo.products()[0].favorite, 0);
+});
+test("Replacement retains other entries and failed writes leave no partial data", (t) => {
+  const { repo, db } = open(t);
+  repo.save(day, "snack", food, 100);
+  const [a] = repo.entries(day);
+  repo.save(day, "snack", a.id, 120);
+  repo.save(day, "dinner", { ...food, name: "B", kcal: 220 }, 100, a.entryId);
+  assert.equal(sum(repo.entries(day)).kcal, 460);
+  assert.throws(() => repo.save(day, "breakfast", 999, 100));
+  assert.throws(() => repo.save(day, "breakfast", food, 20, 999));
+  assert.throws(() => repo.save("2026-02-30", "lunch", food, 100));
+  assert.equal(repo.products().length, 2);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM meal").get().n, 2);
+  assert.equal(repo.entries(day).length, 2);
+});

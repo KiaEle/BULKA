@@ -18,6 +18,9 @@ export function Page({
   const insets = useSafeAreaInsets();
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="interactive"
       contentInsetAdjustmentBehavior="never"
       style={s.page}
       contentContainerStyle={[
