@@ -1,5 +1,5 @@
 # Архитектура
 
-Expo SDK 58, React Native 0.88, React 19.3, строгий TypeScript. expo-router/entry открывает стек в src/app/_layout.tsx. Маршруты / и /language соответствуют index.tsx и language.tsx.
+Expo SDK 58, React Native 0.88, React 19.3, строгий TypeScript. expo-router/entry открывает стек в src/app/_layout.tsx. В группе (tabs) пять маршрутов NativeTabs. Настройка /language открывается поверх вкладок. В src/dashboard.tsx находятся Page и Tile. DemoProvider в src/demo.tsx связывает дневник и главную в памяти. При подключении реальных данных исключить примеры из рабочего сценария.
 
 Общие компоненты живут в src/ui.tsx, оформление в src/theme.ts, имя и слоган в src/brand.ts. В src/i18n собраны типизированные ресурсы ru.json и en.json. При запуске выбирается первый поддерживаемый язык из списка iOS, иначе английский. Переключение работает локально. Персональные настройки планируется сохранять с этапа 04. Расчёты отделять от интерфейса и SQLite.
