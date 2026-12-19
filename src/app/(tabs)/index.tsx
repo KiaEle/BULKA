@@ -5,9 +5,11 @@ import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { goal, meals, useDemo, weights } from "../../demo";
 import { colors } from "../../theme";
+import { useProfile } from "../../profile/context";
 export default function Home() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const nickname = useProfile().profile?.nickname;
   const { totals, next } = useDemo();
   const date = new Date().toLocaleDateString(i18n.language, {
     weekday: "long",
@@ -16,7 +18,7 @@ export default function Home() {
   });
   const pct = Math.round((totals.kcal / goal) * 100);
   return (
-    <Page title={t("hello")}>
+    <Page title={nickname ? t("hi", { nickname }) : t("greeting")}>
       <Label variant="caption">{date}</Label>
       <View style={s.hero}>
         <View style={[s.row, s.wrap]}>

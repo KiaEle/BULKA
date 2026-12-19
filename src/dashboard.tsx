@@ -7,9 +7,11 @@ import { colors, space, size } from "./theme";
 import { brand } from "./brand";
 export function Page({
   title,
+  demo = true,
   children,
 }: {
   title: string;
+  demo?: boolean;
   children: ReactNode;
 }) {
   const { t } = useTranslation();
@@ -30,7 +32,7 @@ export function Page({
       <View style={s.body}>
         <View style={s.row}>
           <Label variant="slogan">{brand.name}</Label>
-          <Label variant="badge">{t("demo")}</Label>
+          {demo && <Label variant="badge">{t("demo")}</Label>}
         </View>
         <Label accessibilityRole="header" variant="heading">
           {title}

@@ -13,7 +13,12 @@ import { colors, space, size, typography } from "./theme";
 export function Screen({ children }: { children: ReactNode }) {
   return (
     <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        contentContainerStyle={styles.scroll}
+      >
         <View style={styles.body}>{children}</View>
       </ScrollView>
     </SafeAreaView>

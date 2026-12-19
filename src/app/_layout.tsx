@@ -1,5 +1,10 @@
 import i18n from "../i18n";
-import { SQLiteProvider, type SQLiteDatabase } from "expo-sqlite";
+import {
+  SQLiteProvider,
+  useSQLiteContext,
+  type SQLiteDatabase,
+} from "expo-sqlite";
+import { ProfileContext } from "../profile/context";
 import { migrate, storage } from "../db/storage";
 import { useState } from "react";
 import { Screen, Label, Button } from "../ui";
@@ -30,12 +35,35 @@ export default function Layout() {
       }}
     >
       <StatusBar style="light" />
+      <Routes />
+    </SQLiteProvider>
+  );
+}
+function Routes() {
+  const db = useSQLiteContext();
+  const [profile, setProfile] = useState(() => storage(db).profile());
+  return (
+    <ProfileContext.Provider
+      value={{
+        profile,
+        save(p) {
+          storage(db).saveProfile(p, i18n.language === "ru" ? "ru" : "en");
+          setProfile(p);
+        },
+      }}
+    >
       <Stack
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
         }}
-      />
-    </SQLiteProvider>
+      >
+        <Stack.Protected guard={!!profile}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="language" />
+        </Stack.Protected>
+        <Stack.Screen name="setup" />
+      </Stack>
+    </ProfileContext.Provider>
   );
 }

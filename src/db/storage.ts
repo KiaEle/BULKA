@@ -1,4 +1,5 @@
 import type { SQLiteDatabase } from "expo-sqlite";
+import type { Profile } from "../profile/model";
 type Db = Pick<SQLiteDatabase, "execSync" | "getFirstSync" | "runSync">;
 type Language = "ru" | "en";
 const migrations = [
@@ -20,6 +21,7 @@ CREATE TABLE favorite_recipe(recipe_id INTEGER PRIMARY KEY REFERENCES recipe ON 
 CREATE TABLE reminder(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, time TEXT NOT NULL, days INTEGER NOT NULL CHECK(days BETWEEN 1 AND 127), enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)));
 CREATE TABLE motivation_settings(id INTEGER PRIMARY KEY CHECK(id=1), mode TEXT NOT NULL DEFAULT 'silent' CHECK(mode IN ('silent','calm','coach','rage')), rough INTEGER NOT NULL DEFAULT 0 CHECK(rough IN (0,1)));
 `,
+  `ALTER TABLE user_profile ADD COLUMN current_kg REAL CHECK(current_kg>0);`,
 ];
 export function migrate(db: Db) {
   db.execSync("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;");
@@ -42,6 +44,50 @@ export function migrate(db: Db) {
 }
 export function storage(db: Db) {
   return {
+    profile(): Profile | null {
+      const row = db.getFirstSync<Omit<Profile, "rough"> & { rough: number }>(`
+      SELECT COALESCE(p.nickname,'') nickname,p.age,p.height_cm height,p.current_kg weight,
+      p.activity,p.meals_per_day meals,g.target_kg target,g.goal,a.units,m.mode,m.rough
+      FROM user_profile p JOIN user_goals g ON g.id=p.id JOIN app_settings a ON a.id=p.id
+      JOIN motivation_settings m ON m.id=p.id WHERE p.id=1`);
+      return row ? { ...row, rough: row.rough === 1 } : null;
+    },
+    saveProfile(p: Profile, language?: Language) {
+      db.execSync("BEGIN IMMEDIATE");
+      try {
+        db.runSync(
+          `INSERT INTO user_profile(id,nickname,age,height_cm,current_kg,activity,meals_per_day)
+        VALUES(1,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET nickname=excluded.nickname,age=excluded.age,
+        height_cm=excluded.height_cm,current_kg=excluded.current_kg,activity=excluded.activity,meals_per_day=excluded.meals_per_day`,
+          p.nickname,
+          p.age,
+          p.height,
+          p.weight,
+          p.activity,
+          p.meals,
+        );
+        db.runSync(
+          "INSERT INTO user_goals(id,goal,target_kg) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET goal=excluded.goal,target_kg=excluded.target_kg",
+          p.goal,
+          p.target,
+        );
+        db.runSync(
+          "INSERT INTO app_settings(id,units) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET units=excluded.units",
+          p.units,
+        );
+        if (language)
+          db.runSync("UPDATE app_settings SET language=? WHERE id=1", language);
+        db.runSync(
+          "INSERT INTO motivation_settings(id,mode,rough) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET mode=excluded.mode,rough=excluded.rough",
+          p.mode,
+          Number(p.rough),
+        );
+        db.execSync("COMMIT");
+      } catch (error) {
+        db.execSync("ROLLBACK");
+        throw error;
+      }
+    },
     language: () =>
       db.getFirstSync<{ language: Language | null }>(
         "SELECT language FROM app_settings WHERE id=1",

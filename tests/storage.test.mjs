@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { migrate, storage } from "../src/db/storage.ts";
+import { draft, validate } from "../src/profile/model.ts";
 function adapter(db) {
   return {
     execSync: (sql) => db.exec(sql),
@@ -21,11 +22,23 @@ test("Reopen SQLite, preserve settings and isolate the demo", () => {
     const repo = storage(adapter(db));
     repo.saveLanguage("ru");
     repo.saveLanguage("en");
+    const { profile } = validate({
+      ...draft(null),
+      age: "27",
+      nickname: "Саша",
+      weight: "66,3",
+      target: "70",
+      meals: "5",
+      mode: "rage",
+      rough: true,
+    });
+    repo.saveProfile(profile);
     repo.saveDemo("today", ["toast", "shake"]);
     db.close();
     db = new DatabaseSync(path);
     migrate(adapter(db));
     const restored = storage(adapter(db));
+    assert.deepEqual(restored.profile(), profile);
     assert.equal(restored.language(), "en");
     assert.deepEqual(restored.demo("today"), ["toast", "shake"]);
     assert.equal(restored.demo("tomorrow"), undefined);
@@ -41,6 +54,39 @@ test("Reopen SQLite, preserve settings and isolate the demo", () => {
   } finally {
     db.close();
     rmSync(dir, { recursive: true });
+  }
+});
+test("Upgrade stage 04, edit a profile and roll back all four tables on failure", () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    const io = adapter(db);
+    migrate(io);
+    const repo = storage(io);
+    repo.saveLanguage("ru");
+    repo.saveDemo("today", ["toast"]);
+    db.exec(
+      "ALTER TABLE user_profile DROP COLUMN current_kg; PRAGMA user_version=1;",
+    );
+    migrate(io);
+    assert.equal(repo.profile(), null);
+    assert.equal(repo.language(), "ru");
+    assert.deepEqual(repo.demo("today"), ["toast"]);
+    const { profile } = validate({ ...draft(null), age: "22" });
+    repo.saveProfile(profile, "en");
+    const edit = { ...profile, nickname: "O'Neil", meals: 6 };
+    repo.saveProfile(edit);
+    assert.throws(
+      () =>
+        repo.saveProfile(
+          { ...edit, age: 30, mode: "invalid", units: "imperial", target: 77 },
+          "ru",
+        ),
+      /CHECK/,
+    );
+    assert.deepEqual(repo.profile(), edit);
+    assert.equal(repo.language(), "en");
+  } finally {
+    db.close();
   }
 });
 test("A failed migration rolls back and newer versions are rejected", () => {
