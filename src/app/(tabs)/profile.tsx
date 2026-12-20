@@ -39,14 +39,19 @@ export default function Profile() {
             }
           }}
         />
-        <Button title={t("cancel")} onPress={() => setTone(null)} />
+        <Button
+          variant="text"
+          title={t("cancel")}
+          onPress={() => setTone(null)}
+        />
       </Page>
     );
   return (
     <Page title={t("profile")} demo={false}>
       <Summary data={profile} />
       <Button
-        title={t("tone") + " ? " + t(profile.mode)}
+        variant="secondary"
+        title={t("tone") + " · " + t(profile.mode)}
         onPress={() => setTone({ mode: profile.mode, rough: profile.rough })}
       />
       {saved && (

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Switch, View } from "react-native";
+import { Pressable, Switch, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { colors, space } from "./theme";
 import { s } from "./dashboard";
 import { Button, Label } from "./ui";
 import { modes } from "./profile/model";
@@ -23,45 +24,92 @@ export function TonePicker({
   const { t } = useTranslation();
   const lib = useLibrary();
   const [example, setExample] = useState(0);
-  const event = events[example % events.length];
+  const [open, setOpen] = useState(false);
+  const pool = phrases(lib, value, events[example % events.length]);
   return (
     <>
       <Label variant="caption">{t("toneHint")}</Label>
-      <Button
-        title={t("moreExamples")}
-        onPress={() => setExample(example + 1)}
-      />
-      {modes.map((mode) => {
-        const tone = {
-          mode,
-          rough: mode === "rage" && value.mode === mode && value.rough,
-        };
-        const pool = phrases(lib, tone, event);
-        return (
-          <View style={s.card} key={mode}>
-            <Label>
-              {pool.length
-                ? pool[Math.floor(example / events.length) % pool.length]
-                : t("quiet")}
-            </Label>
-            <Button
-              title={t(mode)}
-              selected={value.mode === mode}
-              onPress={() => onChange(tone)}
+      <View style={s.card}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("tone") + ", " + t(value.mode)}
+          accessibilityState={{ expanded: open }}
+          onPress={() => setOpen(!open)}
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: space.sm,
+            minHeight: 44,
+          }}
+        >
+          <Label variant="label" style={{ flex: 1 }}>
+            {t(value.mode)}
+          </Label>
+          <Label style={{ color: colors.primary }}>
+            {open ? "\u2303" : "\u2304"}
+          </Label>
+        </Pressable>
+        {open &&
+          modes.map((mode) => {
+            const selected = mode === value.mode;
+            return (
+              <Pressable
+                key={mode}
+                accessibilityRole="radio"
+                accessibilityLabel={t(mode)}
+                accessibilityState={{ selected, checked: selected }}
+                onPress={() => {
+                  if (!selected) onChange({ mode, rough: false });
+                  setOpen(false);
+                }}
+                style={({ pressed }) => ({
+                  borderTopWidth: 1,
+                  borderColor: colors.track,
+                  minHeight: 48,
+                  justifyContent: "center",
+                  paddingVertical: space.sm,
+                  opacity: pressed ? 0.65 : 1,
+                })}
+              >
+                <Label
+                  variant="label"
+                  style={{ color: selected ? colors.primary : colors.text }}
+                >
+                  {selected ? "\u2713 " : ""}
+                  {t(mode)}
+                </Label>
+              </Pressable>
+            );
+          })}
+        {value.mode === "rage" && (
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: space.sm,
+            }}
+          >
+            <Label style={{ flex: 1 }}>{t("rough")}</Label>
+            <Switch
+              accessibilityLabel={t("rough")}
+              value={value.rough}
+              onValueChange={(rough) => onChange({ ...value, rough })}
             />
-            {mode === "rage" && value.mode === mode && (
-              <>
-                <Label>{t("rough")}</Label>
-                <Switch
-                  accessibilityLabel={t("rough")}
-                  value={value.rough}
-                  onValueChange={(rough) => onChange({ mode, rough })}
-                />
-              </>
-            )}
           </View>
-        );
-      })}
+        )}
+        <Label accessibilityLiveRegion="polite">
+          {pool.length
+            ? pool[Math.floor(example / events.length) % pool.length]
+            : t("quiet")}
+        </Label>
+        {!!pool.length && (
+          <Button
+            variant="text"
+            title={t("moreExamples")}
+            onPress={() => setExample(example + 1)}
+          />
+        )}
+      </View>
     </>
   );
 }
@@ -81,6 +129,7 @@ export function MotivationCard({
       <Label variant="caption">{t(tone.mode)}</Label>
       <Label>{pool[index]}</Label>
       <Button
+        variant="text"
         title={t("anotherPhrase")}
         onPress={() => setIndex(draw(pool.length, index))}
       />

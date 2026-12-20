@@ -35,11 +35,14 @@ export function Button({
   title,
   onPress,
   selected,
+  variant = "primary",
 }: {
   title: string;
   onPress: () => void;
   selected?: boolean;
+  variant?: "primary" | "secondary" | "text";
 }) {
+  const active = variant === "primary" && selected !== false;
   return (
     <Pressable
       accessibilityRole="button"
@@ -47,11 +50,19 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        selected !== false && styles.active,
+        active && styles.active,
+        variant === "text" && styles.textButton,
         pressed && styles.pressed,
       ]}
     >
-      <Label variant="label" style={selected !== false && styles.dark}>
+      <Label
+        variant={variant === "text" ? "caption" : "label"}
+        style={[
+          styles.buttonLabel,
+          active && styles.dark,
+          variant === "text" && styles.link,
+        ]}
+      >
         {title}
       </Label>
     </Pressable>
@@ -67,14 +78,26 @@ const styles = StyleSheet.create({
     gap: space.md,
   },
   button: {
+    maxWidth: "100%",
+    flexShrink: 1,
     backgroundColor: colors.surface,
     borderRadius: size.radius,
     minHeight: size.touch,
-    padding: space.md,
+    paddingHorizontal: space.md,
+    paddingVertical: 12,
     alignItems: "center",
     justifyContent: "center",
   },
   active: { backgroundColor: colors.primary },
+  buttonLabel: { textAlign: "center", maxWidth: "100%" },
+  textButton: {
+    backgroundColor: "transparent",
+    minHeight: 44,
+    paddingVertical: space.sm,
+    paddingHorizontal: space.sm,
+    alignSelf: "center",
+  },
+  link: { color: colors.primary },
   dark: { color: colors.background },
   pressed: { opacity: 0.75 },
 });

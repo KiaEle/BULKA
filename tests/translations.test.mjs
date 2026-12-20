@@ -9,6 +9,11 @@ test("Translation keys match and values are present", () => {
   for (const value of [...Object.values(ru), ...Object.values(en)])
     assert.ok(value.trim());
 });
+test("Russian labels survive encoding changes", () => {
+  for (const [key, value] of Object.entries(ru))
+    assert.doesNotMatch(value, /\?{2,}|�/, key);
+  assert.equal(ru.anotherPhrase, "Другая фраза");
+});
 test("Switching language updates the labels offline", async () => {
   const instance = createInstance();
   await instance.init({
