@@ -90,7 +90,8 @@ export function storage(db: Db) {
     },
     profile(): Profile | null {
       const row = db.getFirstSync<Omit<Profile, "rough"> & { rough: number }>(`
-      SELECT COALESCE(p.nickname,'') nickname,p.age,p.height_cm height,p.current_kg weight,
+      SELECT COALESCE(p.nickname,'') nickname,p.age,p.height_cm height,
+      COALESCE((SELECT kg FROM weight_entry ORDER BY measured_at DESC,id DESC LIMIT 1),p.current_kg) weight,
       p.activity,p.meals_per_day meals,g.target_kg target,g.goal,a.units,m.mode,m.rough
       FROM user_profile p JOIN user_goals g ON g.id=p.id JOIN app_settings a ON a.id=p.id
       JOIN motivation_settings m ON m.id=p.id WHERE p.id=1`);
@@ -102,7 +103,7 @@ export function storage(db: Db) {
         db.runSync(
           `INSERT INTO user_profile(id,nickname,age,height_cm,current_kg,activity,meals_per_day)
         VALUES(1,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET nickname=excluded.nickname,age=excluded.age,
-        height_cm=excluded.height_cm,current_kg=excluded.current_kg,activity=excluded.activity,meals_per_day=excluded.meals_per_day`,
+        height_cm=excluded.height_cm,current_kg=CASE WHEN EXISTS(SELECT 1 FROM weight_entry) THEN user_profile.current_kg ELSE excluded.current_kg END,activity=excluded.activity,meals_per_day=excluded.meals_per_day`,
           p.nickname,
           p.age,
           p.height,

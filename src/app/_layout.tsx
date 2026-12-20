@@ -46,9 +46,13 @@ function Routes() {
     <ProfileContext.Provider
       value={{
         profile,
+        hasHistory: !!db.getFirstSync("SELECT 1 FROM weight_entry LIMIT 1"),
+        reload() {
+          setProfile(storage(db).profile());
+        },
         save(p) {
           storage(db).saveProfile(p, i18n.language === "ru" ? "ru" : "en");
-          setProfile(p);
+          setProfile(storage(db).profile());
         },
       }}
     >

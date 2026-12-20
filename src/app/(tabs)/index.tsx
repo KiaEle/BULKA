@@ -210,7 +210,7 @@ export default function Home() {
         }
         detail={
           desired === null
-            ? t("edit")
+            ? t("logWeight")
             : t("desired") +
               " · " +
               weight(desired) +
@@ -221,7 +221,7 @@ export default function Home() {
                   " · " +
                   weight(Math.abs(desired - current)))
         }
-        action={() => router.push("/setup")}
+        action={() => router.navigate("/progress")}
       />
       {mode !== "silent" && (
         <Label>

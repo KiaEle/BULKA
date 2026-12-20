@@ -36,7 +36,7 @@ const samples = {
 export default function Setup() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
-  const { profile, save } = useProfile();
+  const { profile, save, hasHistory } = useProfile();
   const [page, setPage] = useState(profile ? 1 : 0);
   const [data, setData] = useState(() => draft(profile));
   const [finished, setFinished] = useState(false);
@@ -200,7 +200,13 @@ export default function Setup() {
             />
           ))}
           {field("height", t("height") + " · " + t(metric ? "cm" : "inch"))}
-          {field("weight", t("weight") + " · " + t(metric ? "kg" : "lb"))}
+          {hasHistory ? (
+            <Label variant="caption">
+              {t("weightFromLog")} · {data.weight} {t(metric ? "kg" : "lb")}
+            </Label>
+          ) : (
+            field("weight", t("weight") + " · " + t(metric ? "kg" : "lb"))
+          )}
           {field("target", t("desired") + " · " + t(metric ? "kg" : "lb"))}
         </>
       )}
