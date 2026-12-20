@@ -1,0 +1,110 @@
+{
+  "calm": {
+    "start": [
+      "Start with a favourite dish. Take a look at Recipes.",
+      "Had breakfast already? Log it while it’s fresh in your mind.",
+      "What sounds good today? Add it to your plan."
+    ],
+    "soon": [
+      "A meal is coming up. Does the time still work for you?",
+      "Got a minute? Check the ingredients for your next dish.",
+      "A break is coming up. Feel free to adjust the plan."
+    ],
+    "logged": [
+      "Entry saved. Small steps count.",
+      "Enjoyed that dish? Save the recipe to your favourites.",
+      "Your diary is underway. Keep going at your own pace."
+    ],
+    "complete": [
+      "You’ve reached your daily target. Check in with how you feel.",
+      "Daily target reached. Take a moment to relax.",
+      "Daily target reached. Which dish did you enjoy most?"
+    ],
+    "evening": [
+      "This evening, you could pick tomorrow’s breakfast.",
+      "Have a favourite recipe? Save it for another day.",
+      "The day is winding down. Leave some time for yourself."
+    ]
+  },
+  "coach": {
+    "start": [
+      "Pick a dish. Set a time. Plan made.",
+      "Keep it simple. Log your first meal when you’re done.",
+      "Open Recipes and pick something you have time to make."
+    ],
+    "soon": [
+      "Meal coming up. Check your ingredients.",
+      "Open your plan. Set up for the next dish.",
+      "Schedule changed? Reschedule the meal now."
+    ],
+    "logged": [
+      "Logged. Keep that rhythm.",
+      "Check your serving against the entry. Details matter.",
+      "Save a winning recipe. You’ll use it again."
+    ],
+    "complete": [
+      "Daily target reached. Note what worked.",
+      "Target reached. Review your plan.",
+      "Target met. Make time for recovery."
+    ],
+    "evening": [
+      "Set up tomorrow’s plan. Start with breakfast.",
+      "Review the day. Pick one recipe for tomorrow.",
+      "Check what you ate against your diary. Then rest."
+    ]
+  },
+  "rage": {
+    "start": [
+      "The fridge won’t come to you. What’s on the menu?",
+      "Scrolling takes a break. The menu takes the stage.",
+      "Operation What’s Cooking starts now."
+    ],
+    "soon": [
+      "Your plate has booked a meeting. Rescheduling is allowed.",
+      "Kitchen calling. Plan locked in, recipe standing by.",
+      "Clock’s ticking. Find out where the spatula is hiding."
+    ],
+    "logged": [
+      "Diary updated. Applause for the chef!",
+      "Entry logged. Even the calculator needs a job.",
+      "The food left a trail. Your diary has the evidence."
+    ],
+    "complete": [
+      "Target conquered. Give that pan a well-earned rest!",
+      "Target reached. Did someone order a fanfare?",
+      "Target met. The dishwashing medal is still in development."
+    ],
+    "evening": [
+      "Tomorrow’s breakfast is holding auditions. Open Recipes.",
+      "Evening quest. Pick tomorrow’s menu in a minute.",
+      "Kitchen signing off. Check tomorrow’s plan."
+    ]
+  },
+  "rough": {
+    "start": [
+      "What the hell should we cook? Check Recipes.",
+      "To hell with boring menus. Pick a favourite.",
+      "Damn, so many choices! Start with one recipe."
+    ],
+    "soon": [
+      "Where’s that damn spatula? Cooking time is near.",
+      "Meal coming up. Find that damn can opener.",
+      "Damn, that’s soon! Check the time in your plan."
+    ],
+    "logged": [
+      "Damn smooth. Entry logged.",
+      "Hell yeah, the diary has a plot!",
+      "Logged. To hell with mental maths."
+    ],
+    "complete": [
+      "Hell yeah, target reached!",
+      "Daily target met. Damn, that feels good.",
+      "Target reached. To hell with chasing numbers."
+    ],
+    "evening": [
+      "To hell with the morning rush. Pick breakfast now.",
+      "Damn, evening already! What’s on tomorrow’s menu?",
+      "Tomorrow’s plan in a minute? Damn good idea."
+    ]
+  }
+}

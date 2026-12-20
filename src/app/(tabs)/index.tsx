@@ -1,3 +1,5 @@
+import { MotivationCard } from "../../motivation-ui";
+import { scenario } from "../../motivation";
 import { useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
@@ -39,6 +41,7 @@ export default function Home() {
   );
   const now = new Date();
   const upcoming = diary(db).next(day, now.toTimeString().slice(0, 5));
+  const event = scenario(balance, entries.length, day, now, upcoming);
   const nextDish = recipeIdeas.find((d) => d.key === upcoming?.dish);
   const hour = now.getHours();
   const meal =
@@ -224,17 +227,11 @@ export default function Home() {
         action={() => router.navigate("/progress")}
       />
       {mode !== "silent" && (
-        <Label>
-          {t(
-            mode === "calm"
-              ? "friendly"
-              : mode === "coach"
-                ? "direct"
-                : profile.rough
-                  ? "roughSample"
-                  : "bold",
-          )}
-        </Label>
+        <MotivationCard
+          key={[day, mode, profile.rough, event].join("-")}
+          tone={profile}
+          event={event}
+        />
       )}
       <Label variant="label">{t("dailyIdea")}</Label>
       <Tile

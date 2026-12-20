@@ -196,11 +196,7 @@
   "coach": "Coach",
   "rage": "RAGE MODE",
   "quiet": "No motivational messages",
-  "friendly": "Time for a snack if you feel like one.",
-  "direct": "Got a plan? Time to cook!",
-  "bold": "Sandwich. Now. No negotiations.",
   "rough": "Allow strong language",
-  "roughSample": "Enough scrolling. Go eat a damn sandwich!",
   "nextStep": "Continue",
   "finish": "Save profile",
   "edit": "Edit profile",
@@ -246,5 +242,8 @@
   "allergens": "Allergens",
   "dbError": "Could not open the database.",
   "retry": "Retry",
-  "saveError": "Changes were not saved. Please try again."
+  "saveError": "Changes were not saved. Please try again.",
+  "moreExamples": "More examples",
+  "anotherPhrase": "Another message",
+  "saveTone": "Save style"
 }

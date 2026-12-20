@@ -1,5 +1,6 @@
+import { TonePicker } from "../motivation-ui";
 import { useEffect, useState } from "react";
-import { View, TextInput, Alert, Switch } from "react-native";
+import { View, TextInput, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Button, Label, Screen } from "../ui";
@@ -10,7 +11,6 @@ import {
   activities,
   draft,
   goals,
-  modes,
   validate,
   type Draft,
 } from "../profile/model";
@@ -27,12 +27,7 @@ const steps = [
   "tone",
   "check",
 ] as const;
-const samples = {
-  silent: "quiet",
-  calm: "friendly",
-  coach: "direct",
-  rage: "bold",
-} as const;
+
 export default function Setup() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -232,34 +227,7 @@ export default function Setup() {
           {field("meals", t("count"))}
         </>
       )}
-      {step === "tone" && (
-        <>
-          <Label variant="caption">{t("toneHint")}</Label>
-          {modes.map((mode) => (
-            <View style={s.card} key={mode}>
-              <Label>{t(samples[mode])}</Label>
-              <Button
-                title={t(mode)}
-                selected={data.mode === mode}
-                onPress={() =>
-                  update({ mode, rough: mode === "rage" && data.rough })
-                }
-              />
-            </View>
-          ))}
-          {data.mode === "rage" && (
-            <View style={s.card}>
-              <Label>{t("rough")}</Label>
-              <Switch
-                accessibilityLabel={t("rough")}
-                value={data.rough}
-                onValueChange={(rough) => update({ rough })}
-              />
-              {data.rough && <Label>{t("roughSample")}</Label>}
-            </View>
-          )}
-        </>
-      )}
+      {step === "tone" && <TonePicker value={data} onChange={update} />}
       {step === "check" && result.profile && <Summary data={result.profile} />}
       <Button
         title={t(
