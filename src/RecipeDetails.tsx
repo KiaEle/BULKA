@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { Alert, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -81,15 +81,20 @@ export function RecipeDetails({
   dish,
   pick,
   close,
+  planning = false,
+  initial = 1,
 }: {
   dish: Dish;
-  pick: PickDish;
+  pick?: PickDish;
+  planning?: boolean;
+  initial?: number;
   close: () => void;
 }) {
   const { t, fmt, calories, macros } = useDiaryLabels();
   const { names, text } = useCatalog();
   const { ids, toggle } = useFavorites();
-  const [count, change] = useState(1);
+  const router = useRouter();
+  const [count, change] = useState(initial);
   const recipe = text[dish.key];
   const { totals } = recipeFacts(dish, nutrients, count);
   return (
@@ -108,14 +113,37 @@ export function RecipeDetails({
           }}
         />
       </View>
-      <Portions count={count} change={change} />
+      {pick ? (
+        <Portions count={count} change={change} />
+      ) : (
+        <Label>
+          {t("servings")} · {fmt(count)}
+        </Label>
+      )}
       <View style={s.hero}>
         <Label variant="heading" style={s.ink}>
           ≈ {calories(totals)}
         </Label>
         <Label style={s.ink}>{macros(totals)}</Label>
       </View>
-      <Button title={t("logDish")} onPress={() => pick({ dish, count })} />
+      {pick && (
+        <Button
+          title={t(planning ? "chooseDish" : "logDish")}
+          onPress={() => pick({ dish, count })}
+        />
+      )}
+      {pick && !planning && (
+        <Button
+          title={t("planDish")}
+          selected={false}
+          onPress={() =>
+            router.push({
+              pathname: "/planner",
+              params: { dish: dish.key, count: String(count) },
+            })
+          }
+        />
+      )}
       <Label variant="label" style={s.lime}>
         {t("componentList")}
       </Label>
@@ -154,9 +182,11 @@ export function RecipeDetails({
 export function Catalog({
   pick,
   cancel,
+  planning = false,
 }: {
   pick: PickDish;
   cancel?: () => void;
+  planning?: boolean;
 }) {
   const { names } = useCatalog();
   const { t, calories } = useDiaryLabels();
@@ -172,7 +202,12 @@ export function Catalog({
     return (
       <Page key={opened.key} title={t(opened.key)} demo={false}>
         <Chip title={t("back")} onPress={() => open(null)} />
-        <RecipeDetails dish={opened} pick={pick} close={() => open(null)} />
+        <RecipeDetails
+          dish={opened}
+          planning={planning}
+          pick={pick}
+          close={() => open(null)}
+        />
       </Page>
     );
   const list = recipeIdeas.filter(

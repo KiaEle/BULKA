@@ -22,7 +22,7 @@ export default function Home() {
   const { profile } = useProfile();
   const router = useRouter();
   const db = useSQLiteContext();
-  const day = useToday();
+  const day = useToday(true);
   const [editor, setEditor] = useState<{
     day: string;
     meal: string;
@@ -38,6 +38,8 @@ export default function Home() {
     saved,
   );
   const now = new Date();
+  const upcoming = diary(db).next(day, now.toTimeString().slice(0, 5));
+  const nextDish = recipeIdeas.find((d) => d.key === upcoming?.dish);
   const hour = now.getHours();
   const meal =
     hour < 11
@@ -143,6 +145,29 @@ export default function Home() {
         ))}
       </View>
       <Button title={t("addEntry")} onPress={() => setEditor({ meal, day })} />
+      <Tile
+        icon={nextDish?.icon ?? "📅"}
+        title={nextDish ? t(nextDish.key) : t("planner")}
+        detail={
+          upcoming
+            ? t("nextMeal") +
+              " · " +
+              (upcoming.day === day
+                ? t("today")
+                : new Date(upcoming.day + "T12:00:00").toLocaleDateString(
+                    i18n.language,
+                  )) +
+              " " +
+              upcoming.time
+            : t("planDish")
+        }
+        action={() =>
+          router.push({
+            pathname: "/planner",
+            params: { day: upcoming?.day ?? day },
+          })
+        }
+      />
       <View style={[s.row, s.wrap]}>
         <Chip title={t("diary")} onPress={() => router.navigate("/food")} />
         <Chip

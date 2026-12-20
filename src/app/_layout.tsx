@@ -62,6 +62,7 @@ function Routes() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="language" />
           <Stack.Screen name="nutrition" />
+          <Stack.Screen name="planner" />
         </Stack.Protected>
         <Stack.Screen name="setup" />
       </Stack>

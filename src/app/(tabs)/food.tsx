@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRouter } from "expo-router";
 import { useToday } from "../../useToday";
 import { useSQLiteContext } from "expo-sqlite";
 import { View } from "react-native";
@@ -19,6 +20,7 @@ import { storage } from "../../db/storage";
 import { EntryEditor } from "../../EntryEditor";
 
 export default function Food() {
+  const router = useRouter();
   const db = useSQLiteContext();
   const { t, fmt, calories, macros, mealName, date } = useDiaryLabels();
   const [selected, select] = useState<string | null>(null);
@@ -109,6 +111,11 @@ export default function Food() {
       <Button
         title={t("addEntry")}
         onPress={() => setEdit({ meal: "breakfast", day })}
+      />
+      <Button
+        title={t("planner")}
+        selected={false}
+        onPress={() => router.push({ pathname: "/planner", params: { day } })}
       />
       <Label variant="caption">
         {t(entries.length ? "entryHint" : "emptyDay")}

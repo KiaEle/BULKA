@@ -21,6 +21,75 @@ import {
 } from "../src/db/diary.ts";
 const food = { name: "Test 'A'", kcal: 200, protein: 10, fat: 8, carbs: 22 };
 const day = "2026-12-19";
+const schedule = {
+  day: "2020-03-01",
+  time: "08:30",
+  meal: "breakfast",
+  dish: "toast",
+  servings: 1.5,
+};
+const toast = snapshot(recipeIdeas[0], data, "Toast");
+test("Plans persist, stay separate and can only be eaten once", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "bulka-planner-"));
+  const file = join(dir, "test.db");
+  const first = open(t, file);
+  const id = first.repo.schedule(schedule);
+  first.db.close();
+  const { repo } = open(t, file);
+  t.after(() => rmSync(dir, { recursive: true }));
+  assert.equal(repo.plans(schedule.day)[0].id, id);
+  assert.deepEqual(repo.entries(schedule.day), []);
+  const entry = repo.eat(id, toast);
+  assert.throws(() => repo.eat(id, toast));
+  assert.equal(repo.entries(schedule.day).length, 1);
+  assert.ok(Math.abs(sum(repo.entries(schedule.day)).kcal - 665.4) < 1e-8);
+  assert.equal(repo.plans(schedule.day)[0].entry_id, entry);
+  assert.throws(() => repo.schedule(schedule, id));
+  repo.save(schedule.day, "snack", toast, servingMass(toast) / 2, entry);
+  assert.equal(repo.plans(schedule.day)[0].servings, 0.5);
+  repo.remove(entry);
+  assert.equal(repo.plans(schedule.day)[0].entry_id, null);
+  assert.equal(repo.entries(schedule.day).length, 0);
+});
+test("Next meal follows dates, times, skip, restore and replacement", (t) => {
+  const { repo } = open(t);
+  const d = schedule.day;
+  const later = repo.schedule({ ...schedule, time: "21:00" });
+  const earlier = repo.schedule(schedule);
+  assert.equal(repo.next(d, "08:30").id, earlier);
+  assert.equal(repo.next(d, "08:31").id, later);
+  repo.skip(earlier, true);
+  assert.throws(() => repo.eat(earlier, toast));
+  assert.equal(repo.next(d, "00:00").id, later);
+  repo.skip(earlier, false);
+  repo.schedule({ ...schedule, dish: "pasta", day: shift(d, 1) }, earlier);
+  assert.throws(() => repo.eat(earlier, toast));
+  assert.equal(repo.next(d, "21:01").dish, "pasta");
+  repo.removePlan(earlier);
+  assert.equal(repo.plans(shift(d, 1)).length, 0);
+  assert.equal(repo.entries(d).length, 0);
+});
+test("Invalid inputs, future completion and partial writes are blocked", (t) => {
+  const { repo, db } = open(t);
+  for (const patch of [
+    { time: "24:00" },
+    { time: "12:60" },
+    { day: "2026-02-29" },
+    { servings: 0.1 },
+    { servings: 11 },
+  ])
+    assert.throws(() => repo.schedule({ ...schedule, ...patch }));
+  assert.throws(() =>
+    repo.eat(repo.schedule({ ...schedule, day: "2999-01-01" }), toast),
+  );
+  const id = repo.schedule(schedule);
+  db.exec(
+    "CREATE TRIGGER reject_link BEFORE UPDATE ON meal_plan BEGIN SELECT RAISE(ABORT,'test rollback'); END",
+  );
+  assert.throws(() => repo.eat(id, toast), /test rollback/);
+  assert.equal(repo.entries(schedule.day).length, 0);
+  assert.equal(repo.plans(schedule.day)[0].entry_id, null);
+});
 test("Dish favorites persist and serving edits do not change other entries", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "bulka-recipe-"));
   const file = join(dir, "test.db");

@@ -76,7 +76,7 @@ test("Upgrade stage 04, edit a profile and roll back all four tables on failure"
     repo.saveLanguage("ru");
     repo.saveDemo("today", ["toast"]);
     db.exec(
-      `DROP TRIGGER profile_changed; DROP TRIGGER goal_changed;
+      `DROP TABLE meal_plan; DROP TRIGGER profile_changed; DROP TRIGGER goal_changed;
        ALTER TABLE nutrition_targets DROP COLUMN equation;
        ALTER TABLE nutrition_targets DROP COLUMN manual;
        ALTER TABLE nutrition_targets DROP COLUMN protein_pct;

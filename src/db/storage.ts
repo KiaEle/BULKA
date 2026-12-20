@@ -34,6 +34,14 @@ CREATE TABLE motivation_settings(id INTEGER PRIMARY KEY CHECK(id=1), mode TEXT N
    BEGIN UPDATE nutrition_targets SET stale=1; END;
    CREATE TRIGGER goal_changed AFTER UPDATE ON user_goals WHEN NEW.goal IS NOT OLD.goal
    BEGIN UPDATE nutrition_targets SET stale=1; END;`,
+  `CREATE TABLE meal_plan(
+    id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, time TEXT NOT NULL,
+    meal TEXT NOT NULL, dish TEXT NOT NULL, servings REAL NOT NULL CHECK(servings BETWEEN 0.5 AND 10),
+    skipped INTEGER NOT NULL DEFAULT 0 CHECK(skipped IN(0,1)),
+    entry_id INTEGER UNIQUE REFERENCES meal_entry(id) ON DELETE SET NULL,
+    CHECK(entry_id IS NULL OR skipped=0)
+  );
+  CREATE INDEX meal_plan_schedule ON meal_plan(day,time);`,
 ];
 export function migrate(db: Db) {
   db.execSync("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;");

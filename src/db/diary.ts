@@ -92,14 +92,29 @@ export function dailySummary(
 export function barWidth(value: number, goal: number): `${number}%` {
   return `${goal > 0 ? Math.max(0, Math.min(100, (value / goal) * 100)) : 0}%`;
 }
+export type Planned = {
+  id: number;
+  day: string;
+  time: string;
+  meal: string;
+  dish: string;
+  servings: number;
+  skipped: number;
+  entry_id: number | null;
+};
+export type Schedule = Omit<Planned, "id" | "skipped" | "entry_id">;
+export function validDay(value: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && shift(value, 0) === value;
+}
 export function diary(db: Db) {
-  function transaction(fn: () => void) {
-    db.execSync("BEGIN IMMEDIATE");
+  function transaction<T>(fn: () => T): T {
+    db.execSync("SAVEPOINT diary_write");
     try {
-      fn();
-      db.execSync("COMMIT");
+      const result = fn();
+      db.execSync("RELEASE diary_write");
+      return result;
     } catch (error) {
-      db.execSync("ROLLBACK");
+      db.execSync("ROLLBACK TO diary_write; RELEASE diary_write");
       throw error;
     }
   }
@@ -117,6 +132,91 @@ export function diary(db: Db) {
       );
   }
   return {
+    planDays() {
+      return db.getAllSync<{ day: string }>(
+        "SELECT DISTINCT day FROM meal_plan ORDER BY day",
+      );
+    },
+    plans(day: string) {
+      return db.getAllSync<Planned>(
+        "SELECT * FROM meal_plan WHERE day=? ORDER BY time,id",
+        day,
+      );
+    },
+    next(day: string, time: string) {
+      return db.getFirstSync<Planned>(
+        "SELECT * FROM meal_plan WHERE (day,time)>=(?,?) AND skipped=0 AND entry_id IS NULL ORDER BY day,time,id LIMIT 1",
+        day,
+        time,
+      );
+    },
+    schedule(p: Schedule, id?: number) {
+      if (
+        !validDay(p.day) ||
+        !/^([01]\d|2[0-3]):[0-5]\d$/.test(p.time) ||
+        !p.meal.trim() ||
+        !p.dish ||
+        !Number.isInteger(p.servings * 2) ||
+        p.servings < 0.5 ||
+        p.servings > 10
+      )
+        throw Error("Invalid schedule");
+      const values = [p.day, p.time, p.meal, p.dish, p.servings];
+      if (id === undefined)
+        return db.runSync(
+          "INSERT INTO meal_plan(day,time,meal,dish,servings) VALUES(?,?,?,?,?)",
+          ...values,
+        ).lastInsertRowId;
+      if (
+        !db.runSync(
+          "UPDATE meal_plan SET day=?,time=?,meal=?,dish=?,servings=? WHERE id=? AND entry_id IS NULL",
+          ...values,
+          id,
+        ).changes
+      )
+        throw Error("Plan unavailable");
+      return id;
+    },
+    skip(id: number, skip: boolean) {
+      db.runSync(
+        "UPDATE meal_plan SET skipped=? WHERE id=? AND entry_id IS NULL",
+        Number(skip),
+        id,
+      );
+    },
+    removePlan(id: number) {
+      db.runSync("DELETE FROM meal_plan WHERE id=? AND entry_id IS NULL", id);
+    },
+    eat(id: number, product: Product) {
+      return transaction(() => {
+        const p = db.getFirstSync<Planned>(
+          "SELECT * FROM meal_plan WHERE id=? AND entry_id IS NULL AND skipped=0",
+          id,
+        );
+        if (
+          !p ||
+          p.day > dayKey(new Date()) ||
+          product.source?.split(":")[1] !== p.dish ||
+          !servingMass(product)
+        )
+          throw Error("Plan unavailable");
+        const entry = diary(db).save(
+          p.day,
+          p.meal,
+          product,
+          p.servings * servingMass(product),
+        );
+        if (
+          !db.runSync(
+            "UPDATE meal_plan SET entry_id=? WHERE id=? AND entry_id IS NULL",
+            entry,
+            id,
+          ).changes
+        )
+          throw Error("Already logged");
+        return entry;
+      });
+    },
     favorites() {
       return db
         .getAllSync<{ recipe_id: number }>(
@@ -182,7 +282,7 @@ export function diary(db: Db) {
         !/^\d{4}-\d{2}-\d{2}$/.test(day)
       )
         throw Error("Invalid entry");
-      transaction(() => {
+      return transaction(() => {
         let foodId: number;
         if (typeof product === "number") foodId = product;
         else {
@@ -220,12 +320,12 @@ export function diary(db: Db) {
           db.runSync("INSERT INTO meal(day,name) VALUES(?,?)", day, meal)
             .lastInsertRowId;
         if (entryId === undefined)
-          db.runSync(
+          return db.runSync(
             "INSERT INTO meal_entry(meal_id,food_id,grams) VALUES(?,?,?)",
             mealId,
             foodId,
             grams,
-          );
+          ).lastInsertRowId;
         else {
           const old = parent(entryId);
           if (
@@ -238,7 +338,36 @@ export function diary(db: Db) {
             ).changes
           )
             throw Error("Missing entry");
+          const linked = db.getFirstSync<{ dish: string }>(
+            "SELECT dish FROM meal_plan WHERE entry_id=?",
+            entryId,
+          );
+          if (linked) {
+            const source = db.getFirstSync<Product>(
+              "SELECT * FROM food_item WHERE id=?",
+              foodId,
+            );
+            if (
+              source &&
+              servingMass(source) &&
+              source.source?.split(":")[1] === linked.dish
+            ) {
+              db.runSync(
+                "UPDATE meal_plan SET day=?,meal=?,servings=? WHERE entry_id=?",
+                day,
+                meal,
+                grams / servingMass(source),
+                entryId,
+              );
+            } else {
+              db.runSync(
+                "UPDATE meal_plan SET entry_id=NULL,skipped=1 WHERE entry_id=?",
+                entryId,
+              );
+            }
+          }
           cleanup(old);
+          return entryId;
         }
       });
     },
