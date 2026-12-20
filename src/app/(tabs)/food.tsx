@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import { useToday } from "../../useToday";
 import { useSQLiteContext } from "expo-sqlite";
 import { View } from "react-native";
-import { Page, Tile, s } from "../../dashboard";
+import { Disclosure, Page, Tile, s } from "../../dashboard";
 import { Label, Button } from "../../ui";
 import { Chip, useDiaryLabels } from "../../diaryUI";
 import {
@@ -51,7 +51,7 @@ export default function Food() {
   if (history)
     return (
       <Page key="history" demo={false} title={t("history")}>
-        <Button title={t("back")} onPress={() => show(false)} />
+        <Button variant="text" title={t("back")} onPress={() => show(false)} />
         {days.length === 0 && <Label>{t("emptyHistory")}</Label>}
         {days.map(({ day: key }) => (
           <Chip
@@ -123,20 +123,19 @@ export default function Food() {
       {groups.map((meal) => {
         const items = entries.filter((e) => e.meal === meal);
         return (
-          <View key={meal} style={s.card}>
-            <View style={s.row}>
-              <View style={s.flex}>
-                <Label variant="label">{mealName(meal)}</Label>
-                {items.length > 0 && (
-                  <Label variant="caption">{calories(sum(items))}</Label>
-                )}
-              </View>
+          <Disclosure
+            key={meal}
+            title={mealName(meal)}
+            detail={items.length ? calories(sum(items)) : undefined}
+            action={
               <Chip
                 title="＋"
                 label={t("addEntry") + " · " + mealName(meal)}
                 onPress={() => setEdit({ meal, day })}
               />
-            </View>
+            }
+          >
+            {!items.length && <Label variant="caption">{t("emptyMeal")}</Label>}
             {items.map((entry) => (
               <Tile
                 key={entry.entryId}
@@ -154,7 +153,7 @@ export default function Food() {
                 action={() => setEdit({ meal, entry, day })}
               />
             ))}
-          </View>
+          </Disclosure>
         );
       })}
     </Page>

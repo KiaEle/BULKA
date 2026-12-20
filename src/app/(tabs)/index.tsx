@@ -5,7 +5,7 @@ import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useSQLiteContext } from "expo-sqlite";
-import { Page, Tile, s } from "../../dashboard";
+import { Disclosure, Page, Tile, s } from "../../dashboard";
 import { Label, Button } from "../../ui";
 import { colors } from "../../theme";
 import { useProfile } from "../../profile/context";
@@ -178,14 +178,14 @@ export default function Home() {
           onPress={() => router.push("/nutrition")}
         />
       </View>
-      <View style={s.card}>
-        <View style={[s.row, s.wrap]}>
-          <Label variant="label">{t("loggedMeals")}</Label>
-          <Label variant="badge">
-            {groups.length}
-            {profile.meals ? " / " + profile.meals : ""}
-          </Label>
-        </View>
+      <Disclosure
+        title={
+          t("loggedMeals") +
+          " · " +
+          groups.length +
+          (profile.meals ? " / " + profile.meals : "")
+        }
+      >
         {!groups.length && <Label variant="caption">{t("emptyDay")}</Label>}
         {groups.map((group) => (
           <View key={group.name} style={s.row}>
@@ -203,7 +203,7 @@ export default function Home() {
             />
           </View>
         ))}
-      </View>
+      </Disclosure>
       <Tile
         icon="⚖️"
         title={

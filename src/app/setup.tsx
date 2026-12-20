@@ -244,7 +244,7 @@ export default function Setup() {
       )}
       {profile && (
         <Button
-          selected={false}
+          variant="text"
           title={t("cancel")}
           onPress={() =>
             router.canGoBack() ? router.back() : router.replace("/")

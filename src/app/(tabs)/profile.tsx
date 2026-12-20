@@ -1,7 +1,7 @@
 import { TonePicker } from "../../motivation-ui";
 import type { Tone } from "../../motivation";
 import { Alert } from "react-native";
-import { Page, Tile } from "../../dashboard";
+import { Disclosure, Page, Tile } from "../../dashboard";
 import { useTranslation } from "react-i18next";
 import { Label, Button } from "../../ui";
 import { useRouter, useFocusEffect } from "expo-router";
@@ -48,24 +48,36 @@ export default function Profile() {
     );
   return (
     <Page title={t("profile")} demo={false}>
-      <Summary data={profile} />
-      <Button
-        variant="secondary"
-        title={t("tone") + " · " + t(profile.mode)}
-        onPress={() => setTone({ mode: profile.mode, rough: profile.rough })}
+      <Disclosure
+        title={profile.nickname || t("personal")}
+        detail={t(profile.goal)}
+      >
+        <Summary data={profile} />
+        <Button
+          variant="secondary"
+          title={t("edit")}
+          onPress={() => router.push("/setup")}
+        />
+      </Disclosure>
+      <Tile
+        icon="💬"
+        title={t("tone")}
+        detail={t(profile.mode)}
+        action={() => setTone({ mode: profile.mode, rough: profile.rough })}
       />
-      {saved && (
-        <Label>
-          {saved.stale
-            ? t("reviewPlan")
-            : t("savedPlan") + " · " + saved.kcal + " " + t("kcal")}
-        </Label>
-      )}
-      <Button
+      <Tile
+        icon="🎯"
         title={t("nutrition")}
-        onPress={() => router.push("/nutrition")}
+        detail={
+          saved
+            ? saved.stale
+              ? t("reviewPlan")
+              : t("savedPlan") + " · " + saved.kcal + " " + t("kcal")
+            : t("edit")
+        }
+        action={() => router.push("/nutrition")}
       />
-      <Button title={t("edit")} onPress={() => router.push("/setup")} />
+
       <Tile
         title={t("language")}
         detail={i18n.language === "ru" ? languages.ru : languages.en}

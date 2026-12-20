@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ScrollView, View, StyleSheet, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
@@ -34,7 +35,9 @@ export function Page({
     >
       <View style={s.body}>
         <View style={s.row}>
-          <Label variant="slogan">{brand.name}</Label>
+          <Label variant="badge" style={{ letterSpacing: 2 }}>
+            {brand.name}
+          </Label>
           {demo && <Label variant="badge">{t("demo")}</Label>}
         </View>
         <Label accessibilityRole="header" variant="heading">
@@ -43,6 +46,66 @@ export function Page({
         {children}
       </View>
     </ScrollView>
+  );
+}
+export function Disclosure({
+  title,
+  detail,
+  children,
+  initial = false,
+  action,
+}: {
+  title: string;
+  detail?: string;
+  children: ReactNode;
+  initial?: boolean;
+  action?: ReactNode;
+}) {
+  const [open, setOpen] = useState(initial);
+  return (
+    <View style={[s.card, { paddingVertical: space.sm }]}>
+      <View style={s.row}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: open }}
+          onPress={() => setOpen(!open)}
+          style={({ pressed }) => [
+            s.row,
+            { flex: 1, minHeight: 48 },
+            pressed && s.fade,
+          ]}
+        >
+          <View style={{ flex: 1, gap: 3 }}>
+            <Label variant="label">{title}</Label>
+            {!!detail && <Label variant="caption">{detail}</Label>}
+          </View>
+          <View
+            style={{
+              width: 10,
+              height: 10,
+              marginHorizontal: 6,
+              borderColor: colors.muted,
+              borderRightWidth: 2,
+              borderBottomWidth: 2,
+              transform: [{ rotate: open ? "225deg" : "45deg" }],
+            }}
+          />
+        </Pressable>
+        {action}
+      </View>
+      {open && (
+        <View
+          style={{
+            gap: space.sm,
+            paddingVertical: space.sm,
+            borderTopWidth: StyleSheet.hairlineWidth,
+            borderColor: colors.track,
+          }}
+        >
+          {children}
+        </View>
+      )}
+    </View>
   );
 }
 export function Tile({
@@ -76,7 +139,10 @@ export function Tile({
         <Label variant="caption">{detail}</Label>
       </View>
       {action && (
-        <Label variant="heading" style={s.lime}>
+        <Label
+          variant="label"
+          style={checked === undefined ? undefined : s.lime}
+        >
           {checked === undefined ? "›" : checked ? "✓" : "＋"}
         </Label>
       )}
@@ -86,7 +152,7 @@ export function Tile({
 export const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
   outer: { alignItems: "center" },
-  body: { maxWidth: size.maxWidth, width: "100%", gap: space.md },
+  body: { maxWidth: size.maxWidth, width: "100%", gap: 12 },
   row: {
     flexDirection: "row",
     alignItems: "center",
@@ -103,7 +169,7 @@ export const s = StyleSheet.create({
   },
   hero: {
     backgroundColor: colors.primary,
-    padding: space.lg,
+    padding: 20,
     borderRadius: space.lg,
     gap: space.sm,
   },

@@ -122,7 +122,7 @@
   "emptyHistory": "History will appear after your first entry.",
   "per100": "per 100 g",
   "mealPrompt": "Choose a meal",
-  "entryHint": "Tap an entry to edit the serving or delete it.",
+  "entryHint": "Expand a meal and tap an entry to edit it.",
   "noMeal": "Enter a meal name.",
   "foodList": "My foods",
   "remainingGoal": "Remaining",
@@ -245,5 +245,8 @@
   "saveError": "Changes were not saved. Please try again.",
   "moreExamples": "More examples",
   "anotherPhrase": "Another message",
-  "saveTone": "Save style"
+  "saveTone": "Save style",
+  "recipeFilters": "Filters",
+  "recipeCount": "Recipes found · {{n}}",
+  "emptyMeal": "No entries yet. Tap + to add food."
 }

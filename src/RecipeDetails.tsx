@@ -4,7 +4,7 @@ import { useSQLiteContext } from "expo-sqlite";
 import { Alert, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { diary } from "./db/diary";
-import { Page, Tile, s } from "./dashboard";
+import { Disclosure, Page, Tile, s } from "./dashboard";
 import { Label, Button } from "./ui";
 import { Chip, Field, useDiaryLabels } from "./diaryUI";
 import {
@@ -198,6 +198,14 @@ export function Catalog({
   const [filter, set] = useState<(typeof filters)[number]>("allFoods");
   const [onlyFav, favs] = useState(false);
   const [opened, open] = useState<Dish | null>(null);
+  const activeFilters = [
+    filter === "allFoods" ? "" : t(filter),
+    onlyFav ? t("favs") : "",
+  ].filter(Boolean);
+  function reset() {
+    set("allFoods");
+    favs(false);
+  }
   if (opened)
     return (
       <Page key={opened.key} title={t(opened.key)} demo={false}>
@@ -222,30 +230,44 @@ export function Catalog({
     <Page key="list" title={t("recipes")} demo={false}>
       {cancel && <Chip title={t("back")} onPress={cancel} />}
       <Field title={t("recipeSearch")} value={query} change={search} />
-      <View style={[s.row, s.wrap]}>
-        {filters.map((k) => (
+      <Disclosure
+        title={
+          t("recipeFilters") +
+          (activeFilters.length ? " · " + activeFilters.length : "")
+        }
+        detail={activeFilters.join(" · ")}
+      >
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          {filters.map((k) => (
+            <Chip
+              key={k}
+              title={t(k)}
+              selected={filter === k}
+              onPress={() => set(k)}
+            />
+          ))}
           <Chip
-            key={k}
-            title={t(k)}
-            selected={filter === k}
-            onPress={() => set(k)}
+            title={"♥ " + t("favs")}
+            selected={onlyFav}
+            onPress={() => favs(!onlyFav)}
           />
-        ))}
-        <Chip
-          title={"♥ " + t("favs")}
-          selected={onlyFav}
-          onPress={() => favs(!onlyFav)}
-        />
-      </View>
+        </View>
+        {!!list.length && !!activeFilters.length && (
+          <Button variant="text" title={t("resetFilters")} onPress={reset} />
+        )}
+      </Disclosure>
+      {!!list.length && (
+        <Label variant="caption">{t("recipeCount", { n: list.length })}</Label>
+      )}
       {!list.length && (
         <>
           <Label>{t("noRecipes")}</Label>
           <Button
+            variant="secondary"
             title={t("resetFilters")}
             onPress={() => {
               search("");
-              set("allFoods");
-              favs(false);
+              reset();
             }}
           />
         </>

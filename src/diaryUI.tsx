@@ -48,17 +48,23 @@ export function Chip({
       onPress={onPress}
       style={({ pressed }) => [
         {
-          paddingHorizontal: space.md,
+          maxWidth: "100%",
+          paddingHorizontal: 13,
           paddingVertical: space.sm,
           minHeight: 44,
           justifyContent: "center",
-          borderRadius: size.radius,
-          backgroundColor: selected ? colors.primary : colors.track,
+          borderRadius: 22,
+          borderWidth: 1,
+          borderColor: selected ? colors.primary : colors.track,
+          backgroundColor: selected ? colors.primary : colors.surface,
         },
         pressed && s.fade,
       ]}
     >
-      <Label variant="caption" style={selected ? s.ink : undefined}>
+      <Label
+        variant="caption"
+        style={[{ textAlign: "center" }, selected && s.ink]}
+      >
         {title}
       </Label>
     </Pressable>
@@ -92,7 +98,9 @@ export function Field({
             minHeight: size.touch,
             paddingHorizontal: space.md,
             borderRadius: size.radius,
-            backgroundColor: colors.track,
+            borderWidth: 1,
+            borderColor: colors.track,
+            backgroundColor: colors.surface,
           },
         ]}
       />

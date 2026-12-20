@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, Pressable, View, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { Page, s } from "../../dashboard";
+import { Disclosure, Page, s } from "../../dashboard";
 import { Button, Label } from "../../ui";
 import { Chip, Field, useDiaryLabels } from "../../diaryUI";
 import { useToday } from "../../useToday";
@@ -110,6 +110,7 @@ export default function Progress() {
         <Label variant="caption">{t("weightUnitsHint")}</Label>
         <Button title={t("saveWeight")} onPress={save} />
         <Button
+          variant="text"
           title={t("cancel")}
           selected={false}
           onPress={() => setEdit(null)}
@@ -341,25 +342,26 @@ export default function Progress() {
       ) : (
         <Label variant="caption">{t("emptyWeight")}</Label>
       )}
-      <Label variant="label">{t("weightHistory")}</Label>
-      {rows
-        .slice(-limit)
-        .reverse()
-        .map((r) => (
-          <Pressable
-            accessibilityRole="button"
-            key={r.id}
-            onPress={() => begin(r)}
-            style={[s.row, s.card, s.wrap]}
-          >
-            <Label>{date(r.day)}</Label>
-            <Label style={s.lime}>{weight(r.kg)} ›</Label>
-          </Pressable>
-        ))}
-      {!rows.length && <Label variant="caption">{t("emptyHistory")}</Label>}
-      {rows.length > limit && (
-        <Chip title={t("moreWeights")} onPress={() => more(limit + 15)} />
-      )}
+      <Disclosure title={t("weightHistory") + " · " + rows.length}>
+        {rows
+          .slice(-limit)
+          .reverse()
+          .map((r) => (
+            <Pressable
+              accessibilityRole="button"
+              key={r.id}
+              onPress={() => begin(r)}
+              style={[s.row, s.card, s.wrap]}
+            >
+              <Label>{date(r.day)}</Label>
+              <Label style={s.lime}>{weight(r.kg)} ›</Label>
+            </Pressable>
+          ))}
+        {!rows.length && <Label variant="caption">{t("emptyHistory")}</Label>}
+        {rows.length > limit && (
+          <Chip title={t("moreWeights")} onPress={() => more(limit + 15)} />
+        )}
+      </Disclosure>
     </Page>
   );
 }

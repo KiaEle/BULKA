@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Alert, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { Page, s } from "../dashboard";
+import { Disclosure, Page, s } from "../dashboard";
 import { Button, Label } from "../ui";
 import { Chip, Field, useDiaryLabels } from "../diaryUI";
 import { diary, kinds, shift, sum, validDay, type Planned } from "../db/diary";
@@ -319,30 +319,35 @@ export default function Planner() {
         const dish = dishFor(item);
         if (!dish) return null;
         return (
-          <View style={s.card} key={item.id}>
-            <View style={[s.row, s.wrap]}>
-              <Label variant="label">
-                {item.time} · {mealName(item.meal)}
-              </Label>
-              <Label variant="badge">
-                {t(
-                  item.entry_id
-                    ? "cooked"
-                    : item.skipped
-                      ? "skipped"
-                      : "scheduled",
-                )}
-              </Label>
-            </View>
-            <Label>
-              {dish.icon} {t(dish.key)}
-            </Label>
-            <Label variant="caption">
-              {t("servings")} · {fmt(item.servings)} · ≈{" "}
-              {calories(recipeFacts(dish, nutrients, item.servings).totals)}
-            </Label>
+          <Disclosure
+            key={item.id}
+            title={
+              item.time +
+              " · " +
+              mealName(item.meal) +
+              " · " +
+              t(
+                item.entry_id
+                  ? "cooked"
+                  : item.skipped
+                    ? "skipped"
+                    : "scheduled",
+              )
+            }
+            detail={
+              dish.icon +
+              " " +
+              t(dish.key) +
+              " · " +
+              t("servings") +
+              " · " +
+              fmt(item.servings) +
+              " · ≈ " +
+              calories(recipeFacts(dish, nutrients, item.servings).totals)
+            }
+          >
             {actions(item, dish)}
-          </View>
+          </Disclosure>
         );
       })}
     </Page>
