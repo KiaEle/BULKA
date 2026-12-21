@@ -1,3 +1,4 @@
+import { DishPhoto } from "../../KitchenArt";
 import { Fill, compactLayout } from "../../motion";
 import { MotivationCard } from "../../motivation-ui";
 import { scenario } from "../../motivation";
@@ -16,7 +17,7 @@ import { barWidth, dailySummary, diary } from "../../db/diary";
 import { storage } from "../../db/storage";
 import { useToday } from "../../useToday";
 import { RecipeDetails, type Selection } from "../../RecipeDetails";
-import { recipeIdeas, type Dish } from "../../catalog";
+import { dailyDish, recipeIdeas, type Dish } from "../../catalog";
 import { EntryEditor } from "../../EntryEditor";
 
 export default function Home() {
@@ -69,7 +70,7 @@ export default function Home() {
     day: "numeric",
     month: "long",
   });
-  const idea = recipeIdeas[now.getDate() % recipeIdeas.length];
+  const idea = dailyDish(day, meal);
   const weight = (n: number) =>
     fmt(n / factors(profile.units).weight) +
     " " +
@@ -90,30 +91,6 @@ export default function Home() {
   return (
     <Page demo={false} title={nickname ? t("hi", { nickname }) : t("greeting")}>
       <Label variant="caption">{date}</Label>
-      {visible && (
-        <MotivationCard
-          key={[
-            day,
-            mode,
-            event,
-            event === "soon" ? upcoming?.id + "-" + upcoming?.dish : "",
-          ].join("-")}
-          initial={event === "soon" && nextDish ? nextDish : idea}
-          accept={(dish) => {
-            if (event === "soon" && upcoming && dish.key === upcoming.dish) {
-              router.push({
-                pathname: "/planner",
-                params: { day, cookId: String(upcoming.id) },
-              });
-              return;
-            }
-            showRecipe(dish);
-          }}
-          dismiss={() => dismiss(day)}
-          tone={profile}
-          event={event}
-        />
-      )}
       <View style={s.hero}>
         <View style={[s.row, s.wrap]}>
           <Label variant="label" style={s.ink}>
@@ -191,8 +168,33 @@ export default function Home() {
         ))}
       </View>
       <Button title={t("addEntry")} onPress={() => setEditor({ meal, day })} />
+      {visible && (
+        <MotivationCard
+          key={[
+            day,
+            mode,
+            event,
+            event === "soon" ? upcoming?.id + "-" + upcoming?.dish : idea.key,
+          ].join("-")}
+          initial={event === "soon" && nextDish ? nextDish : idea}
+          servings={event === "soon" && nextDish ? upcoming?.servings : 1}
+          accept={(dish) => {
+            if (event === "soon" && upcoming && dish.key === upcoming.dish) {
+              router.push({
+                pathname: "/planner",
+                params: { day, cookId: String(upcoming.id) },
+              });
+              return;
+            }
+            showRecipe(dish);
+          }}
+          dismiss={() => dismiss(day)}
+          tone={profile}
+          event={event}
+        />
+      )}
       <Tile
-        icon={nextDish?.icon ?? "📅"}
+        icon={nextDish ? <DishPhoto dish={nextDish} size={64} /> : "📅"}
         title={nextDish ? t(nextDish.key) : t("planner")}
         detail={
           upcoming
@@ -215,6 +217,10 @@ export default function Home() {
         }
       />
       <View style={[s.row, s.wrap]}>
+        <Chip
+          title={t("recipes")}
+          onPress={() => router.navigate("/recipes")}
+        />
         <Chip title={t("diary")} onPress={() => router.navigate("/food")} />
         <Chip
           title={t("nutrition")}
@@ -273,7 +279,7 @@ export default function Home() {
         <>
           <Label variant="label">{t("dailyIdea")}</Label>
           <Tile
-            icon={idea.icon}
+            icon={<DishPhoto dish={idea} />}
             title={t(idea.key)}
             detail={t("minutes", { n: idea.minutes })}
             action={() => showRecipe(idea)}

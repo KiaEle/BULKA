@@ -280,5 +280,9 @@
   "dismissDeal": "Not now",
   "dealDone": "DEAL COMPLETE",
   "badSchedule": "Could not read the schedule. Reminders are paused. Check the times and save again.",
-  "showMore": "Show more"
+  "showMore": "Show more",
+  "chickenMac": "Chicken mac and cheese",
+  "bananaWrap": "Banana chocolate wrap",
+  "chickenBun": "Chicken avocado burger",
+  "strawberryShake": "Strawberry vanilla shake"
 }

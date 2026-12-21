@@ -124,7 +124,7 @@ export function Tile({
   action,
   checked,
 }: {
-  icon: string;
+  icon: string | React.ReactElement;
   title: string;
   detail: string;
   action?: () => void;
@@ -141,9 +141,13 @@ export function Tile({
       onPress={action}
       style={({ pressed }) => [s.card, s.row, pressed && s.fade]}
     >
-      <Label accessible={false} variant="art">
-        {icon}
-      </Label>
+      {typeof icon === "string" ? (
+        <Label accessible={false} variant="art">
+          {icon}
+        </Label>
+      ) : (
+        icon
+      )}
       <View style={s.flex}>
         <Label variant="label">{title}</Label>
         <Label variant="caption">{detail}</Label>

@@ -1,10 +1,11 @@
+import { DishPhoto } from "./KitchenArt";
 import { useState, useRef } from "react";
 import { useSQLiteContext } from "expo-sqlite";
 import { Alert, View } from "react-native";
 import { Page, s } from "./dashboard";
 import { Label, Button } from "./ui";
 import { Catalog, Portions, type Selection } from "./RecipeDetails";
-import { snapshot } from "./catalog";
+import { recipeIdeas, snapshot } from "./catalog";
 import nutrients from "./nutrients.json";
 import { Chip, Field, useDiaryLabels } from "./diaryUI";
 import {
@@ -84,6 +85,9 @@ export function EntryEditor({
           carbs: decimal(draft.carbs),
         }
       : selected);
+  const recipe = dish
+    ? recipeIdeas.find((r) => r.key === dish.source?.split(":")[1])
+    : undefined;
   const g = dish ? count * servingMass(dish) : decimal(grams);
   const preview =
     product && validProduct(product) && validPortion(g)
@@ -192,6 +196,7 @@ export function EntryEditor({
       />
       {dish ? (
         <View style={s.card}>
+          {recipe && <DishPhoto wide dish={recipe} />}
           <Label variant="label">{dish.name}</Label>
           <Portions count={count} change={setCount} />
           <Chip

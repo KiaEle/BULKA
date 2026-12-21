@@ -1,3 +1,4 @@
+import { DishPhoto } from "../KitchenArt";
 import { useState, useRef } from "react";
 import { Alert, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -352,6 +353,7 @@ export default function Planner() {
               calories(recipeFacts(dish, nutrients, item.servings).totals)
             }
           >
+            <DishPhoto wide dish={dish} />
             {actions(item, dish)}
           </Disclosure>
         );

@@ -1,3 +1,4 @@
+import { DishPhoto } from "./KitchenArt";
 import { useState, useCallback } from "react";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
@@ -99,6 +100,7 @@ export function RecipeDetails({
   const { totals } = recipeFacts(dish, nutrients, count);
   return (
     <View style={s.card}>
+      <DishPhoto wide dish={dish} />
       <Label>{recipe.description}</Label>
       <View style={[s.row, s.wrap]}>
         <Label variant="caption">
@@ -275,7 +277,7 @@ export function Catalog({
       {list.map((d) => (
         <Tile
           key={d.id}
-          icon={d.icon}
+          icon={<DishPhoto dish={d} size={76} />}
           title={(ids.includes(d.id) ? "♥ " : "") + t(d.key)}
           detail={
             t("minutes", { n: d.minutes }) +

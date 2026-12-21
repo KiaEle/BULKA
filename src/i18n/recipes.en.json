@@ -133,5 +133,55 @@
       "Divide the filling over the bread and top with grated cheddar.",
       "Transfer to a dry pan. Cover and heat on low for 3–5 minutes until the cheese melts."
     ]
+  },
+  "chickenMac": {
+    "description": "Short pasta coated in a silky cheddar sauce with roast chicken.",
+    "tools": "Pot, skillet, grater, colander",
+    "allergens": "Wheat, milk",
+    "tip": "If the sauce thickens too much, stir in the reserved water a spoonful at a time.",
+    "steps": [
+      "Bring a pot of water to a boil. Stir in the dry pasta and cook according to the package until just firm in the centre.",
+      "Finely grate the cheddar. Cut the cooked roast chicken breast across the grain into 1–2 cm cubes.",
+      "Melt the butter in a skillet over medium heat. Add the chicken and stir until piping hot throughout.",
+      "Reserve half a cup of pasta water and drain the rest. Add milk to the chicken and lower the heat. Take the pan off the heat as soon as the milk steams.",
+      "Stir in the cheddar in three batches, melting each before adding more. Toss with the hot pasta until the sauce coats it inside and out."
+    ]
+  },
+  "bananaWrap": {
+    "description": "Crisp tortilla wrapped around warm banana and molten chocolate.",
+    "tools": "Skillet, knife, spatula",
+    "allergens": "Wheat, peanuts. Check the chocolate for milk and soy.",
+    "tip": "If the edges crack, warm the tortilla in the pan for 10 seconds before folding.",
+    "steps": [
+      "Chop the chocolate into pea-sized pieces. Slice the peeled banana into rounds about half a centimetre thick.",
+      "Spread peanut butter on the tortilla, leaving a 2 cm border. Arrange the banana in a strip just below the centre and scatter the chocolate over it.",
+      "Fold both sides inward. Bring the bottom edge over the filling and roll it up snugly without crushing the banana.",
+      "Toast seam-side down in a dry skillet over medium-low heat for about 2 minutes. Turn and cook for another 1–2 minutes until golden spots appear.",
+      "Rest on a board for a minute so the filling settles. Slice diagonally."
+    ]
+  },
+  "chickenBun": {
+    "description": "Toasted bun with golden chicken, juicy tomato and creamy avocado.",
+    "tools": "Skillet, knife, spatula",
+    "allergens": "Wheat, egg. Check the bun for sesame and milk.",
+    "tip": "If the avocado is very ripe, mash it onto the top bun so it stays put.",
+    "steps": [
+      "Split the bun. Toast the cut sides in a dry skillet over medium heat for 1–2 minutes until golden. Transfer to a plate.",
+      "Cut cooked roast chicken into broad slices. Slice the tomato into rounds and pat dry. Fan out thin slices of avocado.",
+      "Add the oil to the skillet. Arrange chicken in a single layer, turn when golden and heat until piping hot throughout.",
+      "Spread mayo on both cut sides. Layer chicken, tomato and avocado on the bottom bun. Add the top bun and press lightly."
+    ]
+  },
+  "strawberryShake": {
+    "description": "A thick, cold shake with strawberries, honey and vanilla ice cream.",
+    "tools": "Blender, knife, tall glass",
+    "allergens": "Milk. Check the ice cream for egg.",
+    "tip": "Reserve a spoonful of strawberry purée and streak it inside the glass for a marbled finish.",
+    "steps": [
+      "Rinse and dry fresh strawberries, then remove the stems. Quarter large berries. Keep the ice cream in the freezer for now.",
+      "Blend the berries with the honey and one third of the cold milk for about 20 seconds until no large pieces remain.",
+      "Add small scoops of vanilla ice cream and pour in the remaining milk. Pulse until evenly pink.",
+      "Switch off the blender and check the texture with a spoon. Blend another 5 seconds if any lumps of ice cream remain. Pour into the glass immediately."
+    ]
   }
 }

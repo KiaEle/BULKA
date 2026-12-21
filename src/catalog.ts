@@ -106,6 +106,52 @@ export const recipeIdeas = [
     tags: ["lunch", "snack", "budget", "fastFood"],
     ingredients: { bread: 80, tuna: 90, cheese: 35, mayo: 15, onion: 10 },
   },
+
+  {
+    id: -13,
+    key: "chickenMac",
+    icon: "🧀",
+    minutes: 22,
+    tags: ["lunch", "dinner"],
+    ingredients: {
+      pastaDry: 90,
+      chicken: 120,
+      cheese: 55,
+      milk: 90,
+      butter: 10,
+    },
+  },
+  {
+    id: -14,
+    key: "bananaWrap",
+    icon: "🍌",
+    minutes: 9,
+    tags: ["breakfast", "snack", "dessert", "budget"],
+    ingredients: { wrap: 65, banana: 110, choc: 25, peanut: 15 },
+  },
+  {
+    id: -15,
+    key: "chickenBun",
+    icon: "🍔",
+    minutes: 14,
+    tags: ["lunch", "dinner", "fastFood"],
+    ingredients: {
+      bun: 80,
+      chicken: 130,
+      avocado: 60,
+      tomato: 50,
+      mayo: 15,
+      oil: 5,
+    },
+  },
+  {
+    id: -16,
+    key: "strawberryShake",
+    icon: "🍓",
+    minutes: 6,
+    tags: ["snack", "shakes", "dessert"],
+    ingredients: { berry: 150, ice: 90, milk: 150, honey: 10 },
+  },
 ] as const;
 export type Dish = (typeof recipeIdeas)[number];
 export function components(dish: Dish, count = 1) {
@@ -161,4 +207,11 @@ export function matches(
   if (filter === "highProtein")
     return recipeFacts(dish, data).totals.protein >= 25;
   return dish.tags.some((tag) => tag === filter);
+}
+
+export function dailyDish(day: string, meal: string): Dish {
+  const options = recipeIdeas.filter((d) => d.tags.some((tag) => tag === meal));
+  const pool = options.length ? options : recipeIdeas;
+  const date = Math.floor(Date.parse(day) / 86400000);
+  return pool[((date % pool.length) + pool.length) % pool.length];
 }

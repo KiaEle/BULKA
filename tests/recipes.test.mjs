@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import ru from "../src/i18n/recipes.ru.json" with { type: "json" };
@@ -7,6 +8,7 @@ import namesRu from "../src/i18n/foods.ru.json" with { type: "json" };
 import namesEn from "../src/i18n/foods.en.json" with { type: "json" };
 import {
   recipeIdeas,
+  dailyDish,
   components,
   recipeFacts,
   matches,
@@ -63,5 +65,45 @@ test("Diary snapshot matches every recipe for half and multiple servings", () =>
       for (const key of Object.keys(logged))
         assert.ok(Math.abs(logged[key] - calculated[key]) < 1e-8);
     }
+  }
+});
+
+test("Artwork cells match stable dish IDs and both image sheets are square PNGs", () => {
+  const order = [
+    "toast",
+    "pasta",
+    "shake",
+    "burger",
+    "porridge",
+    "berryCup",
+    "chickenBowl",
+    "quesadilla",
+    "tunaPotato",
+    "eggToast",
+    "chocoShake",
+    "tunaMelt",
+    "chickenMac",
+    "bananaWrap",
+    "chickenBun",
+    "strawberryShake",
+  ];
+  assert.equal(recipeIdeas.length, order.length);
+  for (const d of recipeIdeas) assert.equal(order[-d.id - 1], d.key);
+  for (const file of ["dishes", "expressions"]) {
+    const bytes = readFileSync(
+      new URL("../assets/" + file + ".png", import.meta.url),
+    );
+    assert.equal(bytes.toString("ascii", 1, 4), "PNG");
+    assert.equal(bytes.readUInt32BE(16), bytes.readUInt32BE(20));
+    assert.ok(bytes.readUInt32BE(16) >= 1024);
+  }
+});
+test("Daily suggestions rotate within each meal category across month and year boundaries", () => {
+  for (const meal of ["breakfast", "lunch", "snack", "dinner"]) {
+    const a = dailyDish("2026-12-31", meal),
+      b = dailyDish("2027-01-01", meal);
+    assert.ok(a.tags.includes(meal) && b.tags.includes(meal));
+    assert.notEqual(a.id, b.id);
+    assert.equal(a, dailyDish("2026-12-31", meal));
   }
 });
