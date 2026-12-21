@@ -85,7 +85,11 @@ export function validate(d: Draft, original?: Profile | null) {
     target !== null &&
     d.goal !== "regular" &&
     target <= weight &&
-    !(original?.target === target && original.weight === weight)
+    !(
+      original?.goal !== "regular" &&
+      original?.target === target &&
+      original.weight === weight
+    )
   )
     return { error: "targetError" } as const;
   const meals = parse(d.meals);

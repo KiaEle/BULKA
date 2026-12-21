@@ -59,6 +59,7 @@ export function EntryEditor({
   const [grams, setGrams] = useState(String(entry?.grams ?? 100));
   const [chosen, choose] = useState<number | null>(entry?.id ?? null);
   const [creating, create] = useState(products.length === 0);
+  const [limit, more] = useState(20);
   const [query, search] = useState("");
   const [filter, setFilter] = useState<"allFoods" | "recentFoods" | "favs">(
     "allFoods",
@@ -256,38 +257,52 @@ export function EntryEditor({
       ) : (
         <>
           <Button title={t("newProduct")} onPress={() => create(true)} />
-          <Field title={t("findFood")} value={query} change={search} />
+          <Field
+            title={t("findFood")}
+            value={query}
+            change={(v) => {
+              more(20);
+              search(v);
+            }}
+          />
           <View style={[s.row, s.wrap]}>
             {(["allFoods", "recentFoods", "favs"] as const).map((k) => (
               <Chip
                 key={k}
                 title={t(k)}
                 selected={filter === k}
-                onPress={() => setFilter(k)}
+                onPress={() => {
+                  more(20);
+                  setFilter(k);
+                }}
               />
             ))}
           </View>
           {!filtered.length && <Label>{t("emptyFoods")}</Label>}
-          {(filter === "recentFoods" ? filtered.slice(0, 10) : filtered).map(
-            (p) => (
-              <View key={p.id} style={s.card}>
-                <Label variant="label">{p.name}</Label>
-                <Label variant="caption">
-                  {calories(p)} · {t("per100")}
-                </Label>
-                <View style={s.row}>
-                  <View style={s.flex}>
-                    <Chip title={t("pickFood")} onPress={() => choose(p.id)} />
-                  </View>
-                  <Chip
-                    title={p.favorite ? "★" : "☆"}
-                    label={t(p.favorite ? "removeFav" : "addFav")}
-                    selected={!!p.favorite}
-                    onPress={() => favorite(p.id, !p.favorite)}
-                  />
+          {(filter === "recentFoods"
+            ? filtered.slice(0, 10)
+            : filtered.slice(0, limit)
+          ).map((p) => (
+            <View key={p.id} style={s.card}>
+              <Label variant="label">{p.name}</Label>
+              <Label variant="caption">
+                {calories(p)} · {t("per100")}
+              </Label>
+              <View style={s.row}>
+                <View style={s.flex}>
+                  <Chip title={t("pickFood")} onPress={() => choose(p.id)} />
                 </View>
+                <Chip
+                  title={p.favorite ? "★" : "☆"}
+                  label={t(p.favorite ? "removeFav" : "addFav")}
+                  selected={!!p.favorite}
+                  onPress={() => favorite(p.id, !p.favorite)}
+                />
               </View>
-            ),
+            </View>
+          ))}
+          {filter !== "recentFoods" && filtered.length > limit && (
+            <Chip title={t("showMore")} onPress={() => more(limit + 20)} />
           )}
         </>
       )}

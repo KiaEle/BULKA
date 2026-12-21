@@ -16,7 +16,7 @@ import i18n from "./i18n";
 import ru from "./i18n/motivation.ru.json";
 import en from "./i18n/motivation.en.json";
 import { draw, phrases, type Tone } from "./motivation";
-import { defaults, plan, type Settings } from "./reminderPlan";
+import { decodeSettings, defaults, plan, type Settings } from "./reminderPlan";
 const key = "bulka.reminders.v1";
 N.setNotificationHandler({
   handleNotification: async () => ({
@@ -26,9 +26,9 @@ N.setNotificationHandler({
     shouldSetBadge: false,
   }),
 });
-export function loadSettings(meals?: number | null): Settings {
+export function loadSettings(meals?: number | null): Settings | null {
   const value = Store.getItemSync(key);
-  return value ? JSON.parse(value) : defaults(meals ?? 3);
+  return value !== null ? decodeSettings(value) : defaults(meals ?? 3);
 }
 async function clear() {
   const all = await N.getAllScheduledNotificationsAsync();
@@ -42,6 +42,10 @@ let queue = Promise.resolve();
 export function sync(db: SQLiteDatabase, tone: Tone, draft?: Settings) {
   const job = queue.then(async () => {
     const s = draft ?? loadSettings();
+    if (!s) {
+      await clear();
+      return;
+    }
     if (!draft && !s.enabled) return;
     const base = plan(s);
     const now = new Date(),

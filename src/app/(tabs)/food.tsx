@@ -27,6 +27,7 @@ export default function Food() {
   const db = useSQLiteContext();
   const { t, fmt, calories, macros, mealName, date } = useDiaryLabels();
   const [selected, select] = useState<string | null>(null);
+  const [limit, more] = useState(30);
   const [history, show] = useState(false);
   const [edit, setEdit] = useState<{
     entry?: Entry;
@@ -59,7 +60,7 @@ export default function Food() {
       <Page key="history" demo={false} title={t("history")}>
         <Button variant="text" title={t("back")} onPress={() => show(false)} />
         {days.length === 0 && <Label>{t("emptyHistory")}</Label>}
-        {days.map(({ day: key }) => (
+        {days.slice(0, limit).map(({ day: key }) => (
           <Chip
             key={key}
             title={date(key)}
@@ -67,6 +68,9 @@ export default function Food() {
             onPress={() => go(key)}
           />
         ))}
+        {days.length > limit && (
+          <Chip title={t("showMore")} onPress={() => more(limit + 30)} />
+        )}
       </Page>
     );
   const entries = repo.entries(day);

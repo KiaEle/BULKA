@@ -37,7 +37,33 @@ export function quiet(time: string, from: string, until: string) {
     ? time >= from && time < until
     : time >= from || time < until;
 }
+function hasShape(s: Settings) {
+  return (
+    s != null &&
+    typeof s.enabled === "boolean" &&
+    (s.smart === undefined || typeof s.smart === "boolean") &&
+    typeof s.from === "string" &&
+    typeof s.until === "string" &&
+    Array.isArray(s.times) &&
+    s.times.length === slots.length &&
+    s.times.every((t) => typeof t === "string") &&
+    Array.isArray(s.days) &&
+    s.days.every((n) => Number.isInteger(n) && n >= 1 && n <= 7) &&
+    new Set(s.days).size === s.days.length
+  );
+}
+export function decodeSettings(value: string): Settings | null {
+  try {
+    const s: Settings = JSON.parse(value);
+    if (!hasShape(s)) return null;
+    plan(s);
+    return s;
+  } catch {
+    return null;
+  }
+}
 export function plan(s: Settings) {
+  if (!hasShape(s)) throw Error("invalid");
   if (!s.enabled) return [];
   const times = s.times.filter(Boolean);
   if (

@@ -42,6 +42,9 @@ CREATE TABLE motivation_settings(id INTEGER PRIMARY KEY CHECK(id=1), mode TEXT N
     CHECK(entry_id IS NULL OR skipped=0)
   );
   CREATE INDEX meal_plan_schedule ON meal_plan(day,time);`,
+  `CREATE INDEX IF NOT EXISTS meal_day_name ON meal(day,name,time);
+CREATE INDEX IF NOT EXISTS entry_meal ON meal_entry(meal_id);
+CREATE INDEX IF NOT EXISTS entry_food ON meal_entry(food_id);`,
 ];
 export function migrate(db: Db) {
   db.execSync("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;");

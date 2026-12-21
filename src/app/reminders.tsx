@@ -9,13 +9,16 @@ import { Chip, Field } from "../diaryUI";
 import { Button, Label } from "../ui";
 import { useProfile } from "../profile/context";
 import { loadSettings, sync } from "../reminders";
-import { plan, slots, quiet } from "../reminderPlan";
+import { defaults, plan, slots, quiet } from "../reminderPlan";
 
 export default function Reminders() {
   const { profile } = useProfile();
   const router = useRouter();
   const { t, i18n } = useTranslation();
-  const [data, update] = useState(() => loadSettings(profile?.meals));
+  const [stored] = useState(() => loadSettings(profile?.meals));
+  const [data, update] = useState(
+    () => stored ?? defaults(profile?.meals ?? 3),
+  );
   const [invalid, warn] = useState(false);
   function set(next: typeof data) {
     warn(false);
@@ -86,6 +89,7 @@ export default function Reminders() {
   }
   return (
     <Page demo={false} title={t("reminders")}>
+      {!stored && <Label accessibilityRole="alert">{t("badSchedule")}</Label>}
       <Label variant="caption">{t("whyRemind")}</Label>
       <View style={s.card}>
         <Label variant="label">

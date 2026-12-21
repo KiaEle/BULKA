@@ -32,8 +32,7 @@ export default function Layout() {
       databaseName="bulka.db"
       options={{ enableChangeListener: true }}
       onInit={initialize}
-      onError={(error) => {
-        console.error(error);
+      onError={() => {
         setFailed(true);
       }}
     >

@@ -278,5 +278,7 @@
   "counterDeal": "Another deal",
   "offer": "Offer me deals",
   "dismissDeal": "Not now",
-  "dealDone": "DEAL COMPLETE"
+  "dealDone": "DEAL COMPLETE",
+  "badSchedule": "Could not read the schedule. Reminders are paused. Check the times and save again.",
+  "showMore": "Show more"
 }

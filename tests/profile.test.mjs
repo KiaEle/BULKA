@@ -37,3 +37,17 @@ test("Imperial values convert to metric and editing preserves precision", () => 
   assert.equal(profile.weight, 155.5 * 0.45359237);
   assert.deepEqual(validate(draft(profile), profile).profile, profile);
 });
+
+test("Switching from regular eating to gain rechecks a lower target", () => {
+  const { profile } = validate({
+    ...basic,
+    goal: "regular",
+    weight: "70",
+    target: "65",
+  });
+  for (const goal of ["gain", "muscle"])
+    assert.equal(
+      validate({ ...draft(profile), goal }, profile).error,
+      "targetError",
+    );
+});
