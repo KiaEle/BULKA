@@ -14,3 +14,12 @@ coverage/
 *.db-*
 *.sqlite
 *.sqlite-*
+*.pem
+*.cer
+*.pfx
+*.provisionprofile
+*.ipa
+*.xcarchive/
+*service-account*.json
+*serviceAccount*.json
+.eas/

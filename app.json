@@ -7,6 +7,21 @@
     "plugins": ["expo-router", "expo-localization", "expo-notifications"],
     "version": "0.1.0",
     "platforms": ["ios"],
-    "userInterfaceStyle": "dark"
+    "ios": {
+      "bundleIdentifier": "com.kiaele.bulka",
+      "infoPlist": {}
+    },
+    "userInterfaceStyle": "dark",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a533e361-499c-4ef3-b96f-90a3d56e46b9"
+      }
+    },
+    "owner": "kiaele1s-team"
   }
 }
