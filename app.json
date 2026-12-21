@@ -1,6 +1,7 @@
 {
   "expo": {
     "name": "BULKA",
+    "icon": "./assets/icon.png",
     "slug": "bulka",
     "scheme": "bulka",
     "plugins": ["expo-router", "expo-localization"],

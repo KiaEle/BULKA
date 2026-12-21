@@ -1,110 +1,110 @@
 {
   "calm": {
     "start": [
-      "Start with a favourite dish. Take a look at Recipes.",
-      "Had breakfast already? Log it while it’s fresh in your mind.",
-      "What sounds good today? Add it to your plan."
+      "Hear that crunch? I just broke open a warm roll.",
+      "I hid something with melted cheese in the cookbook. Curious?",
+      "I’d start with the scent of cinnamon. How about you?"
     ],
     "soon": [
-      "A meal is coming up. Does the time still work for you?",
-      "Got a minute? Check the ingredients for your next dish.",
-      "A break is coming up. Feel free to adjust the plan."
+      "Your table will be ready soon. Check the plan?",
+      "I’ve lit the candles. Your meal is coming up.",
+      "Hear those forks? It’s almost your turn at the table."
     ],
     "logged": [
-      "Entry saved. Small steps count.",
-      "Enjoyed that dish? Save the recipe to your favourites.",
-      "Your diary is underway. Keep going at your own pace."
+      "I bookmarked your diary. Your entry is safe.",
+      "Your little temptation is in my book.",
+      "Another line in our little secret."
     ],
     "complete": [
-      "You’ve reached your daily target. Check in with how you feel.",
-      "Daily target reached. Take a moment to relax.",
-      "Daily target reached. Which dish did you enjoy most?"
+      "I’ve turned down the flames. Goal reached.",
+      "Our deal is done for today. Rest easy.",
+      "Goal reached. I’ll close the kitchen quietly."
     ],
     "evening": [
-      "This evening, you could pick tomorrow’s breakfast.",
-      "Have a favourite recipe? Save it for another day.",
-      "The day is winding down. Leave some time for yourself."
+      "I’ll leave tomorrow’s menu here if you fancy a look.",
+      "What should I put in your dreams tonight, waffles or toast?",
+      "Hell is quiet. Pick tomorrow’s breakfast?"
     ]
   },
   "coach": {
     "start": [
-      "Pick a dish. Set a time. Plan made.",
-      "Keep it simple. Log your first meal when you’re done.",
-      "Open Recipes and pick something you have time to make."
+      "My kitchen starts with a choice. Sweet or salty?",
+      "Open the recipes. I’ll bring the heat, you pick the menu.",
+      "Pick a dish and I’ll walk you through it."
     ],
     "soon": [
-      "Meal coming up. Check your ingredients.",
-      "Open your plan. Set up for the next dish.",
-      "Schedule changed? Reschedule the meal now."
+      "Service is coming up. Check the ingredients.",
+      "My timer is ticking. Check the plan.",
+      "Almost time to eat. Grab your apron!"
     ],
     "logged": [
-      "Logged. Keep that rhythm.",
-      "Check your serving against the entry. Details matter.",
-      "Save a winning recipe. You’ll use it again."
+      "Logged. The chef seals it with fire.",
+      "I checked the ledger. All recorded.",
+      "Dish logged. Leave the maths to me."
     ],
     "complete": [
-      "Daily target reached. Note what worked.",
-      "Target reached. Review your plan.",
-      "Target met. Make time for recovery."
+      "Goal reached. I’m closing up.",
+      "Daily goal met. The chef hangs up his apron.",
+      "My verdict? Goal reached. Clock out!"
     ],
     "evening": [
-      "Set up tomorrow’s plan. Start with breakfast.",
-      "Review the day. Pick one recipe for tomorrow.",
-      "Check what you ate against your diary. Then rest."
+      "Evening shift. What’s on tomorrow’s menu?",
+      "I’ve opened the cookbook. Pick breakfast.",
+      "My kitchen is cooling down. Take a peek at tomorrow’s plan."
     ]
   },
   "rage": {
     "start": [
-      "The fridge won’t come to you. What’s on the menu?",
-      "Scrolling takes a break. The menu takes the stage.",
-      "Operation What’s Cooking starts now."
+      "I banished boring food. Open the cookbook!",
+      "I’ve got a pitchfork. You’ve got a fork. Pick a dish!",
+      "I melted the cheese. Your move!"
     ],
     "soon": [
-      "Your plate has booked a meeting. Rescheduling is allowed.",
-      "Kitchen calling. Plan locked in, recipe standing by.",
-      "Clock’s ticking. Find out where the spatula is hiding."
+      "My imps are rattling the pans! What’s on the schedule?",
+      "Almost time! My pitchfork is sharp. Where’s your fork?",
+      "The bells of the underworld are ringing. Check the plan!"
     ],
     "logged": [
-      "Diary updated. Applause for the chef!",
-      "Entry logged. Even the calculator needs a job.",
-      "The food left a trail. Your diary has the evidence."
+      "I swear on my horns, it’s logged!",
+      "I burned that entry into your diary!",
+      "My imps checked twice. Logged!"
     ],
     "complete": [
-      "Target conquered. Give that pan a well-earned rest!",
-      "Target reached. Did someone order a fanfare?",
-      "Target met. The dishwashing medal is still in development."
+      "Goal reached! Even I take my horns off to you.",
+      "I declare victory! Today’s deal is done.",
+      "Plan complete! Kill the flames, I’ll wash up."
     ],
     "evening": [
-      "Tomorrow’s breakfast is holding auditions. Open Recipes.",
-      "Evening quest. Pick tomorrow’s menu in a minute.",
-      "Kitchen signing off. Check tomorrow’s plan."
+      "I’m holding auditions for tomorrow’s breakfast!",
+      "Night falls in the underworld. What shall I summon tomorrow?",
+      "I dragged tomorrow’s menu up here. Your move!"
     ]
   },
   "rough": {
     "start": [
-      "What the hell should we cook? Check Recipes.",
-      "To hell with boring menus. Pick a favourite.",
-      "Damn, so many choices! Start with one recipe."
+      "To hell with boredom! I heated the pan. What’s cooking?",
+      "Why the hell am I alone in the kitchen? Check the recipes!",
+      "I’m damn good with cheese. Want proof?"
     ],
     "soon": [
-      "Where’s that damn spatula? Cooking time is near.",
-      "Meal coming up. Find that damn can opener.",
-      "Damn, that’s soon! Check the time in your plan."
+      "Damn, service is coming up! Where’s my apron?",
+      "Where’s my damn pitchfork? Almost time to eat!",
+      "I set the damn timer. Check the plan!"
     ],
     "logged": [
-      "Damn smooth. Entry logged.",
-      "Hell yeah, the diary has a plot!",
-      "Logged. To hell with mental maths."
+      "Damn it, I logged every detail!",
+      "To hell with mental maths. I’ve run the numbers.",
+      "That looks damn good in my ledger."
     ],
     "complete": [
-      "Hell yeah, target reached!",
-      "Daily target met. Damn, that feels good.",
-      "Target reached. To hell with chasing numbers."
+      "Damn, goal reached! I’m off duty.",
+      "Plan complete. To hell with chasing numbers!",
+      "Damn fine work! I’m putting out the fires."
     ],
     "evening": [
-      "To hell with the morning rush. Pick breakfast now.",
-      "Damn, evening already! What’s on tomorrow’s menu?",
-      "Tomorrow’s plan in a minute? Damn good idea."
+      "To hell with the morning rush. Pick breakfast tonight?",
+      "Damn, it’s late! What shall I serve tomorrow?",
+      "I drafted a damn tasty menu. Check the recipes."
     ]
   }
 }

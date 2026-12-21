@@ -1,1 +1,1 @@
-export const brand = { name: "BULKA", slogan: "EAT. GAIN. REPEAT." } as const;
+export const brand = { name: "BULKA" } as const;

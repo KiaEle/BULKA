@@ -3,7 +3,7 @@ import { Pressable, Switch, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { colors, space } from "./theme";
 import { s } from "./dashboard";
-import { Button, Label } from "./ui";
+import { Bun, Button, Label } from "./ui";
 import { modes } from "./profile/model";
 import { draw, phrases, type Tone, type Scenario } from "./motivation";
 import ru from "./i18n/motivation.ru.json";
@@ -126,7 +126,13 @@ export function MotivationCard({
   if (!pool.length) return null;
   return (
     <View style={s.card}>
-      <Label variant="caption">{t(tone.mode)}</Label>
+      <View style={s.row}>
+        <Bun width={48} />
+        <View style={{ flex: 1 }}>
+          <Label variant="badge">{t("devil")}</Label>
+          <Label variant="caption">{t(tone.mode)}</Label>
+        </View>
+      </View>
       <Label>{pool[index]}</Label>
       <Button
         variant="text"

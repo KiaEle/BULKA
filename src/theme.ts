@@ -1,21 +1,21 @@
 export const colors = {
-  limeTrack: "#A7D600",
-  track: "#39393E",
-  muted: "#B8B8BF",
-  ink: "#131A00",
-  pink: "#FFA696",
+  limeTrack: "#C44529",
+  track: "#51313A",
+  muted: "#E2BBBB",
+  ink: "#280D13",
+  pink: "#FFC266",
   blue: "#93CBFF",
-  background: "#101113",
-  surface: "#1C1E21",
-  primary: "#C6FF00",
-  text: "#FFFFFF",
-  secondary: "#8E8E93",
+  background: "#150C11",
+  surface: "#28171F",
+  primary: "#FF7950",
+  text: "#FFF2DF",
+  secondary: "#C39D9B",
   success: "#30D158",
   warning: "#FF9F0A",
-  error: "#FF453A",
+  error: "#FF6871",
 } as const;
 export const space = { sm: 8, md: 16, lg: 24, xl: 40 };
-export const size = { touch: 50, radius: 16, maxWidth: 520 };
+export const size = { touch: 50, radius: 19, maxWidth: 520 };
 export const typography = {
   caption: { fontSize: 14, fontWeight: "600", color: colors.muted },
   stat: {

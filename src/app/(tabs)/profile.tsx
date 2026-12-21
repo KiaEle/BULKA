@@ -60,13 +60,13 @@ export default function Profile() {
         />
       </Disclosure>
       <Tile
-        icon="💬"
+        icon="😈"
         title={t("tone")}
         detail={t(profile.mode)}
         action={() => setTone({ mode: profile.mode, rough: profile.rough })}
       />
       <Tile
-        icon="🎯"
+        icon="🔥"
         title={t("nutrition")}
         detail={
           saved

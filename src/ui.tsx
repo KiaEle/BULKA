@@ -1,4 +1,6 @@
+import bunIcon from "../assets/bun.png";
 import {
+  Image,
   Pressable,
   ScrollView,
   Text,
@@ -10,6 +12,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import type { ReactNode } from "react";
 import { colors, space, size, typography } from "./theme";
 
+export function Bun({ width = 32 }: { width?: number }) {
+  return (
+    <Image
+      accessible={false}
+      source={bunIcon}
+      style={{ width, height: width }}
+    />
+  );
+}
 export function Screen({ children }: { children: ReactNode }) {
   return (
     <SafeAreaView style={styles.screen}>
@@ -88,7 +99,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  active: { backgroundColor: colors.primary },
+  active: {
+    backgroundColor: colors.primary,
+    borderRadius: 28,
+    borderBottomWidth: 3,
+    borderBottomColor: "#BE3929",
+  },
   buttonLabel: { textAlign: "center", maxWidth: "100%" },
   textButton: {
     backgroundColor: "transparent",
@@ -99,5 +115,5 @@ const styles = StyleSheet.create({
   },
   link: { color: colors.primary },
   dark: { color: colors.background },
-  pressed: { opacity: 0.75 },
+  pressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
 });

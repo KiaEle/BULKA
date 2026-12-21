@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { View, TextInput, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Button, Label, Screen } from "../ui";
+import { Bun, Button, Label, Screen } from "../ui";
 import { s } from "../dashboard";
 import { brand } from "../brand";
 import { colors, typography, size, space } from "../theme";
@@ -116,10 +116,11 @@ export default function Setup() {
     <Screen key={step}>
       {page === 0 ? (
         <>
+          <Bun width={92} />
           <Label variant="brand" numberOfLines={1} adjustsFontSizeToFit>
             {brand.name}
           </Label>
-          <Label variant="slogan">{brand.slogan}</Label>
+          <Label variant="slogan">{t("slogan")}</Label>
         </>
       ) : (
         <>

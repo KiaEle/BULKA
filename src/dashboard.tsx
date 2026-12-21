@@ -3,7 +3,7 @@ import { ScrollView, View, StyleSheet, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
-import { Label } from "./ui";
+import { Bun, Label } from "./ui";
 import { colors, space, size } from "./theme";
 import { brand } from "./brand";
 export function Page({
@@ -35,9 +35,12 @@ export function Page({
     >
       <View style={s.body}>
         <View style={s.row}>
-          <Label variant="badge" style={{ letterSpacing: 2 }}>
-            {brand.name}
-          </Label>
+          <View style={s.row}>
+            <Bun />
+            <Label variant="badge" style={{ letterSpacing: 2 }}>
+              {brand.name}
+            </Label>
+          </View>
           {demo && <Label variant="badge">{t("demo")}</Label>}
         </View>
         <Label accessibilityRole="header" variant="heading">
@@ -164,6 +167,8 @@ export const s = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     padding: space.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.track,
     borderRadius: size.radius,
     gap: space.sm,
   },

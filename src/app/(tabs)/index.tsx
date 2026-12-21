@@ -66,6 +66,13 @@ export default function Home() {
   return (
     <Page demo={false} title={nickname ? t("hi", { nickname }) : t("greeting")}>
       <Label variant="caption">{date}</Label>
+      {mode !== "silent" && (
+        <MotivationCard
+          key={[day, mode, profile.rough, event].join("-")}
+          tone={profile}
+          event={event}
+        />
+      )}
       <View style={s.hero}>
         <View style={[s.row, s.wrap]}>
           <Label variant="label" style={s.ink}>
@@ -226,13 +233,7 @@ export default function Home() {
         }
         action={() => router.navigate("/progress")}
       />
-      {mode !== "silent" && (
-        <MotivationCard
-          key={[day, mode, profile.rough, event].join("-")}
-          tone={profile}
-          event={event}
-        />
-      )}
+
       <Label variant="label">{t("dailyIdea")}</Label>
       <Tile
         icon={idea.icon}
