@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { defaults, plan, quiet } from "../src/reminderPlan.ts";
+import { defaults, plan, quiet, upcoming } from "../src/reminderPlan.ts";
 test("Reminders off by default, up to 6 meals plus weight, selected local weekdays only", () => {
   const s = defaults(6);
   assert.deepEqual(plan(s), []);
@@ -40,4 +40,72 @@ test("Reject empty, duplicate, malformed and impossible schedules", () => {
   ])
     assert.throws(() => plan({ ...s, times }));
   assert.throws(() => plan({ ...s, days: [] }));
+});
+
+const morning = new Date(2026, 11, 21, 7, 30);
+const weekly = plan({ ...defaults(6), enabled: true });
+const lunch = {
+  meal: "lunch",
+  day: "2026-12-21",
+  time: "13:30",
+  dish: "toast",
+  skipped: 0,
+  entry_id: null,
+};
+const today = (rows) =>
+  rows.filter((r) => new Date(r.at).toDateString() === morning.toDateString());
+test("Manual lunch cancels today only, deleting the entry restores it", () => {
+  const items = upcoming(
+    weekly,
+    morning,
+    [{ meal: "lunch", entryId: 1 }],
+    [lunch],
+  );
+  assert.equal(today(items).length, 5);
+  assert.equal(
+    new Date(items.find((i) => i.slot === "lunch").at).getDate(),
+    22,
+  );
+  const restored = today(upcoming(weekly, morning, [], [lunch])).find(
+    (i) => i.slot === "lunch",
+  );
+  assert.equal(restored.dish, "toast");
+  assert.equal(new Date(restored.at).getHours(), 13);
+});
+test("A linked snack skips just the nearest snack and never a second one", () => {
+  const snack = { ...lunch, meal: "snack", time: "15:50", entry_id: 42 };
+  const items = upcoming(
+    weekly,
+    morning,
+    [{ meal: "snack", entryId: 42 }],
+    [snack],
+  );
+  assert.deepEqual(
+    today(items)
+      .filter((i) => i.slot === "snack")
+      .map((i) => i.hour),
+    [11, 21],
+  );
+});
+test("Skip planned lunch, unless another active dish remains", () => {
+  const skipped = { ...lunch, skipped: 1 };
+  assert.equal(today(upcoming(weekly, morning, [], [skipped])).length, 5);
+  const next = today(
+    upcoming(weekly, morning, [], [skipped, { ...lunch, dish: "pasta" }]),
+  );
+  assert.equal(next.find((i) => i.slot === "lunch").dish, "pasta");
+});
+test("Queue stays bounded, rolls into next year and preserves weekly weight", () => {
+  const s = defaults(6);
+  s.enabled = true;
+  s.times[6] = "07:30";
+  const now = new Date(2026, 11, 31, 20, 30);
+  const items = upcoming(plan(s), now, [], []);
+  assert.equal(items.length, 56);
+  assert.equal(
+    items.filter((i) => i.at === undefined && i.slot === "logWeight").length,
+    7,
+  );
+  assert.ok(items.every((i) => i.slot === "logWeight" || i.at > now.getTime()));
+  assert.equal(new Date(items.at(-1).at).getFullYear(), 2027);
 });

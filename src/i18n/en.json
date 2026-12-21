@@ -253,7 +253,7 @@
   "slogan": "THE SIN OF GLUTTONY",
   "reminders": "Reminders",
   "reminderDetail": "Meals, weight and quiet hours",
-  "whyRemind": "BULKA reminds you about meals and weigh-ins in local time, independently of your meal plan. iOS may ask permission after you save. Messages may appear on the lock screen.",
+  "whyRemind": "Reminders follow local time. If needed, iOS asks permission when you save. Text may appear on the lock screen.",
   "enableReminders": "Repeat weekly",
   "neutral": "Silent · plain reminders only",
   "weekdays": "Days of the week",
@@ -271,5 +271,11 @@
   "settings": "iOS settings",
   "scheduleError": "Could not update reminders. Check permissions and save again.",
   "mealBody": "Time to eat. Check the menu if you’re hungry.",
-  "weighBody": "Time to weigh in and log your weight."
+  "weighBody": "Time to weigh in and log your weight.",
+  "iosAccess": "iOS access",
+  "allowed": "Allowed",
+  "unknownAccess": "Unknown",
+  "unasked": "Not requested yet",
+  "smart": "Use diary and meal plan",
+  "smartHint": "Logged meals skip their reminder. Times come from this schedule, dish names from the plan. Open BULKA weekly to extend the queue."
 }

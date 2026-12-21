@@ -29,6 +29,7 @@ export default function Layout() {
   return (
     <SQLiteProvider
       databaseName="bulka.db"
+      options={{ enableChangeListener: true }}
       onInit={initialize}
       onError={(error) => {
         console.error(error);

@@ -1,3 +1,11 @@
+import {
+  addDatabaseChangeListener,
+  useSQLiteContext,
+  type SQLiteDatabase,
+} from "expo-sqlite";
+import { dayKey, diary, type Planned } from "./db/diary";
+import { recipeIdeas } from "./catalog";
+import { upcoming, type Reminder } from "./reminderPlan";
 import { useRouter } from "expo-router";
 import * as N from "expo-notifications";
 import Store from "expo-sqlite/kv-store";
@@ -31,13 +39,29 @@ async function clear() {
   );
 }
 let queue = Promise.resolve();
-export function sync(tone: Tone, draft?: Settings) {
+export function sync(db: SQLiteDatabase, tone: Tone, draft?: Settings) {
   const job = queue.then(async () => {
     const s = draft ?? loadSettings();
     if (!draft && !s.enabled) return;
-    const items = plan(s);
+    const base = plan(s);
+    const now = new Date(),
+      today = dayKey(now);
+    const items: Reminder[] =
+      s.smart && s.enabled
+        ? upcoming(
+            base,
+            now,
+            diary(db).entries(today),
+            db.getAllSync<Planned>(
+              "SELECT * FROM meal_plan WHERE day>=? AND day<date(?, '+56 days') ORDER BY day,time,id",
+              today,
+              today,
+            ),
+          )
+        : base;
     const stamp = JSON.stringify([
       s,
+      items,
       tone.mode,
       tone.rough,
       i18n.language,
@@ -45,7 +69,7 @@ export function sync(tone: Tone, draft?: Settings) {
       new Date().getTimezoneOffset(),
       new Date().toDateString(),
     ]);
-    if (!draft && Store.getItemSync(key + ".stamp") === stamp) return;
+
     if (s.enabled) {
       let permission = await N.getPermissionsAsync();
       if (!permission.granted && draft && permission.canAskAgain)
@@ -57,11 +81,43 @@ export function sync(tone: Tone, draft?: Settings) {
         return;
       }
     }
+    if (!draft && Store.getItemSync(key + ".stamp") === stamp) return;
     const pool = phrases(i18n.language === "ru" ? ru : en, tone, "meal");
     let prev: number | undefined;
     try {
-      await clear();
-      for (const { index, slot, weekday, hour, minute } of items) {
+      const id = (r: Reminder) =>
+        key + "." + (r.at ?? r.weekday) + "." + r.index;
+      const existing = (await N.getAllScheduledNotificationsAsync()).filter(
+        (r) => r.identifier.startsWith(key + "."),
+      );
+      const keep = new Set(items.map(id));
+      for (const old of existing)
+        if (!keep.has(old.identifier))
+          await N.cancelScheduledNotificationAsync(old.identifier);
+      for (const item of items) {
+        const { slot, weekday, hour, minute, at, dish } = item;
+        if (at !== undefined && at <= Date.now()) continue;
+        const recipe = recipeIdeas.find((r) => r.key === dish);
+        const title =
+          "BULKA · " +
+          i18n.t(slot) +
+          (recipe ? " · " + i18n.t(recipe.key) : "");
+        const signature = JSON.stringify([
+          title,
+          tone.mode,
+          tone.rough,
+          i18n.language,
+          hour,
+          minute,
+        ]);
+        if (
+          existing.some(
+            (r) =>
+              r.identifier === id(item) &&
+              r.content.data?.signature === signature,
+          )
+        )
+          continue;
         const weight = slot === "logWeight";
         let body = i18n.t(weight ? "weighBody" : "mealBody");
         if (!weight && pool.length) {
@@ -69,19 +125,25 @@ export function sync(tone: Tone, draft?: Settings) {
           body = pool[prev];
         }
         await N.scheduleNotificationAsync({
-          identifier: key + "." + weekday + "." + index,
+          identifier: id(item),
           content: {
-            title: "BULKA · " + i18n.t(slot),
+            title,
             body,
             sound: "default",
-            data: { section: weight ? "progress" : "food" },
+            data: { signature, section: weight ? "progress" : "food" },
           },
-          trigger: {
-            type: N.SchedulableTriggerInputTypes.WEEKLY,
-            weekday,
-            hour,
-            minute,
-          },
+          trigger:
+            at !== undefined
+              ? {
+                  type: N.SchedulableTriggerInputTypes.DATE,
+                  date: new Date(at),
+                }
+              : {
+                  type: N.SchedulableTriggerInputTypes.WEEKLY,
+                  weekday,
+                  hour,
+                  minute,
+                },
         });
       }
       Store.setItemSync(key, JSON.stringify(s));
@@ -96,6 +158,7 @@ export function sync(tone: Tone, draft?: Settings) {
   return job;
 }
 export function useReminderSync(tone: Tone | null) {
+  const db = useSQLiteContext();
   const { i18n } = useTranslation();
   const router = useRouter();
   const response = N.useLastNotificationResponse();
@@ -113,13 +176,26 @@ export function useReminderSync(tone: Tone | null) {
   useEffect(() => {
     if (!mode || rough === undefined) return;
     const refresh = () =>
-      void sync({ mode, rough }).catch(() =>
+      void sync(db, { mode, rough }).catch(() =>
         Alert.alert(i18n.t("scheduleError")),
       );
     refresh();
     const sub = AppState.addEventListener("change", (state) => {
       if (state === "active") refresh();
     });
-    return () => sub.remove();
-  }, [mode, rough, i18n, i18n.language]);
+    let pending = false;
+    const changes = addDatabaseChangeListener(({ tableName }) => {
+      if (pending || !["meal_entry", "meal_plan", "meal"].includes(tableName))
+        return;
+      pending = true;
+      queueMicrotask(() => {
+        pending = false;
+        refresh();
+      });
+    });
+    return () => {
+      sub.remove();
+      changes.remove();
+    };
+  }, [db, mode, rough, i18n, i18n.language]);
 }

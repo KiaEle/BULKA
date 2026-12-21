@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { getPermissionsAsync } from "expo-notifications";
+import { useSQLiteContext } from "expo-sqlite";
+import { useState, useEffect } from "react";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Alert, Linking, Switch, View } from "react-native";
+import { AppState, Alert, Linking, Switch, View } from "react-native";
 import { Page, s } from "../dashboard";
 import { Chip, Field } from "../diaryUI";
 import { Button, Label } from "../ui";
@@ -15,6 +17,36 @@ export default function Reminders() {
   const { t, i18n } = useTranslation();
   const [data, set] = useState(() => loadSettings(profile?.meals));
   const [busy, working] = useState(false);
+  const db = useSQLiteContext();
+  const [access, status] = useState<
+    "allowed" | "denied" | "unasked" | "unknownAccess"
+  >("unknownAccess");
+  useEffect(() => {
+    let alive = true;
+    const check = () =>
+      void getPermissionsAsync()
+        .then((p) => {
+          if (alive)
+            status(
+              p.granted
+                ? "allowed"
+                : p.status === "denied"
+                  ? "denied"
+                  : "unasked",
+            );
+        })
+        .catch(() => {
+          if (alive) status("unknownAccess");
+        });
+    check();
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") check();
+    });
+    return () => {
+      alive = false;
+      sub.remove();
+    };
+  }, []);
   if (!profile) return null;
   const tone = profile;
   function back() {
@@ -30,10 +62,11 @@ export default function Reminders() {
     }
     working(true);
     try {
-      await sync(tone, data);
+      await sync(db, tone, data);
       back();
     } catch (e) {
       set({ ...data, enabled: false });
+      if (e instanceof Error && e.message === "denied") status("denied");
       if (e instanceof Error && e.message === "denied")
         Alert.alert(t("denied"), t("deniedHint"), [
           { text: t("cancel"), style: "cancel" },
@@ -47,6 +80,18 @@ export default function Reminders() {
   return (
     <Page demo={false} title={t("reminders")}>
       <Label variant="caption">{t("whyRemind")}</Label>
+      <View style={s.card}>
+        <Label variant="label">
+          {t("iosAccess")} · {t(access)}
+        </Label>
+        {access !== "unasked" && (
+          <Button
+            variant="text"
+            title={t("settings")}
+            onPress={() => void Linking.openSettings()}
+          />
+        )}
+      </View>
       <View style={[s.card, s.row]}>
         <View style={s.flex}>
           <Label variant="label">{t("enableReminders")}</Label>
@@ -63,6 +108,20 @@ export default function Reminders() {
       </View>
       {data.enabled && (
         <>
+          <View style={s.card}>
+            <View style={s.row}>
+              <View style={s.flex}>
+                <Label variant="label">{t("smart")}</Label>
+              </View>
+              <Switch
+                accessibilityLabel={t("smart")}
+                disabled={busy}
+                value={!!data.smart}
+                onValueChange={(smart) => set({ ...data, smart })}
+              />
+            </View>
+            <Label variant="caption">{t("smartHint")}</Label>
+          </View>
           <Label variant="label">{t("weekdays")}</Label>
           <View style={[s.row, s.wrap, { justifyContent: "flex-start" }]}>
             {[2, 3, 4, 5, 6, 7, 1].map((n) => (
