@@ -183,5 +183,116 @@
       "Add small scoops of vanilla ice cream and pour in the remaining milk. Pulse until evenly pink.",
       "Switch off the blender and check the texture with a spoon. Blend another 5 seconds if any lumps of ice cream remain. Pour into the glass immediately."
     ]
+  },
+  "hotWings": {
+    "description": "Craggy, spicy wings baked in a home oven.",
+    "tools": "Oven, tray, bowls, tongs, food thermometer",
+    "allergens": "Wheat, milk",
+    "tip": "Swap hot paprika for sweet for a milder crust. Flour amounts estimate the coating eaten.",
+    "steps": [
+      "Split the wings at the joints and discard the tips. Pat dry with paper towels. Mix yogurt with half the hot paprika and a pinch of salt.",
+      "Coat the wings, cover and refrigerate for 15 minutes. Heat the oven to 220°C. Line a tray with high-heat parchment.",
+      "Mix flour and remaining paprika in a wide bowl. Sprinkle with a few drops of water and rub into little flakes for a craggy crust.",
+      "Press each wing into the flour on both sides. Space them out on the tray and mist dry spots with oil. Discard leftover coating and marinade that touched raw poultry.",
+      "Bake for 20 minutes, turn with tongs and cook another 15–20 minutes. Check the thickest part of the largest pieces away from bone with a thermometer. Cook to at least 74°C, extending the time and checking again if needed.",
+      "Transfer with clean tongs to a rack for 3 minutes. Leave uncovered so steam can escape."
+    ]
+  },
+  "honeyWings": {
+    "description": "Sticky honey glaze with smoky paprika.",
+    "tools": "Oven, tray, brush, thermometer",
+    "allergens": "Check the ketchup for mustard and celery.",
+    "tip": "Glaze only at the end so the honey does not scorch.",
+    "steps": [
+      "Heat the oven to 210°C. Joint the wings, remove tips and pat dry. Toss with oil, a pinch of salt and half the smoked paprika.",
+      "Space out on a tray. Roast for 20 minutes, turn and cook another 15–20 minutes. Check several large pieces with a thermometer away from bone. Keep cooking until the centre reaches 74°C.",
+      "In a clean bowl mix honey, ketchup and remaining paprika. Thin with warm water a teaspoon at a time if needed.",
+      "Brush the cooked wings with glaze and return to the oven for 3–5 minutes. Remove when glossy and bubbling, then rest for a couple of minutes."
+    ]
+  },
+  "strips": {
+    "description": "Chicken tenders in coarse crumbs with pickle dip.",
+    "tools": "Oven, tray, grater, bowls, thermometer",
+    "allergens": "Wheat, milk. Check the bread label.",
+    "tip": "Slightly stale bread is easier to grate into coarse crumbs.",
+    "steps": [
+      "Heat the oven to 215°C. Before handling chicken, reserve half the yogurt in a clean cup. Finely chop the pickle, mix into the reserved yogurt and chill.",
+      "Coarsely grate the bread and toss with oil. Mix flour, paprika and a pinch of salt on a separate plate. Cut chicken across the grain into strips about 2 cm thick.",
+      "Dredge each strip in flour, then the remaining yogurt and crumbs. Press the coating on and arrange in a single layer on a baking tray.",
+      "Bake for 10 minutes, turn and cook another 8–12 minutes. Check the centre of thick strips with a thermometer and continue to 74°C if necessary. Serve with chilled dip."
+    ]
+  },
+  "loadedWedges": {
+    "description": "Golden wedges and chicken under a silky cheese sauce.",
+    "tools": "Oven, tray, saucepan, grater, thermometer",
+    "allergens": "Milk",
+    "tip": "Serve sauce on the side to keep the potatoes crisp.",
+    "steps": [
+      "Heat the oven to 220°C. Cut previously baked skin-on potatoes lengthwise into wedges. Pat dry and toss with oil and paprika.",
+      "Arrange cut side down on a tray. Roast for 10 minutes, turn and add chopped cooked chicken. Heat another 5–8 minutes or until reheated leftovers reach 74°C.",
+      "Finely grate the cheddar. Heat milk in a small saucepan until steaming. Remove from heat and gradually stir in the cheese until smooth.",
+      "Spread the wedges on a wide plate, tuck chicken between them and drizzle with sauce just before serving."
+    ]
+  },
+  "crunchBurger": {
+    "description": "Crunchy chicken, cheddar and pickles in a toasted bun.",
+    "tools": "Oven, tray, skillet, grater, thermometer",
+    "allergens": "Wheat, milk, egg. Check the bun for sesame.",
+    "tip": "Blot the pickles to keep the sauce thick.",
+    "steps": [
+      "Heat the oven to 215°C. Split the bun. Mix ketchup and mayo in a clean cup. Slice the pickles and set aside.",
+      "Coarsely grate the bread and mix with oil and paprika. Flatten the chicken to an even 2 cm thickness. Season lightly with salt, coat in yogurt and press into crumbs on both sides.",
+      "Bake on a tray for 20–25 minutes, turning halfway. Check the thickest part with a thermometer. Keep baking if below 74°C.",
+      "Top cooked chicken with cheddar and return to the oven for a minute. Toast the cut sides of the bun in a dry skillet. Spread with sauce, stack chicken, cheese and pickles, then close."
+    ]
+  },
+  "crunchWrap": {
+    "description": "Toasted tortilla packed with spiced chicken and fresh tomato.",
+    "tools": "Oven, tray, skillet, thermometer",
+    "allergens": "Wheat, milk, egg",
+    "tip": "Layer the tomato on the cheese to protect the tortilla from moisture.",
+    "steps": [
+      "Heat the oven to 215°C. Thinly slice the tomato and drain excess juice. Grate the cheese. Crumble the bread separately and mix crumbs with oil.",
+      "Cut the chicken into strips 2 cm thick. Coat with yogurt, paprika and a pinch of salt, roll in crumbs and space out on a tray.",
+      "Bake for 18–22 minutes, turning once. Check the centre of thick pieces with a thermometer and continue cooking until they reach 74°C.",
+      "Spread mayo over the tortilla, leaving the edges clear. Line up cheese, tomato and chicken along the centre. Fold in the sides and roll tightly from the bottom.",
+      "Toast seam-side down in a dry skillet for 1–2 minutes. Turn for another minute. Slice diagonally."
+    ]
+  },
+  "wrapPizza": {
+    "description": "Thin crust with crisp edges and a cheesy topping.",
+    "tools": "Oven, tray, knife, grater, thermometer",
+    "allergens": "Wheat, milk",
+    "tip": "Pat juicy tomato slices dry before assembling.",
+    "steps": [
+      "Heat the oven to 210°C. Finely shred the cooked chicken breast. Thinly slice the tomato and grate the cheese.",
+      "Lay the tortilla on a tray. Spread ketchup thinly, leaving a 1 cm rim.",
+      "Layer half the cheese, the chicken and tomato evenly. Scatter the remaining cheddar on top, keeping the rim clear.",
+      "Bake for 7–10 minutes until the cheese bubbles and the rim browns. If using leftover chicken, reheat it to 74°C. Transfer to a board and cut into wedges."
+    ]
+  },
+  "onionRings": {
+    "description": "Sweet onion in a crisp golden crumb.",
+    "tools": "Oven, tray, whisk, grater",
+    "allergens": "Wheat, milk",
+    "tip": "Use large rings and save the small centres for another dish.",
+    "steps": [
+      "Heat the oven to 220°C. Slice a peeled onion crosswise into rounds about 1 cm thick and gently separate the rings.",
+      "Grate the bread and toss crumbs with oil. In another bowl whisk flour, paprika, a pinch of salt and milk to a thick batter.",
+      "Dip each ring in the batter and let excess drip off. Roll in crumbs and space out on a tray so they stay separate.",
+      "Bake for 10 minutes, turn and cook another 7–10 minutes until golden outside and soft inside. Serve hot with ketchup."
+    ]
+  },
+  "popcorn": {
+    "description": "Bite-sized crunchy chicken with a cool dip.",
+    "tools": "Oven, tray, bowls, thermometer",
+    "allergens": "Wheat, milk, egg",
+    "tip": "Use a mix of fine and coarse crumbs for extra texture.",
+    "steps": [
+      "Heat the oven to 215°C. Before touching raw meat, mix half the yogurt with mayo. Cover the dip and refrigerate.",
+      "Crumble bread and mix with paprika and oil. Put flour on a separate plate. Cut chicken into even 2–3 cm cubes.",
+      "Lightly salt the chicken, dust in flour and shake off excess. Toss with the remaining yogurt, then coat in crumbs in small batches.",
+      "Spread on a tray in a single layer. Bake for 9 minutes, turn and cook another 7–10 minutes. Check several larger pieces with a thermometer and continue until the centre reaches 74°C. Serve with chilled dip."
+    ]
   }
 }

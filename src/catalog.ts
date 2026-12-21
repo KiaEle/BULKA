@@ -152,6 +152,130 @@ export const recipeIdeas = [
     tags: ["snack", "shakes", "dessert"],
     ingredients: { berry: 150, ice: 90, milk: 150, honey: 10 },
   },
+  {
+    id: -17,
+    key: "hotWings",
+    icon: "🍗",
+    minutes: 65,
+    tags: ["dinner", "lunch", "fastFood"],
+    ingredients: { wing: 200, flour: 45, yogurt: 45, paprika: 4, oil: 12 },
+  },
+  {
+    id: -18,
+    key: "honeyWings",
+    icon: "🍗",
+    minutes: 55,
+    tags: ["dinner", "lunch", "fastFood"],
+    ingredients: { wing: 200, ketchup: 30, honey: 20, paprika: 3, oil: 6 },
+  },
+  {
+    id: -19,
+    key: "strips",
+    icon: "🍗",
+    minutes: 35,
+    tags: ["lunch", "dinner", "fastFood"],
+    ingredients: {
+      fillet: 180,
+      bread: 45,
+      flour: 15,
+      yogurt: 85,
+      paprika: 3,
+      oil: 10,
+      pickle: 20,
+    },
+  },
+  {
+    id: -20,
+    key: "loadedWedges",
+    icon: "🍟",
+    minutes: 25,
+    tags: ["dinner", "lunch", "fastFood"],
+    ingredients: {
+      potato: 240,
+      chicken: 100,
+      cheese: 50,
+      milk: 30,
+      oil: 10,
+      paprika: 2,
+    },
+  },
+  {
+    id: -21,
+    key: "crunchBurger",
+    icon: "🍔",
+    minutes: 35,
+    tags: ["lunch", "dinner", "fastFood"],
+    ingredients: {
+      bun: 80,
+      fillet: 140,
+      bread: 35,
+      yogurt: 25,
+      paprika: 2,
+      oil: 8,
+      cheese: 25,
+      pickle: 30,
+      mayo: 15,
+      ketchup: 10,
+    },
+  },
+  {
+    id: -22,
+    key: "crunchWrap",
+    icon: "🌯",
+    minutes: 35,
+    tags: ["lunch", "dinner", "fastFood"],
+    ingredients: {
+      wrap: 70,
+      fillet: 120,
+      bread: 30,
+      yogurt: 30,
+      paprika: 2,
+      oil: 7,
+      tomato: 60,
+      cheese: 25,
+      mayo: 12,
+    },
+  },
+  {
+    id: -23,
+    key: "wrapPizza",
+    icon: "🍕",
+    minutes: 15,
+    tags: ["dinner", "lunch", "fastFood"],
+    ingredients: { wrap: 70, cheese: 60, ketchup: 25, chicken: 80, tomato: 60 },
+  },
+  {
+    id: -24,
+    key: "onionRings",
+    icon: "🧅",
+    minutes: 30,
+    tags: ["snack", "fastFood", "budget"],
+    ingredients: {
+      onion: 140,
+      flour: 35,
+      milk: 45,
+      bread: 50,
+      paprika: 2,
+      oil: 10,
+      ketchup: 25,
+    },
+  },
+  {
+    id: -25,
+    key: "popcorn",
+    icon: "🍿",
+    minutes: 30,
+    tags: ["snack", "fastFood"],
+    ingredients: {
+      fillet: 150,
+      yogurt: 70,
+      flour: 30,
+      bread: 25,
+      paprika: 3,
+      oil: 8,
+      mayo: 12,
+    },
+  },
 ] as const;
 export type Dish = (typeof recipeIdeas)[number];
 export function components(dish: Dish, count = 1) {
@@ -214,4 +338,26 @@ export function dailyDish(day: string, meal: string): Dish {
   const pool = options.length ? options : recipeIdeas;
   const date = Math.floor(Date.parse(day) / 86400000);
   return pool[((date % pool.length) + pool.length) % pool.length];
+}
+
+export function wingPurchaseGrams(dish: Dish, count: number) {
+  return "wing" in dish.ingredients
+    ? dish.ingredients.wing * 1.5 * count
+    : null;
+}
+export function recipeSearch(
+  dish: Dish,
+  query: string,
+  title: string,
+  names: Record<Ingredient, string>,
+) {
+  const terms = [title, ...components(dish).map((c) => names[c.key])];
+  if ("wing" in dish.ingredients) terms.push("крылья", "крылышки", "wings");
+  if (dish.key === "hotWings") terms.push("кфс", "kfc");
+  const text = terms.join(" ").toLowerCase();
+  return query
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .every((word) => text.includes(word));
 }

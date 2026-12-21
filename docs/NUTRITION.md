@@ -1,5 +1,9 @@
 # Ориентиры питания • этап 06
 
+## Домашний фастфуд
+
+Для расчёта на 100 г использованы записи USDA SR Legacy для [крыльев](https://spicesimmersite.com/reference/food/172390), [филе](https://spicesimmersite.com/reference/food/171077), [муки](https://spicesimmersite.com/reference/food/168936) и [паприки](https://spicesimmersite.com/reference/food/171329). Масса крыльев при покупке оценена как 1,5 массы мяса с кожей. Выход зависит от разделки, часть панировки и масла может остаться на противне. Данные не относятся к продукции сети ресторанов. Для птицы ориентир 74 °C по [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/meat-poultry-charts).
+
 ## Рецепты • этап 09
 
 Источник — [USDA FoodData Central, SR Legacy, апрель 2018](https://fdc.nal.usda.gov/download-datasets). Для 32 продуктов в src/nutrients.json указаны fdc (идентификатор записи), ккал и БЖУ на 100 г съедобной части. Из [CSV SR Legacy](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip) взяты food_nutrient.nutrient_id 1008, 1003, 1004 и 1005 соответственно.

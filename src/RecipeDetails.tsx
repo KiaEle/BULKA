@@ -10,6 +10,8 @@ import { Label, Button } from "./ui";
 import { Chip, Field, useDiaryLabels } from "./diaryUI";
 import {
   recipeIdeas,
+  recipeSearch,
+  wingPurchaseGrams,
   recipeFacts,
   matches,
   components,
@@ -97,6 +99,7 @@ export function RecipeDetails({
   const router = useRouter();
   const [count, change] = useState(initial);
   const recipe = text[dish.key];
+  const purchase = wingPurchaseGrams(dish, count);
   const { totals } = recipeFacts(dish, nutrients, count);
   return (
     <View style={s.card}>
@@ -149,6 +152,9 @@ export function RecipeDetails({
       <Label variant="label" style={s.lime}>
         {t("componentList")}
       </Label>
+      {purchase !== null && (
+        <Label variant="caption">{t("boneNote", { n: fmt(purchase) })}</Label>
+      )}
       {components(dish, count).map(({ key, grams }) => (
         <View style={s.row} key={key}>
           <Label style={s.flex}>{names[key]}</Label>
@@ -224,9 +230,7 @@ export function Catalog({
     (d) =>
       (!onlyFav || ids.includes(d.id)) &&
       matches(d, filter, nutrients) &&
-      [t(d.key), ...components(d).map((c) => names[c.key])].some((v) =>
-        v.toLowerCase().includes(query.trim().toLowerCase()),
-      ),
+      recipeSearch(d, query, t(d.key), names),
   );
   return (
     <Page key="list" title={t("recipes")} demo={false}>

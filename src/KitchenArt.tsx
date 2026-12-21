@@ -1,3 +1,4 @@
+import fastFood from "../assets/fastfood.png";
 import { Image, View, type ImageSourcePropType } from "react-native";
 import dishes from "../assets/dishes.png";
 import expressions from "../assets/expressions.png";
@@ -49,7 +50,11 @@ export function DishPhoto({
       }}
     >
       <View style={{ width: "103%", aspectRatio: 1, flexShrink: 0 }}>
-        <Cell source={dishes} columns={4} index={-dish.id - 1} />
+        {dish.id <= -17 ? (
+          <Cell source={fastFood} columns={3} index={-dish.id - 17} />
+        ) : (
+          <Cell source={dishes} columns={4} index={-dish.id - 1} />
+        )}
       </View>
     </View>
   );

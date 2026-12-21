@@ -8,6 +8,8 @@ import namesRu from "../src/i18n/foods.ru.json" with { type: "json" };
 import namesEn from "../src/i18n/foods.en.json" with { type: "json" };
 import {
   recipeIdeas,
+  recipeSearch,
+  wingPurchaseGrams,
   dailyDish,
   components,
   recipeFacts,
@@ -86,10 +88,19 @@ test("Artwork cells match stable dish IDs and both image sheets are square PNGs"
     "bananaWrap",
     "chickenBun",
     "strawberryShake",
+    "hotWings",
+    "honeyWings",
+    "strips",
+    "loadedWedges",
+    "crunchBurger",
+    "crunchWrap",
+    "wrapPizza",
+    "onionRings",
+    "popcorn",
   ];
   assert.equal(recipeIdeas.length, order.length);
   for (const d of recipeIdeas) assert.equal(order[-d.id - 1], d.key);
-  for (const file of ["dishes", "expressions"]) {
+  for (const file of ["dishes", "fastfood", "expressions"]) {
     const bytes = readFileSync(
       new URL("../assets/" + file + ".png", import.meta.url),
     );
@@ -105,5 +116,20 @@ test("Daily suggestions rotate within each meal category across month and year b
     assert.ok(a.tags.includes(meal) && b.tags.includes(meal));
     assert.notEqual(a.id, b.id);
     assert.equal(a, dailyDish("2026-12-31", meal));
+  }
+});
+
+test("Wing search aliases, fast food filters and shopping weight stay separate from nutrition", () => {
+  const hot = recipeIdeas.find((d) => d.key === "hotWings");
+  for (const word of ["КФС", "крылья KFC", "WINGS", "крылышки", "паприка"])
+    assert.ok(recipeSearch(hot, word, "Острые крылышки", namesRu), word);
+  assert.equal(wingPurchaseGrams(hot, 1.5), 450);
+  assert.equal(components(hot, 1.5).find((c) => c.key === "wing").grams, 300);
+  assert.equal(wingPurchaseGrams(recipeIdeas[0], 1), null);
+  for (const d of recipeIdeas.filter((d) => d.id <= -17)) {
+    assert.ok(matches(d, "fastFood", data));
+    if ("wing" in d.ingredients || "fillet" in d.ingredients)
+      for (const lang of [ru, en])
+        assert.ok(lang[d.key].steps.join(" ").includes("74"));
   }
 });

@@ -284,5 +284,15 @@
   "chickenMac": "Chicken mac and cheese",
   "bananaWrap": "Banana chocolate wrap",
   "chickenBun": "Chicken avocado burger",
-  "strawberryShake": "Strawberry vanilla shake"
+  "strawberryShake": "Strawberry vanilla shake",
+  "hotWings": "KFC-style hot wings",
+  "honeyWings": "Honey BBQ wings",
+  "strips": "Crunchy chicken strips",
+  "loadedWedges": "Loaded chicken and cheddar wedges",
+  "crunchBurger": "Double crunch chicken burger",
+  "crunchWrap": "Crispy chicken wrap",
+  "wrapPizza": "Chicken tortilla pizza",
+  "onionRings": "Crunchy onion rings",
+  "popcorn": "Popcorn chicken with dip",
+  "boneNote": "Shopping estimate · {{n}} g raw wing sections on the bone. Nutrition uses only estimated meat and skin."
 }

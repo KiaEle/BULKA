@@ -222,5 +222,33 @@
     "carbs": 49.42,
     "kcal": 266.0,
     "protein": 8.85
+  },
+  "wing": {
+    "fdc": 172390,
+    "kcal": 191,
+    "protein": 17.52,
+    "fat": 12.85,
+    "carbs": 0
+  },
+  "fillet": {
+    "fdc": 171077,
+    "kcal": 120,
+    "protein": 22.5,
+    "fat": 2.62,
+    "carbs": 0
+  },
+  "paprika": {
+    "fdc": 171329,
+    "kcal": 282,
+    "protein": 14.14,
+    "fat": 12.89,
+    "carbs": 53.99
+  },
+  "flour": {
+    "fdc": 168936,
+    "kcal": 364,
+    "protein": 10.33,
+    "fat": 0.98,
+    "carbs": 76.31
   }
 }
