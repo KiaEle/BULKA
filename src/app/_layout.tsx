@@ -1,3 +1,4 @@
+import { MotionProvider, useReduced } from "../motion";
 import { useReminderSync } from "../reminders";
 import i18n from "../i18n";
 import {
@@ -22,7 +23,7 @@ export default function Layout() {
   if (failed)
     return (
       <Screen>
-        <Label>{i18n.t("dbError")}</Label>
+        <Label accessibilityRole="alert">{i18n.t("dbError")}</Label>
         <Button title={i18n.t("retry")} onPress={() => setFailed(false)} />
       </Screen>
     );
@@ -37,11 +38,14 @@ export default function Layout() {
       }}
     >
       <StatusBar style="light" />
-      <Routes />
+      <MotionProvider>
+        <Routes />
+      </MotionProvider>
     </SQLiteProvider>
   );
 }
 function Routes() {
+  const reduced = useReduced();
   const db = useSQLiteContext();
   const [profile, setProfile] = useState(() => storage(db).profile());
   useReminderSync(profile);
@@ -62,6 +66,7 @@ function Routes() {
       <Stack
         screenOptions={{
           headerShown: false,
+          animation: reduced ? "none" : "default",
           contentStyle: { backgroundColor: colors.background },
         }}
       >

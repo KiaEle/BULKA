@@ -1,7 +1,7 @@
 import type { Profile } from "./profile/model";
 import type ru from "./i18n/motivation.ru.json";
 export type Tone = Pick<Profile, "mode" | "rough">;
-export type Scenario = keyof typeof ru.calm;
+export type Scenario = keyof typeof ru;
 export function scenario(
   balance: number | null,
   count: number,
@@ -20,11 +20,11 @@ export function scenario(
 }
 export function phrases(
   lib: typeof ru,
-  { mode, rough }: Tone,
+  { mode }: Tone,
   event: Scenario,
 ): string[] {
   if (mode === "silent") return [];
-  return lib[mode === "rage" && rough ? "rough" : mode][event];
+  return lib[event];
 }
 export function draw(size: number, previous?: number) {
   if (size <= 1) return 0;

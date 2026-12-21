@@ -1,3 +1,4 @@
+import { feedback, useReduced, animateLayout } from "./motion";
 import { useState } from "react";
 import { ScrollView, View, StyleSheet, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -64,6 +65,7 @@ export function Disclosure({
   initial?: boolean;
   action?: ReactNode;
 }) {
+  const reduced = useReduced();
   const [open, setOpen] = useState(initial);
   return (
     <View style={[s.card, { paddingVertical: space.sm }]}>
@@ -71,7 +73,11 @@ export function Disclosure({
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ expanded: open }}
-          onPress={() => setOpen(!open)}
+          onPress={() => {
+            animateLayout(reduced);
+            feedback();
+            setOpen(!open);
+          }}
           style={({ pressed }) => [
             s.row,
             { flex: 1, minHeight: 48 },
@@ -127,6 +133,7 @@ export function Tile({
   return (
     <Pressable
       disabled={!action}
+      accessibilityLabel={title + " · " + detail}
       accessibilityRole={
         action ? (checked === undefined ? "button" : "checkbox") : undefined
       }
@@ -196,3 +203,16 @@ export const s = StyleSheet.create({
   },
   bar: { flex: 1, borderRadius: space.sm },
 });
+
+export function EmptyState({ text, icon }: { text: string; icon: string }) {
+  return (
+    <View accessible accessibilityLabel={text} style={[s.card, s.row]}>
+      <Label accessible={false} variant="art">
+        {icon}
+      </Label>
+      <View style={s.flex}>
+        <Label variant="caption">{text}</Label>
+      </View>
+    </View>
+  );
+}

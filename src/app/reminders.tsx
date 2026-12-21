@@ -15,7 +15,12 @@ export default function Reminders() {
   const { profile } = useProfile();
   const router = useRouter();
   const { t, i18n } = useTranslation();
-  const [data, set] = useState(() => loadSettings(profile?.meals));
+  const [data, update] = useState(() => loadSettings(profile?.meals));
+  const [invalid, warn] = useState(false);
+  function set(next: typeof data) {
+    warn(false);
+    update(next);
+  }
   const [busy, working] = useState(false);
   const db = useSQLiteContext();
   const [access, status] = useState<
@@ -58,8 +63,10 @@ export default function Reminders() {
     try {
       plan(data);
     } catch {
+      warn(true);
       return Alert.alert(t("invalidSchedule"));
     }
+    warn(false);
     working(true);
     try {
       await sync(db, tone, data);
@@ -96,7 +103,7 @@ export default function Reminders() {
         <View style={s.flex}>
           <Label variant="label">{t("enableReminders")}</Label>
           <Label variant="caption">
-            {tone.mode === "silent" ? t("neutral") : t(tone.mode)}
+            {tone.mode === "silent" ? t("neutral") : t("dealOn")}
           </Label>
         </View>
         <Switch
@@ -180,6 +187,9 @@ export default function Reminders() {
           </View>
           <Label variant="caption">{t("quietHint")}</Label>
         </>
+      )}
+      {invalid && data.enabled && (
+        <Label accessibilityRole="alert">{t("invalidSchedule")}</Label>
       )}
       {busy ? (
         <Label>{t("saving")}</Label>

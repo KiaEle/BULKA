@@ -1,7 +1,8 @@
+import { Fill, compactLayout } from "../../motion";
 import { MotivationCard } from "../../motivation-ui";
 import { scenario } from "../../motivation";
 import { useState } from "react";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useSQLiteContext } from "expo-sqlite";
@@ -15,7 +16,7 @@ import { barWidth, dailySummary, diary } from "../../db/diary";
 import { storage } from "../../db/storage";
 import { useToday } from "../../useToday";
 import { RecipeDetails, type Selection } from "../../RecipeDetails";
-import { recipeIdeas } from "../../catalog";
+import { recipeIdeas, type Dish } from "../../catalog";
 import { EntryEditor } from "../../EntryEditor";
 
 export default function Home() {
@@ -30,9 +31,20 @@ export default function Home() {
     meal: string;
     selection?: Selection;
   } | null>(null);
-  const [expanded, expand] = useState(false);
+  const [recipe, showRecipe] = useState<Dish | null>(null);
+  const [dismissed, dismiss] = useState("");
+  const { width, fontScale } = useWindowDimensions();
   if (!profile) return null;
-  if (editor) return <EntryEditor {...editor} close={() => setEditor(null)} />;
+  if (editor)
+    return (
+      <EntryEditor
+        {...editor}
+        close={(destination) => {
+          if (destination) showRecipe(null);
+          setEditor(null);
+        }}
+      />
+    );
   const entries = diary(db).entries(day);
   const saved = storage(db).nutrition();
   const { total, target, balance, percent, groups } = dailySummary(
@@ -63,12 +75,41 @@ export default function Home() {
     " " +
     t(profile.units === "metric" ? "kg" : "lb");
   const { nickname, weight: current, target: desired, mode } = profile;
+  if (recipe)
+    return (
+      <Page key={recipe.key} demo={false} title={t(recipe.key)}>
+        <Chip title={t("back")} onPress={() => showRecipe(null)} />
+        <RecipeDetails
+          dish={recipe}
+          close={() => showRecipe(null)}
+          pick={(selection) => setEditor({ meal, day, selection })}
+        />
+      </Page>
+    );
+  const visible = mode !== "silent" && dismissed !== day;
   return (
     <Page demo={false} title={nickname ? t("hi", { nickname }) : t("greeting")}>
       <Label variant="caption">{date}</Label>
-      {mode !== "silent" && (
+      {visible && (
         <MotivationCard
-          key={[day, mode, profile.rough, event].join("-")}
+          key={[
+            day,
+            mode,
+            event,
+            event === "soon" ? upcoming?.id + "-" + upcoming?.dish : "",
+          ].join("-")}
+          initial={event === "soon" && nextDish ? nextDish : idea}
+          accept={(dish) => {
+            if (event === "soon" && upcoming && dish.key === upcoming.dish) {
+              router.push({
+                pathname: "/planner",
+                params: { day, cookId: String(upcoming.id) },
+              });
+              return;
+            }
+            showRecipe(dish);
+          }}
+          dismiss={() => dismiss(day)}
           tone={profile}
           event={event}
         />
@@ -94,14 +135,10 @@ export default function Home() {
         {target && balance !== null ? (
           <>
             <View style={[s.track, { backgroundColor: colors.limeTrack }]}>
-              <View
-                style={[
-                  s.fill,
-                  {
-                    width: barWidth(total.kcal, target.kcal),
-                    backgroundColor: colors.ink,
-                  },
-                ]}
+              <Fill
+                width={barWidth(total.kcal, target.kcal)}
+                color={colors.ink}
+                label={t("kcal")}
               />
             </View>
             <Label variant="label" style={s.ink}>
@@ -120,7 +157,7 @@ export default function Home() {
           </Label>
         )}
       </View>
-      <View style={[s.card, s.row]}>
+      <View style={[s.card, !compactLayout(width, fontScale) && s.row]}>
         {(
           [
             ["protein", "p", colors.primary],
@@ -128,7 +165,10 @@ export default function Home() {
             ["carbs", "c", colors.blue],
           ] as const
         ).map(([key, title, color]) => (
-          <View key={key} style={s.flex}>
+          <View
+            key={key}
+            style={!compactLayout(width, fontScale) ? s.flex : { gap: 6 }}
+          >
             <Label variant="caption">{t(title)}</Label>
             <Label variant="label">
               {fmt(total[key])} {t("g")}
@@ -136,14 +176,10 @@ export default function Home() {
             {target && (
               <>
                 <View style={s.track}>
-                  <View
-                    style={[
-                      s.fill,
-                      {
-                        width: barWidth(total[key], target[key]),
-                        backgroundColor: color,
-                      },
-                    ]}
+                  <Fill
+                    width={barWidth(total[key], target[key])}
+                    color={color}
+                    label={t(title)}
                   />
                 </View>
                 <Label variant="caption">
@@ -233,22 +269,17 @@ export default function Home() {
         }
         action={() => router.navigate("/progress")}
       />
-
-      <Label variant="label">{t("dailyIdea")}</Label>
-      <Tile
-        icon={idea.icon}
-        title={t(idea.key)}
-        detail={t("minutes", { n: idea.minutes })}
-        action={() => expand(!expanded)}
-      />
-      {expanded && (
-        <RecipeDetails
-          key={idea.key}
-          dish={idea}
-          pick={(selection) => setEditor({ meal, day, selection })}
-          close={() => expand(false)}
-        />
-      )}
+      {!visible && mode === "silent" && (
+        <>
+          <Label variant="label">{t("dailyIdea")}</Label>
+          <Tile
+            icon={idea.icon}
+            title={t(idea.key)}
+            detail={t("minutes", { n: idea.minutes })}
+            action={() => showRecipe(idea)}
+          />
+        </>
+      )}{" "}
     </Page>
   );
 }

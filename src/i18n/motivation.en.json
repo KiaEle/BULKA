@@ -1,130 +1,48 @@
 {
-  "calm": {
-    "start": [
-      "Hear that crunch? I just broke open a warm roll.",
-      "I hid something with melted cheese in the cookbook. Curious?",
-      "I’d start with the scent of cinnamon. How about you?"
-    ],
-    "soon": [
-      "Your table will be ready soon. Check the plan?",
-      "I’ve lit the candles. Your meal is coming up.",
-      "Hear those forks? It’s almost your turn at the table."
-    ],
-    "logged": [
-      "I bookmarked your diary. Your entry is safe.",
-      "Your little temptation is in my book.",
-      "Another line in our little secret."
-    ],
-    "complete": [
-      "I’ve turned down the flames. Goal reached.",
-      "Our deal is done for today. Rest easy.",
-      "Goal reached. I’ll close the kitchen quietly."
-    ],
-    "evening": [
-      "I’ll leave tomorrow’s menu here if you fancy a look.",
-      "What should I put in your dreams tonight, waffles or toast?",
-      "Hell is quiet. Pick tomorrow’s breakfast?"
-    ],
-    "meal": [
-      "Your table is set. Join me in the kitchen?",
-      "Smell that? It’s time to eat.",
-      "Your fireside table is ready. What will you have?"
-    ]
-  },
-  "coach": {
-    "start": [
-      "My kitchen starts with a choice. Sweet or salty?",
-      "Open the recipes. I’ll bring the heat, you pick the menu.",
-      "Pick a dish and I’ll walk you through it."
-    ],
-    "soon": [
-      "Service is coming up. Check the ingredients.",
-      "My timer is ticking. Check the plan.",
-      "Almost time to eat. Grab your apron!"
-    ],
-    "logged": [
-      "Logged. The chef seals it with fire.",
-      "I checked the ledger. All recorded.",
-      "Dish logged. Leave the maths to me."
-    ],
-    "complete": [
-      "Goal reached. I’m closing up.",
-      "Daily goal met. The chef hangs up his apron.",
-      "My verdict? Goal reached. Clock out!"
-    ],
-    "evening": [
-      "Evening shift. What’s on tomorrow’s menu?",
-      "I’ve opened the cookbook. Pick breakfast.",
-      "My kitchen is cooling down. Take a peek at tomorrow’s plan."
-    ],
-    "meal": [
-      "Time to eat. Open the menu and choose a dish.",
-      "Chef calls you to the table! What’s on the plan?",
-      "Mealtime. Check your meal plan."
-    ]
-  },
-  "rage": {
-    "start": [
-      "I banished boring food. Open the cookbook!",
-      "I’ve got a pitchfork. You’ve got a fork. Pick a dish!",
-      "I melted the cheese. Your move!"
-    ],
-    "soon": [
-      "My imps are rattling the pans! What’s on the schedule?",
-      "Almost time! My pitchfork is sharp. Where’s your fork?",
-      "The bells of the underworld are ringing. Check the plan!"
-    ],
-    "logged": [
-      "I swear on my horns, it’s logged!",
-      "I burned that entry into your diary!",
-      "My imps checked twice. Logged!"
-    ],
-    "complete": [
-      "Goal reached! Even I take my horns off to you.",
-      "I declare victory! Today’s deal is done.",
-      "Plan complete! Kill the flames, I’ll wash up."
-    ],
-    "evening": [
-      "I’m holding auditions for tomorrow’s breakfast!",
-      "Night falls in the underworld. What shall I summon tomorrow?",
-      "I dragged tomorrow’s menu up here. Your move!"
-    ],
-    "meal": [
-      "I called for dinner and only imps showed up! Joining us?",
-      "Pitchforks up! Time to eat.",
-      "I fired up the underworld kitchen. Come to the table!"
-    ]
-  },
-  "rough": {
-    "start": [
-      "To hell with boredom! I heated the pan. What’s cooking?",
-      "Why the hell am I alone in the kitchen? Check the recipes!",
-      "I’m damn good with cheese. Want proof?"
-    ],
-    "soon": [
-      "Damn, service is coming up! Where’s my apron?",
-      "Where’s my damn pitchfork? Almost time to eat!",
-      "I set the damn timer. Check the plan!"
-    ],
-    "logged": [
-      "Damn it, I logged every detail!",
-      "To hell with mental maths. I’ve run the numbers.",
-      "That looks damn good in my ledger."
-    ],
-    "complete": [
-      "Damn, goal reached! I’m off duty.",
-      "Plan complete. To hell with chasing numbers!",
-      "Damn fine work! I’m putting out the fires."
-    ],
-    "evening": [
-      "To hell with the morning rush. Pick breakfast tonight?",
-      "Damn, it’s late! What shall I serve tomorrow?",
-      "I drafted a damn tasty menu. Check the recipes."
-    ],
-    "meal": [
-      "Damn, it’s mealtime!",
-      "Why the hell am I alone at the table? Come to the kitchen!",
-      "Smells damn good. Time to eat!"
-    ]
-  }
+  "start": [
+    "I have a proposition. You bring the pan, I’ll bring a little sin.",
+    "Deal of the century. Lend me a few minutes and I’ll pay you back in flavour.",
+    "I hid a recipe for you. Swear you won’t tell anyone how easy it is.",
+    "Keep your soul. Got a spare plate by any chance?",
+    "Give me one chance to tempt you. Shall we start with the name?",
+    "Hear that fork clink? That was my signature. Your turn."
+  ],
+  "logged": [
+    "I found a loophole in our contract. It says nothing about your favourites.",
+    "I scribbled a recipe in the margin of your diary. Want a peek?",
+    "While you logged your meal, I browsed the forbidden cookbook. Look what I found.",
+    "I have an offer for when you’re hungry again. Just between us, all right?",
+    "You bring curiosity, I’ll bring the recipe. Deal?"
+  ],
+  "soon": [
+    "I peeked at your plan. You have excellent taste in temptations.",
+    "I reserved you a table by the fire. Coming into the kitchen?",
+    "Nearly time to serve. Shall I whisper the first step?",
+    "You picked this one yourself. I didn’t even need the horns."
+  ],
+  "evening": [
+    "When the kitchen lights go out, I open the secret menu. Want a look?",
+    "An evening bargain. You pick the music, I pick the dish.",
+    "We can save it for tomorrow. No harm in reading the recipe tonight.",
+    "I usually tell bedtime stories. Tonight’s has a delicious ending."
+  ],
+  "complete": [
+    "Deal complete. Daily goal reached, soul still yours.",
+    "Sealed with fire. Today’s contract is complete.",
+    "Goal reached. I’m on dish duty tonight."
+  ],
+  "meal": [
+    "Keep your soul. Lend me a fork and a few minutes. Time to eat!",
+    "I lit the fire, set the table and prepared an offer. Deal?",
+    "Hear that? I’m tapping a spoon against a plate. Join me?",
+    "The fine print says “meal break”. I checked.",
+    "Take a break? I know a delicious little place. Your kitchen.",
+    "You bring a plate, I’ll bring temptation. Time to eat.",
+    "Your table in the inferno is ready. A smile pays the bill today.",
+    "I’ve conjured something up. If you’re hungry, peek at the menu.",
+    "One delicious smell beats a thousand words. Coming to the kitchen?",
+    "How about a trade? A few busy minutes for a leisurely meal. Deal?",
+    "My pitchfork is on the table. Where’s your fork?",
+    "Time to lift the lid. Just good food underneath, I promise. Mostly."
+  ]
 }

@@ -47,6 +47,7 @@ export default function Planner() {
   const { t, fmt, calories, mealName, date } = useDiaryLabels();
   const router = useRouter();
   const params = useLocalSearchParams<{
+    cookId?: string;
     dish?: string;
     count?: string;
     day?: string;
@@ -70,7 +71,12 @@ export default function Planner() {
       : null;
   });
   const [browse, setBrowse] = useState<Planned | "new" | null>(null);
-  const [cooking, cook] = useState<Selection | null>(null);
+  const [cooking, cook] = useState<Selection | null>(() => {
+    if (!params.cookId) return null;
+    const item = repo.plans(day).find((p) => String(p.id) === params.cookId);
+    const dish = item && dishFor(item);
+    return item && dish ? { dish, count: item.servings } : null;
+  });
   const [dates, showDates] = useState(false);
   const [, refresh] = useState(0);
   const submitted = useRef(false);

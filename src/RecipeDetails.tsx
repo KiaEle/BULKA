@@ -4,7 +4,7 @@ import { useSQLiteContext } from "expo-sqlite";
 import { Alert, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { diary } from "./db/diary";
-import { Disclosure, Page, Tile, s } from "./dashboard";
+import { EmptyState, Disclosure, Page, Tile, s } from "./dashboard";
 import { Label, Button } from "./ui";
 import { Chip, Field, useDiaryLabels } from "./diaryUI";
 import {
@@ -261,7 +261,7 @@ export function Catalog({
       )}
       {!list.length && (
         <>
-          <Label>{t("noRecipes")}</Label>
+          <EmptyState icon="🔎" text={t("noRecipes")} />
           <Button
             variant="secondary"
             title={t("resetFilters")}

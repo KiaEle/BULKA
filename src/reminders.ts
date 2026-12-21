@@ -60,10 +60,11 @@ export function sync(db: SQLiteDatabase, tone: Tone, draft?: Settings) {
           )
         : base;
     const stamp = JSON.stringify([
+      "deal-v1",
       s,
       items,
       tone.mode,
-      tone.rough,
+
       i18n.language,
       Intl.DateTimeFormat().resolvedOptions().timeZone,
       new Date().getTimezoneOffset(),
@@ -103,9 +104,10 @@ export function sync(db: SQLiteDatabase, tone: Tone, draft?: Settings) {
           i18n.t(slot) +
           (recipe ? " · " + i18n.t(recipe.key) : "");
         const signature = JSON.stringify([
+          "deal-v1",
           title,
           tone.mode,
-          tone.rough,
+
           i18n.language,
           hour,
           minute,
@@ -171,12 +173,11 @@ export function useReminderSync(tone: Tone | null) {
       request.content.data?.section === "progress" ? "/progress" : "/food",
     );
   }, [response, router, tone]);
-  const mode = tone?.mode,
-    rough = tone?.rough;
+  const mode = tone?.mode;
   useEffect(() => {
-    if (!mode || rough === undefined) return;
+    if (!mode) return;
     const refresh = () =>
-      void sync(db, { mode, rough }).catch(() =>
+      void sync(db, { mode, rough: false }).catch(() =>
         Alert.alert(i18n.t("scheduleError")),
       );
     refresh();
@@ -197,5 +198,5 @@ export function useReminderSync(tone: Tone | null) {
       sub.remove();
       changes.remove();
     };
-  }, [db, mode, rough, i18n, i18n.language]);
+  }, [db, mode, i18n, i18n.language]);
 }

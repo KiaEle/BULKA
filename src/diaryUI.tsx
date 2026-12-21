@@ -1,5 +1,6 @@
 import { View, TextInput, Pressable } from "react-native";
 import { useTranslation } from "react-i18next";
+import { feedback } from "./motion";
 import { Label } from "./ui";
 import { s } from "./dashboard";
 import { colors, space, size, typography } from "./theme";
@@ -45,7 +46,10 @@ export function Chip({
       accessibilityRole="button"
       accessibilityLabel={label ?? title}
       accessibilityState={{ selected }}
-      onPress={onPress}
+      onPress={() => {
+        if (selected) feedback();
+        onPress();
+      }}
       style={({ pressed }) => [
         {
           maxWidth: "100%",

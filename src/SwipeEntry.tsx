@@ -1,3 +1,4 @@
+import { feedback, useReduced } from "./motion";
 import { useEffect, useRef, type ReactNode } from "react";
 import {
   Animated,
@@ -24,8 +25,13 @@ export function SwipeEntry({
   name: string;
 }) {
   const { t } = useTranslation();
+  const reduced = useReduced();
   const offset = useRef(new Animated.Value(0)).current;
   function settle(next: boolean) {
+    if (reduced) {
+      offset.setValue(next ? -width : 0);
+      return;
+    }
     Animated.spring(offset, {
       toValue: next ? -width : 0,
       useNativeDriver: false,
@@ -35,7 +41,7 @@ export function SwipeEntry({
   }
   useEffect(() => {
     settle(open);
-  }, [open, offset]);
+  }, [open, offset, reduced]);
   const gestures = PanResponder.create({
     onMoveShouldSetPanResponderCapture: (_, g) =>
       Math.abs(g.dx) > 10 &&
@@ -48,6 +54,7 @@ export function SwipeEntry({
       ),
     onPanResponderRelease: (_, g) => {
       const next = open ? g.dx < 26 : g.dx < -30;
+      if (next && !open) feedback();
       settle(next);
       toggle(next);
     },
@@ -72,7 +79,12 @@ export function SwipeEntry({
           transform: [{ translateX: offset }],
         }}
       >
-        <View pointerEvents={open ? "none" : "auto"}>{children}</View>
+        <View
+          accessibilityElementsHidden={open}
+          pointerEvents={open ? "none" : "auto"}
+        >
+          {children}
+        </View>
         {open && (
           <Pressable
             accessibilityRole="button"

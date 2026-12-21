@@ -1,10 +1,11 @@
+import { feedback, useReduced, animateLayout } from "../../motion";
 import { SwipeEntry } from "../../SwipeEntry";
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import { useToday } from "../../useToday";
 import { useSQLiteContext } from "expo-sqlite";
 import { Alert, View } from "react-native";
-import { Disclosure, Page, Tile, s } from "../../dashboard";
+import { EmptyState, Disclosure, Page, Tile, s } from "../../dashboard";
 import { Label, Button } from "../../ui";
 import { Chip, useDiaryLabels } from "../../diaryUI";
 import {
@@ -21,6 +22,7 @@ import { storage } from "../../db/storage";
 import { EntryEditor } from "../../EntryEditor";
 
 export default function Food() {
+  const reduced = useReduced();
   const router = useRouter();
   const db = useSQLiteContext();
   const { t, fmt, calories, macros, mealName, date } = useDiaryLabels();
@@ -121,9 +123,11 @@ export default function Food() {
         selected={false}
         onPress={() => router.push({ pathname: "/planner", params: { day } })}
       />
-      <Label variant="caption">
-        {t(entries.length ? "entryHint" : "emptyDay")}
-      </Label>
+      {entries.length ? (
+        <Label variant="caption">{t("entryHint")}</Label>
+      ) : (
+        <EmptyState icon="🍽️" text={t("emptyDay")} />
+      )}
       {groups.map((meal) => {
         const items = entries.filter((e) => e.meal === meal);
         return (
@@ -165,6 +169,8 @@ export default function Food() {
                         onPress: () => {
                           try {
                             repo.remove(entry.entryId);
+                            animateLayout(reduced);
+                            feedback();
                             refresh((n) => n + 1);
                           } catch {
                             Alert.alert(t("saveError"));

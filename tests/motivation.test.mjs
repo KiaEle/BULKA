@@ -1,3 +1,4 @@
+import { compactLayout } from "../src/layoutRules.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { scenario, phrases, draw } from "../src/motivation.ts";
@@ -24,36 +25,24 @@ test("Motivation respects local time, day and completed goals", () => {
   assert.equal(at("20:20", 0, 2, 20), "complete");
   assert.equal(at(null, -1), "complete");
 });
-test("Both languages cover all contexts and isolate opt-in language", () => {
-  for (const lib of [ru, en]) {
-    for (const event of [
-      "meal",
-      "start",
-      "soon",
-      "logged",
-      "complete",
-      "evening",
-    ]) {
-      for (const mode of ["silent", "calm", "coach", "rage"]) {
-        for (const rough of [false, true]) {
-          const pool = phrases(lib, { mode, rough }, event);
-          if (mode === "silent") {
-            assert.deepEqual(pool, []);
-            continue;
-          }
-          assert.equal(new Set(pool).size, 3);
-          assert.ok(
-            pool.every(
-              (s) =>
-                s.trim() &&
-                lib.rough[event].includes(s) === (rough && mode === "rage"),
-            ),
-          );
-          assert.equal(
-            pool,
-            lib[rough && mode === "rage" ? "rough" : mode][event],
-          );
-        }
+test("Legacy voices use the same deals and silent profiles stay silent", () => {
+  assert.deepEqual(Object.keys(ru), Object.keys(en));
+  for (const event of [
+    "meal",
+    "start",
+    "soon",
+    "logged",
+    "complete",
+    "evening",
+  ]) {
+    assert.equal(ru[event].length, en[event].length);
+    for (const lib of [ru, en]) {
+      assert.ok(lib[event].length >= 3 && lib[event].every((s) => s.trim()));
+      assert.equal(new Set(lib[event]).size, lib[event].length);
+      for (const rough of [false, true]) {
+        assert.deepEqual(phrases(lib, { mode: "silent", rough }, event), []);
+        for (const mode of ["calm", "coach", "rage"])
+          assert.equal(phrases(lib, { mode, rough }, event), lib[event]);
       }
     }
   }
@@ -64,4 +53,13 @@ test("Another message skips the current phrase", () => {
     assert.ok(j >= 0 && j < 3 && i !== j);
   }
   assert.equal(draw(1, 0), 0);
+});
+
+test("Macro labels stack on compact screens and with large type", () => {
+  for (const width of [320, 375, 390, 430, 768]) {
+    assert.equal(compactLayout(width, 1), width < 338);
+    assert.equal(compactLayout(width, 2), true);
+  }
+  assert.equal(compactLayout(390, 1.3), true);
+  assert.equal(compactLayout(430, 1.25), false);
 });

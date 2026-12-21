@@ -68,7 +68,7 @@ export default function Profile() {
       <Tile
         icon="😈"
         title={t("tone")}
-        detail={t(profile.mode)}
+        detail={t(profile.mode === "silent" ? "silent" : "dealOn")}
         action={() => setTone({ mode: profile.mode, rough: profile.rough })}
       />
       <Tile

@@ -40,9 +40,8 @@ export function Summary({ data: p }: { data: Profile }) {
       {p.activity && <Label>{t(p.activity)}</Label>}
       <Label>{p.meals ? t("count") + " · " + p.meals : t("free")}</Label>
       <Label>
-        {t("tone")} · {t(p.mode)}
+        {t("tone")} · {t(p.mode === "silent" ? "silent" : "dealOn")}
       </Label>
-      {p.rough && <Label variant="caption">{t("rough")} ✓</Label>}
     </View>
   );
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, Pressable, View, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { Disclosure, Page, s } from "../../dashboard";
+import { EmptyState, Disclosure, Page, s } from "../../dashboard";
 import { Button, Label } from "../../ui";
 import { Chip, Field, useDiaryLabels } from "../../diaryUI";
 import { useToday } from "../../useToday";
@@ -340,7 +340,7 @@ export default function Progress() {
           <Chip title={t("editWeight")} onPress={() => begin(point)} />
         </View>
       ) : (
-        <Label variant="caption">{t("emptyWeight")}</Label>
+        <EmptyState icon="⚖️" text={t("emptyWeight")} />
       )}
       <Disclosure title={t("weightHistory") + " · " + rows.length}>
         {rows

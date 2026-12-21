@@ -1,151 +1,147 @@
 import { useState } from "react";
-import { Pressable, Switch, View } from "react-native";
+import { Switch, View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { colors, space } from "./theme";
 import { s } from "./dashboard";
 import { Bun, Button, Label } from "./ui";
-import { modes } from "./profile/model";
+import { Entrance, feedback, animateLayout, useReduced } from "./motion";
+import { recipeIdeas, type Dish } from "./catalog";
 import { draw, phrases, type Tone, type Scenario } from "./motivation";
 import ru from "./i18n/motivation.ru.json";
 import en from "./i18n/motivation.en.json";
 
-function useLibrary() {
-  const { i18n } = useTranslation();
-  return i18n.language === "ru" ? ru : en;
-}
-const events: Scenario[] = [
-  "meal",
-  "start",
-  "soon",
-  "logged",
-  "complete",
-  "evening",
-];
 export function TonePicker({
   value,
   onChange,
 }: {
   value: Tone;
-  onChange: (tone: Tone) => void;
+  onChange: (v: Tone) => void;
 }) {
-  const { t } = useTranslation();
-  const lib = useLibrary();
-  const [example, setExample] = useState(0);
-  const [open, setOpen] = useState(false);
-  const pool = phrases(lib, value, events[example % events.length]);
+  const { t, i18n } = useTranslation();
+  const pool = i18n.language === "ru" ? ru.meal : en.meal;
+  const [index, set] = useState(0);
   return (
-    <>
-      <Label variant="caption">{t("toneHint")}</Label>
-      <View style={s.card}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("tone") + ", " + t(value.mode)}
-          accessibilityState={{ expanded: open }}
-          onPress={() => setOpen(!open)}
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: space.sm,
-            minHeight: 44,
-          }}
-        >
-          <Label variant="label" style={{ flex: 1 }}>
-            {t(value.mode)}
-          </Label>
-          <Label style={{ color: colors.primary }}>
-            {open ? "\u2303" : "\u2304"}
-          </Label>
-        </Pressable>
-        {open &&
-          modes.map((mode) => {
-            const selected = mode === value.mode;
-            return (
-              <Pressable
-                key={mode}
-                accessibilityRole="radio"
-                accessibilityLabel={t(mode)}
-                accessibilityState={{ selected, checked: selected }}
-                onPress={() => {
-                  if (!selected) onChange({ mode, rough: false });
-                  setOpen(false);
-                }}
-                style={({ pressed }) => ({
-                  borderTopWidth: 1,
-                  borderColor: colors.track,
-                  minHeight: 48,
-                  justifyContent: "center",
-                  paddingVertical: space.sm,
-                  opacity: pressed ? 0.65 : 1,
-                })}
-              >
-                <Label
-                  variant="label"
-                  style={{ color: selected ? colors.primary : colors.text }}
-                >
-                  {selected ? "\u2713 " : ""}
-                  {t(mode)}
-                </Label>
-              </Pressable>
-            );
-          })}
-        {value.mode === "rage" && (
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: space.sm,
-            }}
-          >
-            <Label style={{ flex: 1 }}>{t("rough")}</Label>
-            <Switch
-              accessibilityLabel={t("rough")}
-              value={value.rough}
-              onValueChange={(rough) => onChange({ ...value, rough })}
-            />
-          </View>
-        )}
-        <Label accessibilityLiveRegion="polite">
-          {pool.length
-            ? pool[Math.floor(example / events.length) % pool.length]
-            : t("quiet")}
-        </Label>
-        {!!pool.length && (
-          <Button
-            variant="text"
-            title={t("moreExamples")}
-            onPress={() => setExample(example + 1)}
-          />
-        )}
+    <View style={s.card}>
+      <View style={s.row}>
+        <View style={s.flex}>
+          <Label variant="label">{t("offer")}</Label>
+        </View>
+        <Switch
+          accessibilityLabel={t("offer")}
+          value={value.mode !== "silent"}
+          onValueChange={(on) =>
+            onChange({ mode: on ? "calm" : "silent", rough: false })
+          }
+        />
       </View>
-    </>
+      <Label variant="caption">{t("toneHint")}</Label>
+      <View style={s.row}>
+        <Entrance key={index}>
+          <Bun width={56} />
+        </Entrance>
+        <View style={s.flex}>
+          <Label accessibilityLiveRegion="polite">{pool[index]}</Label>
+        </View>
+      </View>
+      <Button
+        variant="text"
+        title={t("moreExamples")}
+        onPress={() => {
+          feedback();
+          set(draw(pool.length, index));
+        }}
+      />
+    </View>
   );
 }
+
 export function MotivationCard({
   tone,
   event,
+  initial,
+  accept,
+  dismiss,
 }: {
   tone: Tone;
   event: Scenario;
+  initial: Dish;
+  accept: (d: Dish) => void;
+  dismiss: () => void;
 }) {
-  const { t } = useTranslation();
-  const pool = phrases(useLibrary(), tone, event);
-  const [index, setIndex] = useState(() => draw(pool.length));
+  const { t, i18n } = useTranslation();
+  const reduced = useReduced();
+  const [dish, choose] = useState(initial);
+  const [changed, change] = useState(false);
+  const lib = i18n.language === "ru" ? ru : en;
+  const pool = phrases(
+    lib,
+    tone,
+    changed && event === "soon" ? "start" : event,
+  );
+  const [index, set] = useState(() => draw(pool.length));
+  const done = event === "complete";
   if (!pool.length) return null;
   return (
     <View style={s.card}>
       <View style={s.row}>
-        <Bun width={48} />
-        <View style={{ flex: 1 }}>
-          <Label variant="badge">{t("devil")}</Label>
-          <Label variant="caption">{t(tone.mode)}</Label>
+        <Entrance key={dish.key}>
+          <Bun width={56} />
+        </Entrance>
+        <View style={s.flex}>
+          <Label variant="badge">{t(done ? "dealDone" : "devil")}</Label>
+          <Label accessibilityLiveRegion="polite">{pool[index]}</Label>
         </View>
       </View>
-      <Label>{pool[index]}</Label>
-      <Button
-        variant="text"
-        title={t("anotherPhrase")}
-        onPress={() => setIndex(draw(pool.length, index))}
-      />
+      {!done && (
+        <>
+          <View style={s.row}>
+            <Label accessible={false} variant="art">
+              {dish.icon}
+            </Label>
+            <View style={s.flex}>
+              <Label variant="label">{t(dish.key)}</Label>
+              <Label variant="caption">
+                {t("minutes", { n: dish.minutes })}
+              </Label>
+            </View>
+          </View>
+          <Button
+            title={t("acceptDeal")}
+            onPress={() => {
+              feedback();
+              accept(dish);
+            }}
+          />
+          <View style={[s.row, s.wrap]}>
+            <Button
+              variant="text"
+              title={t("counterDeal")}
+              onPress={() => {
+                feedback();
+                animateLayout(reduced);
+                choose(
+                  recipeIdeas[
+                    draw(recipeIdeas.length, recipeIdeas.indexOf(dish))
+                  ],
+                );
+                set(
+                  event === "soon" && !changed
+                    ? draw(lib.start.length)
+                    : draw(pool.length, index),
+                );
+                change(true);
+              }}
+            />
+            <Button
+              variant="text"
+              title={t("dismissDeal")}
+              onPress={() => {
+                animateLayout(reduced);
+                dismiss();
+              }}
+            />
+          </View>
+        </>
+      )}
     </View>
   );
 }
