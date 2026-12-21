@@ -60,6 +60,12 @@ export default function Profile() {
         />
       </Disclosure>
       <Tile
+        icon="🔔"
+        title={t("reminders")}
+        detail={t("reminderDetail")}
+        action={() => router.push("/reminders")}
+      />
+      <Tile
         icon="😈"
         title={t("tone")}
         detail={t(profile.mode)}

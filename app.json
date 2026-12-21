@@ -4,7 +4,7 @@
     "icon": "./assets/icon.png",
     "slug": "bulka",
     "scheme": "bulka",
-    "plugins": ["expo-router", "expo-localization"],
+    "plugins": ["expo-router", "expo-localization", "expo-notifications"],
     "version": "0.1.0",
     "platforms": ["ios"],
     "userInterfaceStyle": "dark"

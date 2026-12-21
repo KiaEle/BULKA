@@ -13,7 +13,14 @@ function useLibrary() {
   const { i18n } = useTranslation();
   return i18n.language === "ru" ? ru : en;
 }
-const events: Scenario[] = ["start", "soon", "logged", "complete", "evening"];
+const events: Scenario[] = [
+  "meal",
+  "start",
+  "soon",
+  "logged",
+  "complete",
+  "evening",
+];
 export function TonePicker({
   value,
   onChange,

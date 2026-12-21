@@ -262,3 +262,15 @@ test("Replacement retains other entries and failed writes leave no partial data"
   assert.equal(db.prepare("SELECT COUNT(*) n FROM meal").get().n, 2);
   assert.equal(repo.entries(day).length, 2);
 });
+
+test("Removing one dinner portion preserves its sibling and recalculates totals", (t) => {
+  const { repo } = open(t);
+  repo.save(day, "dinner", food, 125);
+  const [first] = repo.entries(day);
+  repo.save(day, "dinner", first.id, 75);
+  const other = repo.entries(day).find((e) => e.entryId !== first.entryId);
+  repo.remove(first.entryId);
+  assert.deepEqual(repo.entries(day), [other]);
+  assert.equal(sum(repo.entries(day)).kcal, 150);
+  assert.equal(repo.products().length, 1);
+});

@@ -1,8 +1,9 @@
+import { SwipeEntry } from "../../SwipeEntry";
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import { useToday } from "../../useToday";
 import { useSQLiteContext } from "expo-sqlite";
-import { View } from "react-native";
+import { Alert, View } from "react-native";
 import { Disclosure, Page, Tile, s } from "../../dashboard";
 import { Label, Button } from "../../ui";
 import { Chip, useDiaryLabels } from "../../diaryUI";
@@ -30,9 +31,12 @@ export default function Food() {
     meal: string;
     day: string;
   } | null>(null);
+  const [opened, open] = useState<number | null>(null);
+  const [, refresh] = useState(0);
   const today = useToday();
   const day = selected ?? today;
   function go(key: string) {
+    open(null);
     select(key === today ? null : key);
     show(false);
   }
@@ -137,21 +141,58 @@ export default function Food() {
           >
             {!items.length && <Label variant="caption">{t("emptyMeal")}</Label>}
             {items.map((entry) => (
-              <Tile
+              <SwipeEntry
                 key={entry.entryId}
-                icon="·"
-                title={entry.name}
-                detail={
-                  (servingMass(entry)
-                    ? t("servings") +
+                name={entry.name}
+                open={opened === entry.entryId}
+                toggle={(next) => open(next ? entry.entryId : null)}
+                remove={() => {
+                  open(null);
+                  Alert.alert(
+                    t("deleteEntry"),
+                    entry.name +
                       " · " +
-                      fmt(entry.grams / servingMass(entry))
-                    : fmt(entry.grams) + " " + t("g")) +
-                  " · " +
-                  calories(portion(entry, entry.grams))
-                }
-                action={() => setEdit({ meal, entry, day })}
-              />
+                      fmt(entry.grams) +
+                      " " +
+                      t("g") +
+                      "\n" +
+                      t("confirmEntry"),
+                    [
+                      { text: t("cancel"), style: "cancel" },
+                      {
+                        text: t("deleteEntry"),
+                        style: "destructive",
+                        onPress: () => {
+                          try {
+                            repo.remove(entry.entryId);
+                            refresh((n) => n + 1);
+                          } catch {
+                            Alert.alert(t("saveError"));
+                          }
+                        },
+                      },
+                    ],
+                  );
+                }}
+              >
+                <Tile
+                  icon="·"
+                  title={entry.name}
+                  detail={
+                    (servingMass(entry)
+                      ? t("servings") +
+                        " · " +
+                        fmt(entry.grams / servingMass(entry))
+                      : fmt(entry.grams) + " " + t("g")) +
+                    " · " +
+                    calories(portion(entry, entry.grams))
+                  }
+                  action={() => {
+                    open(null);
+                    setEdit({ meal, entry, day });
+                  }}
+                />
+              </SwipeEntry>
             ))}
           </Disclosure>
         );

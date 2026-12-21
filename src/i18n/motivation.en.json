@@ -24,6 +24,11 @@
       "I’ll leave tomorrow’s menu here if you fancy a look.",
       "What should I put in your dreams tonight, waffles or toast?",
       "Hell is quiet. Pick tomorrow’s breakfast?"
+    ],
+    "meal": [
+      "Your table is set. Join me in the kitchen?",
+      "Smell that? It’s time to eat.",
+      "Your fireside table is ready. What will you have?"
     ]
   },
   "coach": {
@@ -51,6 +56,11 @@
       "Evening shift. What’s on tomorrow’s menu?",
       "I’ve opened the cookbook. Pick breakfast.",
       "My kitchen is cooling down. Take a peek at tomorrow’s plan."
+    ],
+    "meal": [
+      "Time to eat. Open the menu and choose a dish.",
+      "Chef calls you to the table! What’s on the plan?",
+      "Mealtime. Check your meal plan."
     ]
   },
   "rage": {
@@ -78,6 +88,11 @@
       "I’m holding auditions for tomorrow’s breakfast!",
       "Night falls in the underworld. What shall I summon tomorrow?",
       "I dragged tomorrow’s menu up here. Your move!"
+    ],
+    "meal": [
+      "I called for dinner and only imps showed up! Joining us?",
+      "Pitchforks up! Time to eat.",
+      "I fired up the underworld kitchen. Come to the table!"
     ]
   },
   "rough": {
@@ -105,6 +120,11 @@
       "To hell with the morning rush. Pick breakfast tonight?",
       "Damn, it’s late! What shall I serve tomorrow?",
       "I drafted a damn tasty menu. Check the recipes."
+    ],
+    "meal": [
+      "Damn, it’s mealtime!",
+      "Why the hell am I alone at the table? Come to the kitchen!",
+      "Smells damn good. Time to eat!"
     ]
   }
 }

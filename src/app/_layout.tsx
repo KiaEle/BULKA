@@ -1,3 +1,4 @@
+import { useReminderSync } from "../reminders";
 import i18n from "../i18n";
 import {
   SQLiteProvider,
@@ -42,6 +43,7 @@ export default function Layout() {
 function Routes() {
   const db = useSQLiteContext();
   const [profile, setProfile] = useState(() => storage(db).profile());
+  useReminderSync(profile);
   return (
     <ProfileContext.Provider
       value={{
@@ -67,6 +69,7 @@ function Routes() {
           <Stack.Screen name="language" />
           <Stack.Screen name="nutrition" />
           <Stack.Screen name="planner" />
+          <Stack.Screen name="reminders" />
         </Stack.Protected>
         <Stack.Screen name="setup" />
       </Stack>

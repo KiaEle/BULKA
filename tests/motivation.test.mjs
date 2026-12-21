@@ -26,7 +26,14 @@ test("Motivation respects local time, day and completed goals", () => {
 });
 test("Both languages cover all contexts and isolate opt-in language", () => {
   for (const lib of [ru, en]) {
-    for (const event of ["start", "soon", "logged", "complete", "evening"]) {
+    for (const event of [
+      "meal",
+      "start",
+      "soon",
+      "logged",
+      "complete",
+      "evening",
+    ]) {
       for (const mode of ["silent", "calm", "coach", "rage"]) {
         for (const rough of [false, true]) {
           const pool = phrases(lib, { mode, rough }, event);

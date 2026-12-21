@@ -75,11 +75,13 @@ export function Field({
   value,
   change,
   numeric = false,
+  clock = false,
 }: {
   title: string;
   value: string;
   change: (v: string) => void;
   numeric?: boolean;
+  clock?: boolean;
 }) {
   return (
     <View style={{ gap: space.sm }}>
@@ -87,9 +89,22 @@ export function Field({
       <TextInput
         accessibilityLabel={title}
         value={value}
-        onChangeText={change}
+        selectTextOnFocus={clock}
+        placeholder={clock ? "--:--" : undefined}
+        placeholderTextColor={colors.secondary}
+        onChangeText={(value) => {
+          if (!clock) return change(value);
+          const digits = value.replace(/[^0-9]/g, "").slice(0, 4);
+          change(
+            digits.length > 2
+              ? digits.slice(0, 2) + ":" + digits.slice(2)
+              : digits,
+          );
+        }}
         maxLength={numeric ? 12 : 100}
-        keyboardType={numeric ? "decimal-pad" : "default"}
+        keyboardType={
+          clock ? "number-pad" : numeric ? "decimal-pad" : "default"
+        }
         keyboardAppearance="dark"
         selectionColor={colors.primary}
         style={[
