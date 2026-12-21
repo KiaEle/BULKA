@@ -23,3 +23,9 @@
 ## БЖУ
 
 [Диапазоны AMDR, Health Canada](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html). Используем пересечение диапазонов 18 и 19+ лет. Белки 10–30%, жиры 25–35%, оставшиеся углеводы 45–65%. Стартовые 20/30/50 — настройка продукта, без обещания индивидуального оптимума. По [USDA](https://www.nal.usda.gov/programs/fnic) делим энергию белков и углеводов на 4, жиров на 9. Округляем каждую массу до целого грамма, поэтому сумма энергии по округлённым граммам может немного отличаться от цели.
+
+## Домашняя кухня
+
+Для круп указан сухой вес, для риса — вес после варки. Вода масштабируется с порциями. Испарение при варке в расчёт массы не входит.
+
+Значения USDA на 100 г сверены по записям для [гречки](https://spicesimmersite.com/reference/food/170685), [пшена](https://spicesimmersite.com/reference/food/169702), [яблока](https://spicesimmersite.com/reference/food/171688), [тыквы](https://batchbase.com.au/usda-foods/168448), [моркови](https://batchbase.com.au/usda-foods/170393), [картофеля](https://nutrientgraph.com/foods/potatoes-flesh-and-skin-raw-fdc-170026/) и [воды](https://foodai.com.ua/en/food/173647/).

@@ -294,5 +294,197 @@
       "Lightly salt the chicken, dust in flour and shake off excess. Toss with the remaining yogurt, then coat in crumbs in small batches.",
       "Spread on a tray in a single layer. Bake for 9 minutes, turn and cook another 7–10 minutes. Check several larger pieces with a thermometer and continue until the centre reaches 74°C. Serve with chilled dip."
     ]
+  },
+  "riceMilk": {
+    "description": "Creamy porridge made with cooked rice and fresh strawberries.",
+    "tools": "Saucepan, spoon, knife",
+    "allergens": "Milk",
+    "tip": "Add the berries in the bowl so their juice does not curdle the milk.",
+    "steps": [
+      "Rinse, dry and hull the berries. Mash half with honey and slice the rest.",
+      "Break up any clumps of cooked rice in a saucepan. Add milk and heat over medium until bubbles appear.",
+      "Reduce the heat and simmer for 8–10 minutes, stirring along the bottom frequently. Stir in butter once creamy.",
+      "Spoon into a bowl, swirl in the berry purée and top with the sliced strawberries."
+    ]
+  },
+  "eggKasha": {
+    "description": "Fluffy roasted buckwheat with golden onions and hard-boiled eggs.",
+    "tools": "Lidded pot, skillet, knife",
+    "allergens": "Milk, egg",
+    "tip": "Save some onion for the top so its edges stay crisp.",
+    "steps": [
+      "Pick over and rinse the buckwheat. Add the measured water, lightly salt and bring to a boil.",
+      "Cover and cook on low for 15–18 minutes until the liquid is absorbed. Rest covered off the heat for 5 minutes.",
+      "Meanwhile, thinly slice the onion into half rings. Fry in butter over medium for 7–9 minutes, stirring until golden.",
+      "Fluff the grains with a fork and toss with the buttery onions. Cut peeled hard-boiled eggs into wedges and arrange on top."
+    ]
+  },
+  "pumpkinMillet": {
+    "description": "Soft millet simmered in milk with sweet pumpkin cubes.",
+    "tools": "Sieve, heavy pot, knife",
+    "allergens": "Milk",
+    "tip": "For a smoother finish, mash some pumpkin against the side of the pot.",
+    "steps": [
+      "Rinse millet in a sieve until the water runs clear. Dice the pumpkin into 1 cm cubes.",
+      "Bring the millet and measured water to a boil. Cook on low for 7 minutes and stir from the bottom.",
+      "Add pumpkin, milk and a pinch of salt. Return to a simmer and cook partly covered for 15–18 minutes. Stir often to prevent scorching.",
+      "Check that the millet is tender and the pumpkin crushes easily with a fork. Stir in butter, cover and rest for 5 minutes."
+    ]
+  },
+  "appleOats": {
+    "description": "Oats with warm honey-glazed apples and cinnamon.",
+    "tools": "Pot, skillet, knife",
+    "allergens": "Oats, milk, walnuts",
+    "tip": "Use a tart apple and keep the skin on for contrast.",
+    "steps": [
+      "Wash and core the apple, then dice it finely. Roughly chop the walnuts.",
+      "Heat milk until it starts to bubble. Stir in the oats and cook gently according to the package, stirring frequently until soft.",
+      "Meanwhile, melt butter in a skillet. Cook the apple over medium for 4–5 minutes. Stir in honey and cinnamon for another 30 seconds.",
+      "Spoon the oats into a bowl. Top with apples and all their pan juices, then scatter over the walnuts."
+    ]
+  },
+  "chickenSoup": {
+    "description": "A light soup with fine noodles, vegetables and cooked chicken.",
+    "tools": "Pot, knife, grater",
+    "allergens": "Wheat. Check noodles for egg.",
+    "tip": "For meal prep, cook the noodles separately and add to each bowl at serving time.",
+    "steps": [
+      "Chop the onion, grate the carrot and dice the washed potato into 1 cm cubes. Shred cooked chicken into short strands.",
+      "Heat oil in the pot. Soften onion and carrot for 4 minutes, then add potato and water. Bring to a boil and season lightly.",
+      "Simmer partly covered for 10–12 minutes. Once the potato is fork-tender, add the chicken and bring back to a boil.",
+      "Stir in fine noodles and cook for the package time. Check reheated chicken reaches 74°C. Ladle into bowls."
+    ]
+  },
+  "tomatoSoup": {
+    "description": "Thick ripe tomato soup with Parmesan and crunchy bread.",
+    "tools": "Pot, immersion blender, skillet",
+    "allergens": "Wheat, milk",
+    "tip": "For juicy tomatoes start with half the water and thin to taste after blending.",
+    "steps": [
+      "Chop tomatoes and finely dice the onion. Soften onion in half the oil in a pot for 4–5 minutes.",
+      "Stir in paprika for 10 seconds, then add tomatoes. Cook for 5 minutes, pour in water and simmer covered for 12–15 minutes until soft.",
+      "Cube the bread. Toast in the remaining oil over medium for 4–5 minutes, tossing frequently until golden.",
+      "Remove the pot from heat. Submerge the blender head and blend until smooth. Season to taste and top each bowl with grated Parmesan and croutons."
+    ]
+  },
+  "pumpkinSoup": {
+    "description": "Velvety pumpkin soup with cool yogurt and walnuts.",
+    "tools": "Pot, immersion blender, knife",
+    "allergens": "Milk, walnuts",
+    "tip": "Cut carrot smaller than pumpkin so both soften at the same time.",
+    "steps": [
+      "Cut pumpkin into 2 cm cubes, slice carrot thinly and dice onion. Chop walnuts and set aside.",
+      "Melt butter in a pot. Soften onion over medium for about 4 minutes. Toss in the carrot and pumpkin to coat in butter.",
+      "Add water, cover and bring to a boil. Simmer gently for 18–20 minutes until the carrot is completely tender.",
+      "Remove from heat and blend with the blade submerged. Season to taste. Swirl yogurt into each bowl and top with walnuts."
+    ]
+  },
+  "cheeseSoup": {
+    "description": "Potato soup with chicken pieces and melted cheddar.",
+    "tools": "Pot, knife, grater, masher",
+    "allergens": "Milk",
+    "tip": "Avoid boiling after adding cheese to keep the soup silky.",
+    "steps": [
+      "Dice washed potato into 1 cm cubes and mince onion. Slice cooked chicken across the grain and finely grate cheddar.",
+      "Soften onion in butter for 4 minutes. Add potatoes and water, bring to a boil and simmer covered for 12–15 minutes until tender.",
+      "Mash about a third of the potatoes in the pot. Add milk and chicken. Warm gently, stirring until the chicken reaches 74°C in the centre.",
+      "Remove from heat and stir in small handfuls of cheese, melting each before adding more. Taste before adding salt."
+    ]
+  },
+  "eggSaladToast": {
+    "description": "Crisp toast with creamy egg salad.",
+    "tools": "Skillet, bowl, fork",
+    "allergens": "Egg, wheat",
+    "tip": "Assemble just before serving to keep the toast crisp.",
+    "steps": [
+      "Toast two slices in a dry skillet for a minute per side.",
+      "Mash peeled hard-boiled eggs with a fork, leaving small pieces of white.",
+      "Finely dice the pickle and blot off excess brine.",
+      "Mix eggs with mayo and pickle. Divide evenly between the slices."
+    ]
+  },
+  "pestoChicken": {
+    "description": "A juicy sandwich with basil pesto.",
+    "tools": "Skillet, knife",
+    "allergens": "Wheat, milk, nuts in pesto",
+    "tip": "Remove the watery tomato core if packing for later.",
+    "steps": [
+      "Toast two slices over medium heat for a minute per side.",
+      "Thinly slice cooked roast chicken across the grain.",
+      "Slice the tomato into rounds. Spread pesto on one side of each toast.",
+      "Layer chicken and tomato on one toast, top with the other pesto side down and cut diagonally."
+    ]
+  },
+  "bananaToast": {
+    "description": "A five-minute sweet cinnamon breakfast.",
+    "tools": "Toaster, knife",
+    "allergens": "Peanuts, wheat",
+    "tip": "Mash a very ripe banana instead of slicing it.",
+    "steps": [
+      "Toast bread for 1–2 minutes until the edges turn golden.",
+      "Spread peanut butter to the edges while the bread is warm.",
+      "Peel the banana and cut into 5 mm rounds.",
+      "Overlap the rounds on the peanut butter and dust evenly with cinnamon."
+    ]
+  },
+  "tunaAvocado": {
+    "description": "Tuna on a creamy avocado spread.",
+    "tools": "Skillet, bowl, fork",
+    "allergens": "Fish, wheat",
+    "tip": "Choose an avocado that gives slightly under gentle pressure.",
+    "steps": [
+      "Dry-toast bread in a skillet for 1–2 minutes per side.",
+      "Drain canned tuna and flake with a fork.",
+      "Finely chop the onion and mash with the avocado flesh.",
+      "Spread avocado on toast, add thin tomato slices and top with tuna."
+    ]
+  },
+  "buckChicken": {
+    "description": "Fluffy buckwheat with sautéed vegetables.",
+    "tools": "Deep skillet with lid, grater",
+    "allergens": "Check chicken seasoning labels.",
+    "tip": "Rest covered for a couple of minutes after cooking.",
+    "steps": [
+      "Rinse and drain buckwheat. Dice onion and coarsely grate carrot.",
+      "Sauté vegetables in oil over medium heat for 5 minutes until soft. Stir in paprika for 15 seconds.",
+      "Add groats and water. Bring to a boil, cover and simmer gently for 12 minutes.",
+      "Stir in diced roast chicken. Cover and cook 5–7 minutes more until water is absorbed and chicken reaches 74°C."
+    ]
+  },
+  "pestoPotato": {
+    "description": "A jacket potato with gooey cheddar.",
+    "tools": "Oven, baking dish, fork",
+    "allergens": "Milk, nuts in pesto",
+    "tip": "Timing assumes a pre-baked potato.",
+    "steps": [
+      "Preheat oven to 200°C. Halve a warm baked potato lengthwise.",
+      "Place cut side up in a dish. Fluff the flesh with a fork without breaking the skin.",
+      "Work butter into the flesh and sprinkle with grated cheddar.",
+      "Bake for 8–10 minutes until cheese melts. Spoon pesto over the hot filling."
+    ]
+  },
+  "chickenRice": {
+    "description": "Skillet rice with browned vegetables and chopped egg.",
+    "tools": "Wide skillet, spatula",
+    "allergens": "Egg",
+    "tip": "Break up cooked rice with a fork before frying.",
+    "steps": [
+      "Finely dice onion and carrot. Separately chop roast chicken and hard-boiled egg.",
+      "Heat oil over medium heat. Sauté vegetables for 5–6 minutes, stirring often.",
+      "Add chicken and cooked rice. Spread across the pan and fry for 5–7 minutes, turning with a spatula.",
+      "Fold in egg and heat for another couple of minutes until the mixture reaches 74°C."
+    ]
+  },
+  "pastaBake": {
+    "description": "Pasta in thick tomato sauce under two cheeses.",
+    "tools": "Pot, skillet, baking dish, oven",
+    "allergens": "Wheat, milk",
+    "tip": "Short pasta tubes hold the sauce well.",
+    "steps": [
+      "Preheat oven to 200°C. Boil pasta for 2 minutes less than the package suggests and drain.",
+      "While pasta cooks, sauté finely diced onion in oil over medium heat for 3 minutes.",
+      "Add diced tomatoes. Simmer 6–8 minutes until thick and mix with pasta.",
+      "Transfer to a baking dish, scatter grated cheddar and Parmesan on top and bake 12–15 minutes until golden."
+    ]
   }
 }

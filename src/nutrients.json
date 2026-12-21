@@ -250,5 +250,48 @@
     "protein": 10.33,
     "fat": 0.98,
     "carbs": 76.31
-  }
+  },
+  "buckwheat": {
+    "fdc": 170685,
+    "kcal": 346,
+    "protein": 11.73,
+    "fat": 2.71,
+    "carbs": 74.95
+  },
+  "millet": {
+    "fdc": 169702,
+    "kcal": 378,
+    "protein": 11.02,
+    "fat": 4.22,
+    "carbs": 72.85
+  },
+  "pumpkin": {
+    "fdc": 168448,
+    "kcal": 26,
+    "protein": 1,
+    "fat": 0.1,
+    "carbs": 6.5
+  },
+  "apple": {
+    "fdc": 171688,
+    "kcal": 52,
+    "protein": 0.26,
+    "fat": 0.17,
+    "carbs": 13.81
+  },
+  "carrot": {
+    "fdc": 170393,
+    "kcal": 41,
+    "protein": 0.93,
+    "fat": 0.24,
+    "carbs": 9.58
+  },
+  "rawPotato": {
+    "fdc": 170026,
+    "kcal": 77,
+    "protein": 2.05,
+    "fat": 0.09,
+    "carbs": 17.49
+  },
+  "water": { "fdc": 173647, "kcal": 0, "protein": 0, "fat": 0, "carbs": 0 }
 }

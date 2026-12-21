@@ -97,10 +97,26 @@ test("Artwork cells match stable dish IDs and both image sheets are square PNGs"
     "wrapPizza",
     "onionRings",
     "popcorn",
+    "riceMilk",
+    "eggKasha",
+    "pumpkinMillet",
+    "appleOats",
+    "chickenSoup",
+    "tomatoSoup",
+    "pumpkinSoup",
+    "cheeseSoup",
+    "eggSaladToast",
+    "pestoChicken",
+    "bananaToast",
+    "tunaAvocado",
+    "buckChicken",
+    "pestoPotato",
+    "chickenRice",
+    "pastaBake",
   ];
   assert.equal(recipeIdeas.length, order.length);
   for (const d of recipeIdeas) assert.equal(order[-d.id - 1], d.key);
-  for (const file of ["dishes", "fastfood", "expressions"]) {
+  for (const file of ["dishes", "fastfood", "homefood", "expressions"]) {
     const bytes = readFileSync(
       new URL("../assets/" + file + ".png", import.meta.url),
     );
@@ -126,10 +142,46 @@ test("Wing search aliases, fast food filters and shopping weight stay separate f
   assert.equal(wingPurchaseGrams(hot, 1.5), 450);
   assert.equal(components(hot, 1.5).find((c) => c.key === "wing").grams, 300);
   assert.equal(wingPurchaseGrams(recipeIdeas[0], 1), null);
-  for (const d of recipeIdeas.filter((d) => d.id <= -17)) {
+  for (const d of recipeIdeas.filter((d) => d.id <= -17 && d.id >= -25)) {
     assert.ok(matches(d, "fastFood", data));
     if ("wing" in d.ingredients || "fillet" in d.ingredients)
       for (const lang of [ru, en])
         assert.ok(lang[d.key].steps.join(" ").includes("74"));
   }
+});
+
+test("Home recipes match their filters, search aliases and scaled water amounts", () => {
+  const keys = [
+    "riceMilk",
+    "eggKasha",
+    "pumpkinMillet",
+    "appleOats",
+    "chickenSoup",
+    "tomatoSoup",
+    "pumpkinSoup",
+    "cheeseSoup",
+    "eggSaladToast",
+    "pestoChicken",
+    "bananaToast",
+    "tunaAvocado",
+    "buckChicken",
+    "pestoPotato",
+    "chickenRice",
+    "pastaBake",
+  ];
+  keys.forEach((key, i) => {
+    const dish = recipeIdeas.find((d) => d.key === key);
+    const group = ["porridges", "soups", "sandwiches", "mains"][
+      Math.floor(i / 4)
+    ];
+    assert.ok(filters.includes(group) && matches(dish, group, data), key);
+    if (group === "soups") {
+      const water = components(dish, 2).find((c) => c.key === "water");
+      assert.equal(water.grams, 2 * dish.ingredients.water);
+    }
+    if (key === "eggKasha")
+      assert.ok(recipeSearch(dish, "гречка", "", namesRu));
+    if (key === "pumpkinMillet")
+      assert.ok(recipeSearch(dish, "пшенная", "Пшённая каша", namesRu));
+  });
 });

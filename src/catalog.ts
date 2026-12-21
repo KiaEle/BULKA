@@ -7,7 +7,7 @@ export const recipeIdeas = [
     key: "toast",
     icon: "🥪",
     minutes: 10,
-    tags: ["breakfast", "snack", "budget"],
+    tags: ["breakfast", "snack", "budget", "sandwiches"],
     ingredients: { bread: 60, cheese: 50, tomato: 60, butter: 10 },
   },
   {
@@ -15,7 +15,7 @@ export const recipeIdeas = [
     key: "pasta",
     icon: "🍝",
     minutes: 25,
-    tags: ["lunch", "dinner"],
+    tags: ["lunch", "dinner", "mains"],
     ingredients: { pastaDry: 100, pesto: 30, tomato: 80, parmesan: 15 },
   },
   {
@@ -47,7 +47,7 @@ export const recipeIdeas = [
     key: "porridge",
     icon: "🥣",
     minutes: 12,
-    tags: ["breakfast", "budget"],
+    tags: ["breakfast", "budget", "porridges"],
     ingredients: { oats: 60, milk: 240, banana: 100, peanut: 20 },
   },
   {
@@ -63,7 +63,7 @@ export const recipeIdeas = [
     key: "chickenBowl",
     icon: "🍚",
     minutes: 12,
-    tags: ["lunch", "dinner", "budget"],
+    tags: ["lunch", "dinner", "budget", "mains"],
     ingredients: { rice: 200, chicken: 140, tomato: 100, avocado: 70, oil: 10 },
   },
   {
@@ -79,7 +79,7 @@ export const recipeIdeas = [
     key: "tunaPotato",
     icon: "🥔",
     minutes: 12,
-    tags: ["lunch", "dinner", "budget"],
+    tags: ["lunch", "dinner", "budget", "mains"],
     ingredients: { potato: 250, tuna: 110, yogurt: 60, pickle: 40, onion: 15 },
   },
   {
@@ -87,7 +87,7 @@ export const recipeIdeas = [
     key: "eggToast",
     icon: "🥑",
     minutes: 10,
-    tags: ["breakfast", "snack"],
+    tags: ["breakfast", "snack", "sandwiches"],
     ingredients: { bread: 70, avocado: 90, egg: 100, tomato: 50 },
   },
   {
@@ -103,7 +103,7 @@ export const recipeIdeas = [
     key: "tunaMelt",
     icon: "🥖",
     minutes: 12,
-    tags: ["lunch", "snack", "budget", "fastFood"],
+    tags: ["lunch", "snack", "budget", "fastFood", "sandwiches"],
     ingredients: { bread: 80, tuna: 90, cheese: 35, mayo: 15, onion: 10 },
   },
 
@@ -112,7 +112,7 @@ export const recipeIdeas = [
     key: "chickenMac",
     icon: "🧀",
     minutes: 22,
-    tags: ["lunch", "dinner"],
+    tags: ["lunch", "dinner", "mains"],
     ingredients: {
       pastaDry: 90,
       chicken: 120,
@@ -134,7 +134,7 @@ export const recipeIdeas = [
     key: "chickenBun",
     icon: "🍔",
     minutes: 14,
-    tags: ["lunch", "dinner", "fastFood"],
+    tags: ["lunch", "dinner", "fastFood", "sandwiches"],
     ingredients: {
       bun: 80,
       chicken: 130,
@@ -276,6 +276,202 @@ export const recipeIdeas = [
       mayo: 12,
     },
   },
+  {
+    id: -26,
+    key: "riceMilk",
+    icon: "🥣",
+    minutes: 15,
+    tags: ["breakfast", "porridges", "budget"],
+    ingredients: { rice: 160, milk: 180, berry: 80, butter: 8, honey: 10 },
+  },
+  {
+    id: -27,
+    key: "eggKasha",
+    icon: "🥣",
+    minutes: 25,
+    tags: ["breakfast", "dinner", "porridges", "budget"],
+    ingredients: { buckwheat: 70, water: 150, egg: 100, onion: 60, butter: 15 },
+  },
+  {
+    id: -28,
+    key: "pumpkinMillet",
+    icon: "🥣",
+    minutes: 35,
+    tags: ["breakfast", "porridges", "budget"],
+    ingredients: {
+      millet: 60,
+      pumpkin: 120,
+      water: 140,
+      milk: 150,
+      butter: 12,
+    },
+  },
+  {
+    id: -29,
+    key: "appleOats",
+    icon: "🥣",
+    minutes: 15,
+    tags: ["breakfast", "porridges"],
+    ingredients: {
+      oats: 60,
+      milk: 220,
+      apple: 120,
+      walnut: 18,
+      cinnamon: 1,
+      butter: 8,
+      honey: 10,
+    },
+  },
+  {
+    id: -30,
+    key: "chickenSoup",
+    icon: "🍲",
+    minutes: 30,
+    tags: ["lunch", "dinner", "soups", "budget"],
+    ingredients: {
+      chicken: 85,
+      rawPotato: 90,
+      carrot: 40,
+      onion: 30,
+      pastaDry: 30,
+      water: 320,
+      oil: 7,
+    },
+  },
+  {
+    id: -31,
+    key: "tomatoSoup",
+    icon: "🍲",
+    minutes: 30,
+    tags: ["lunch", "dinner", "soups"],
+    ingredients: {
+      tomato: 300,
+      onion: 50,
+      water: 100,
+      bread: 55,
+      oil: 12,
+      parmesan: 15,
+      paprika: 1,
+    },
+  },
+  {
+    id: -32,
+    key: "pumpkinSoup",
+    icon: "🍲",
+    minutes: 30,
+    tags: ["lunch", "dinner", "soups"],
+    ingredients: {
+      pumpkin: 220,
+      carrot: 60,
+      onion: 40,
+      water: 200,
+      butter: 12,
+      yogurt: 40,
+      walnut: 15,
+    },
+  },
+  {
+    id: -33,
+    key: "cheeseSoup",
+    icon: "🍲",
+    minutes: 30,
+    tags: ["lunch", "dinner", "soups"],
+    ingredients: {
+      rawPotato: 140,
+      chicken: 80,
+      cheese: 45,
+      onion: 30,
+      water: 210,
+      milk: 100,
+      butter: 8,
+    },
+  },
+  {
+    id: -34,
+    key: "eggSaladToast",
+    icon: "🥪",
+    minutes: 8,
+    tags: ["breakfast", "snack", "sandwiches", "budget"],
+    ingredients: { bread: 70, egg: 100, pickle: 40, mayo: 18 },
+  },
+  {
+    id: -35,
+    key: "pestoChicken",
+    icon: "🥪",
+    minutes: 10,
+    tags: ["lunch", "snack", "sandwiches"],
+    ingredients: { bread: 90, chicken: 90, tomato: 60, pesto: 22 },
+  },
+  {
+    id: -36,
+    key: "bananaToast",
+    icon: "🥪",
+    minutes: 5,
+    tags: ["breakfast", "snack", "sandwiches", "dessert"],
+    ingredients: { bread: 60, banana: 90, peanut: 25, cinnamon: 1 },
+  },
+  {
+    id: -37,
+    key: "tunaAvocado",
+    icon: "🥪",
+    minutes: 10,
+    tags: ["breakfast", "lunch", "snack", "sandwiches"],
+    ingredients: { bread: 80, tuna: 90, avocado: 70, tomato: 50, onion: 10 },
+  },
+  {
+    id: -38,
+    key: "buckChicken",
+    icon: "🍽️",
+    minutes: 30,
+    tags: ["lunch", "dinner", "mains", "budget"],
+    ingredients: {
+      buckwheat: 80,
+      water: 180,
+      chicken: 120,
+      carrot: 65,
+      onion: 45,
+      oil: 12,
+      paprika: 2,
+    },
+  },
+  {
+    id: -39,
+    key: "pestoPotato",
+    icon: "🍽️",
+    minutes: 15,
+    tags: ["lunch", "dinner", "mains"],
+    ingredients: { potato: 260, cheese: 45, pesto: 20, butter: 10 },
+  },
+  {
+    id: -40,
+    key: "chickenRice",
+    icon: "🍽️",
+    minutes: 18,
+    tags: ["lunch", "dinner", "mains", "budget"],
+    ingredients: {
+      rice: 180,
+      chicken: 100,
+      egg: 50,
+      carrot: 50,
+      onion: 30,
+      oil: 10,
+    },
+  },
+  {
+    id: -41,
+    key: "pastaBake",
+    icon: "🍽️",
+    minutes: 35,
+    tags: ["lunch", "dinner", "mains", "budget"],
+    ingredients: {
+      pastaDry: 90,
+      tomato: 180,
+      onion: 40,
+      cheese: 50,
+      oil: 8,
+      parmesan: 10,
+    },
+  },
 ] as const;
 export type Dish = (typeof recipeIdeas)[number];
 export function components(dish: Dish, count = 1) {
@@ -314,6 +510,10 @@ export const filters = [
   "lunch",
   "dinner",
   "snack",
+  "porridges",
+  "soups",
+  "sandwiches",
+  "mains",
   "shakes",
   "fastRecipe",
   "budget",
@@ -354,10 +554,21 @@ export function recipeSearch(
   const terms = [title, ...components(dish).map((c) => names[c.key])];
   if ("wing" in dish.ingredients) terms.push("крылья", "крылышки", "wings");
   if (dish.key === "hotWings") terms.push("кфс", "kfc");
-  const text = terms.join(" ").toLowerCase();
+  for (const [tag, words] of Object.entries({
+    porridges: "каша каши porridge oatmeal",
+    soups: "суп супы soup",
+    sandwiches: "бутерброд бутерброды сэндвич сэндвичи sandwich sandwiches",
+    mains: "вторые блюда горячее mains",
+  })) {
+    if (dish.tags.some((t) => t === tag)) terms.push(words);
+  }
+  if ("buckwheat" in dish.ingredients) terms.push("гречка");
+  if ("oats" in dish.ingredients) terms.push("овсянка");
+  const text = terms.join(" ").toLowerCase().replaceAll("ё", "е");
   return query
     .trim()
     .toLowerCase()
+    .replaceAll("ё", "е")
     .split(/\s+/)
     .every((word) => text.includes(word));
 }
